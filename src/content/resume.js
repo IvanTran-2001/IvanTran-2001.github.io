@@ -1,5 +1,5 @@
 import { github, linkedin, email } from "./profile.js";
-import { mercor, total, active } from "./mercor.js";
+import { mercor, total, active, recognition } from "./mercor.js";
 const site = "https://ivantran-2001.github.io/";
 export const resumeData = {
   location: "Melbourne, Australia | Australian citizen",
@@ -45,10 +45,10 @@ export const resumeData = {
           role: mercor.role,
           date: "Aug 2026 – Present",
           points: [
+            `Ranked in the ${recognition.rank} of Mercor’s ${recognition.group} in ${recognition.year}.`,
             `Evaluated AI responses for accuracy and clarity across ${total} projects, including ${active} currently active.`,
-            "Completed four Mercor courses on AI agents, model behaviour, human feedback and safety.",
           ],
-          url: site + "#credentials",
+          url: site + "#mercor",
         },
       ],
     },

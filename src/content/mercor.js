@@ -12,11 +12,16 @@ export const credentials = [
 
 export const total = 4,
   active = 2;
+export const recognition = {
+  year: 2026,
+  rank: "top 7%",
+  group: "Software Engineering experts",
+};
 export const mercor = {
   name: "Mercor",
   id: "mercor",
   role: "AI Evaluation Contributor [Contract]",
-  text: "I assess AI responses for accuracy and clarity and explain what needs correcting.",
+  text: `Mercor’s ${recognition.year} year in review placed me in the <strong>${recognition.rank}</strong> of its ${recognition.group}. I assess AI responses for accuracy and clarity and explain what needs correcting.`,
   count: `${total} projects · ${active} active`,
   credentials,
 };

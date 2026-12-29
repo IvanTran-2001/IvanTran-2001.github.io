@@ -17,7 +17,7 @@ Run commands from the repository root with Node 22 or later. No dependency insta
 - `archive/` holds unused originals and historical notes. Skip it during normal edits. It is ignored locally and excluded from the Pages build. Older originals remain in Git history.
 
 - `src/components/icons.js` and `visuals.js` contain the shared SVG icons and illustrative project examples. Use the project visual key on both the homepage and the case study.
-- `src/content/mercor.js` holds public course records and counts. Only use the general contract role and aggregate counts. Keep client, project and task details out of the repository.
+- `src/content/mercor.js` holds public course records, aggregate counts and the 2026 domain ranking. Keep the year and comparison group with the ranking. Keep client, project and task details out of the repository.
 - `src/content/resume.js` is the editable résumé. Regenerate its public PDF with `npm run resume` on macOS.
 
 ## Writing
