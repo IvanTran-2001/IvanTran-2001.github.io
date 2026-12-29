@@ -1,7 +1,13 @@
 import { destination } from "./destination.js";
 import { preferences, tracker } from "./navigation.js";
 import { icon } from "./icons.js";
-import { resume, github, linkedin, email } from "../content/profile.js";
+import {
+  resume,
+  github,
+  linkedin,
+  email,
+  friendchiseRepo,
+} from "../content/profile.js";
 
 // A real separator stays centred even when labels wrap or fonts change.
 export function meta(text) {
@@ -36,7 +42,7 @@ export function projectLinks(items) {
   return `<div class="project-links">${link(first, "button primary")}${second ? link(second) : ""}${rest.length ? `<details><summary>More links</summary>${links(rest)}</details>` : ""}</div>`;
 }
 export const stats = (items) =>
-  `<dl class="stats">${items.map(([n, label]) => `<div><dt>${n}</dt><dd>${label}</dd></div>`).join("")}</dl>`;
+  `<dl class="stats" data-repository="${friendchiseRepo}">${items.map(([n, label, metric]) => `<div><dt${metric ? ` data-count="${metric}"` : ""}>${n}</dt><dd>${label}</dd></div>`).join("")}</dl>`;
 
 export function layout({ title, description, content, project = false }) {
   const base = project ? "../" : "",
@@ -54,6 +60,7 @@ export function layout({ title, description, content, project = false }) {
 <link rel="stylesheet" href="${base}site.css">
 <script defer src="${base}ui/navigation.js"></script>
 <script defer src="${base}ui/motion.js"></script>
+${content.includes("data-repository=") ? `<script defer src="${base}ui/repository.js"></script>` : ""}
 ${
   project
     ? ""
@@ -74,7 +81,7 @@ ${project ? "" : tracker()}
 <main id="main" class="wrap">${content}</main>
 <footer id="contact"><div class="wrap">
 <div class="foot"><div><h2>Get in touch<span>.</span></h2>
-<p>Open to software engineering roles in Melbourne or remote.</p>
+<p>I’m an Australian citizen based in Melbourne, available to start full-time immediately. I’m looking for a full-stack engineering role in Melbourne or remotely.</p>
 ${link([email, "mailto:" + email], "email")}</div>
 ${links([
   ["GitHub", github],

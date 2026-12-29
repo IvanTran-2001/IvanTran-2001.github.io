@@ -13,7 +13,7 @@ export const projects = {
     anchor: "project-echt",
     visual: "stock",
     summary:
-      "I mapped three warehouse reports into one replenishment list. One operator could then handle a job that used to take two.",
+      "While guiding forklift drivers, I had to compare three stock reports for every move. I proposed one list that a single operator could use.",
     links: [
       ["Technical report (PDF)", "report.pdf"],
       ["ECHT", "https://echt.com.au/"],
@@ -27,7 +27,7 @@ export const projects = {
       [
         "role",
         "My role",
-        "I worked with warehouse staff to identify the fields they used, wrote a specification for the warehouse software vendor and checked the live results. The vendor’s developer implemented the changes.",
+        "I worked across picking, packing and stock movement. I pitched the idea to the warehouse owner, then worked directly with inventory managers and the software vendor. I turned their requirements into calculation rules and examples. The vendor’s developer built the report, and I checked the results.",
       ],
       [
         "problem",
@@ -47,7 +47,7 @@ export const projects = {
       [
         "impact-outcomes",
         "What changed",
-        "One person could now coordinate the work. I estimated that retrieval was 60–80% faster, onboarding took around half as long and errors fell by about 40%. These were workplace estimates, without a controlled timing study.",
+        "One operator could handle work that previously took two people. I checked database records for several weeks and noticed fewer errors and complaints. The team was still using the report when I left about six months later.",
       ],
       [
         "proof",

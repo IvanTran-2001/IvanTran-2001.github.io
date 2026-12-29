@@ -2,6 +2,7 @@ import { github, linkedin, email } from "./profile.js";
 import { mercor, total, active } from "./mercor.js";
 const site = "https://ivantran-2001.github.io/";
 export const resumeData = {
+  location: "Melbourne, Australia | Australian citizen",
   contact: [
     [email, "mailto:" + email],
     ["ivantran-2001.github.io", site],
@@ -14,24 +15,24 @@ export const resumeData = {
       items: [
         {
           name: "Walker’s Doughnuts",
-          role: "Freelance Full-Stack Engineer",
+          role: "Full-Stack Developer (FriendChise project)",
           date: "Feb 2026 – Aug 2026",
           url: site + "projects/friendchise.html",
           points: [
-            "Built FriendChise, a web and iOS app used daily by six staff at one store. Moved 30+ paper processes online, including recipes, shift tasks and procedures.",
-            "Built the web app with Next.js and TypeScript. Enforced role-based access control in the Node.js API to keep each store’s data separate.",
-            "Published the React Native app on the App Store. Staff can photograph a checklist or upload a PDF, then correct the suggested tasks before saving them.",
-            "Reviewed 100+ pull requests and set up GitHub Actions to run 440+ automated tests. I continue to maintain the app.",
+            "Proposed and built FriendChise during shifts at Walker’s. Linked tasks to current recipes and added a calculator to scale ingredient quantities.",
+            "Designed a shared Node.js API and PostgreSQL database for the Next.js and React Native apps. Checked store membership and permissions on the server.",
+            "Published the iOS app on the App Store. Redesigned Scan-to-Task so staff could compare and merge duplicate AI-generated drafts from overlapping photos.",
+            "Reviewed 100+ pull requests and set up GitHub Actions to run 440+ tests. Simplified documentation for contributors by generating pages and navigation from Markdown files.",
           ],
         },
         {
           name: "ECHT Apparel",
-          role: "Warehouse Inventory Systems Consultant",
+          role: "Warehouse Team Member (inventory project)",
           date: "Dec 2023",
           url: site + "projects/echt-warehouse.html",
           points: [
-            "Mapped three inventory reports into one replenishment view. Wrote the calculation and filtering rules for the vendor’s developer and checked the live results.",
-            "Reduced a two-person process to one operator. Staff could retrieve items an estimated 60–80% faster.",
+            "Proposed combining three stock reports into one list. Worked with inventory managers and the software vendor to define replenishment rules and verify the results.",
+            "Traced missing rows to a shared date, helping the vendor find a fault. One operator could now handle a two-person process. The report was still in use when I left about six months later.",
           ],
         },
       ],

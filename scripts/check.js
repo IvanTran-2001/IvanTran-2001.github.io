@@ -113,3 +113,51 @@ for (const [tag, href] of anchors) {
   );
 }
 console.log("Checked destinations for " + anchors.length + " links.");
+
+// Exercise the public GitHub widget without depending on network access in CI.
+const counts = ["stars", "contributors"].map((count) => ({
+  dataset: { count },
+  textContent: "fallback",
+}));
+const cache = new Map();
+let requests = 0;
+const widget = (ok) =>
+  runInNewContext(read("ui/repository.js"), {
+    document: {
+      querySelector: () => ({
+        dataset: { repository: "https://github.com/IvanTran-2001/FriendChise" },
+        querySelectorAll: () => counts,
+      }),
+    },
+    localStorage: {
+      getItem: (key) => cache.get(key),
+      setItem: (key, value) => cache.set(key, value),
+    },
+    URL,
+    AbortSignal,
+    fetch: async (url) => {
+      requests++;
+      const data = url.includes("/contributors?")
+        ? [
+            { id: 1, type: "User" },
+            { id: 2, type: "Bot" },
+            { id: 1, type: "User" },
+          ]
+        : { stargazers_count: 22 };
+      return { ok, json: async () => data };
+    },
+  });
+await widget(false);
+assert.deepEqual(
+  counts.map((c) => c.textContent),
+  ["fallback", "fallback"],
+);
+await widget(true);
+assert.deepEqual(
+  counts.map((c) => c.textContent),
+  ["22", "1"],
+);
+const before = requests;
+await widget(true);
+assert.equal(requests, before);
+console.log("Verified GitHub fallback, unique human contributors and caching.");

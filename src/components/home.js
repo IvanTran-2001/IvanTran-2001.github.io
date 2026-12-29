@@ -9,7 +9,7 @@ import { layout, link, links, stats, meta } from "./layout.js";
 import { stack } from "./stack.js";
 import {
   intro,
-  pilot,
+  repoStats,
   github,
   linkedin,
   live,
@@ -23,7 +23,7 @@ ${gallery()}
 <div class="copy">
 <div class="tag">${meta(projects.friendchise.category)}</div>
 <h3>FriendChise</h3>
-<p>${projects.friendchise.preview}</p>
+<p>${projects.friendchise.preview} <a ${destination("projects/friendchise.html#duplicates")}>How I handled duplicates</a></p>
 <p id="project-friendchise-mobile">${projects["friendchise-mobile"].preview} <a ${destination("projects/friendchise-mobile.html")}>Explore the iOS app</a></p>
 <div class="project-links">
 ${link(["Read case study", "projects/friendchise.html"], "button primary")}
@@ -35,7 +35,7 @@ ${link(["Live site", live, "globe"])}
 <video controls playsinline preload="none" poster="media/friendchise/task-poster.jpg" src="media/friendchise/walkthrough.mp4" aria-describedby="demo-note" aria-label="FriendChise tasks and timetable"></video>
 <p id="demo-note">Silent walkthrough · Tasks at 0:00 and the weekly timetable at 0:09. <a ${destination("projects/friendchise-lessons-challenges.html#state")}>How I kept the sidebar in sync</a></p>
 </details>
-${stats(pilot)}
+${stats(repoStats)}
 </article>`;
 }
 function selected([slug, item]) {
@@ -73,9 +73,9 @@ ${Object.entries(projects)
   .join("")}
 </div>
 <div id="more-work"><details id="more-projects"><summary>More projects</summary>${additionalProjects()}</details></div></section>
-${workbench()}
 <section id="experience"><h2>Experience &amp; open source<span>.</span></h2>
 ${experience.map(experienceRow).join("")}</section>
+${workbench()}
 <section id="about" class="row"><h2>About me<span>.</span></h2><div>
 ${intro.about.map((text) => `<p>${text}</p>`).join("")}
 <p id="skills">${intro.skills}</p>

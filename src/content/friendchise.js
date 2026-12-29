@@ -1,14 +1,21 @@
-import { github, live, appStore, pilot } from "./profile.js";
+import {
+  github,
+  live,
+  appStore,
+  repoStats,
+  friendchiseRepo,
+} from "./profile.js";
 export const friendchise = {
   title: "FriendChise",
-  category: "Web &amp; iOS · Founder &amp; developer",
+  category: "Web &amp; iOS · Creator &amp; maintainer",
   preview:
-    "When a recipe changed, an old copy could still be sitting in the kitchen. I linked instructions directly to each task so anyone starting a shift could find the latest version and ask a question there.",
+    "When I added checklist scanning, a folder of overlapping photos could flood the task list with duplicates. I borrowed an idea from Git so staff could compare possible matches and choose what to merge.",
   summary:
-    "I built FriendChise for the team at Walker’s Doughnuts. Six staff use it daily at one store to look up recipes, check the roster and see what needs doing.",
+    "I pitched FriendChise to the team at Walker’s Doughnuts and built the web and iPhone apps. Staff can look up a recipe, scale the quantities and see what needs doing on shift.",
   links: [
     ["Live site", live, "globe"],
-    ["GitHub", github + "/FriendChise"],
+    ["GitHub", friendchiseRepo],
+    ["Engineering notes", "friendchise-lessons-challenges.html#documentation"],
     ["Documentation", live + "doc"],
     ["iOS app", "friendchise-mobile.html"],
     [
@@ -16,17 +23,17 @@ export const friendchise = {
       "https://www.figma.com/design/Zrdvvw3lTPOGiBOwZR2ZaR/FriendChise-V2?node-id=0-1",
     ],
   ],
-  metrics: pilot,
+  metrics: repoStats,
   sections: [
     [
       "overview",
       "The shift handover",
-      "At the shop, experienced staff knew how to prep for a rush, but that knowledge was hard to pass on. If a recipe changed, an older copy could still be sitting in the kitchen. I wanted anyone starting a shift to find the current instructions without having to track down a manager.",
+      "On shift, I saw how much we relied on paper recipes, calculators and whoever knew the steps by heart. I proposed putting the instructions where people checked their tasks. Walker’s covered subscription costs and gave me time during shifts to build it.",
     ],
     [
       "role",
       "What I built",
-      "I started the project, designed the interface and built the web app, database and API. I maintain the deployment and have reviewed over 100 pull requests. I also built the iOS app against the same backend.",
+      "I designed the database and API, built most of the web app and connected the iOS app to the same backend. This was my first time building a full-stack product from scratch.\nI ask contributors to explain their approach before they start coding. Sometimes they spot a simpler solution than the one I had in mind. I’ve reviewed over 100 pull requests.",
     ],
     [
       "product",
@@ -44,9 +51,14 @@ export const friendchise = {
       ],
     ],
     [
+      "duplicates",
+      "When a folder of photos creates duplicate tasks",
+      "My first version of Scan-to-Task worked well enough for a single checklist. Then I tried folders full of photos that covered the same jobs. The app filled the task list with near-duplicates.\nI borrowed an idea from Git’s merge conflicts. The app groups possible matches so staff can compare the drafts, choose which ones belong together and review the merged result before saving.\nTo keep AI costs predictable, I score potential matches first. Each draft gets up to three close matches for the model to check. A batch has a budget of 60 checks, with at most three running at once.\nThe hardest part was deciding when to interrupt someone. Flag too many matches and reviewing them becomes another chore. Miss one and the duplicate slips through. If I rebuilt it, I’d start by testing which decisions actually need a person’s attention.",
+    ],
+    [
       "architecture",
       "Keeping stores separate",
-      "The pilot runs at one shop. I designed the backend so other stores could share the software while keeping their rosters and tasks separate. The server checks the user’s membership and permissions for the selected organisation before it reads or changes data.",
+      "I designed the backend so stores can share the software while keeping their rosters and tasks separate. The server checks the user’s membership and permissions for the selected organisation before it reads or changes data.",
       [
         "friendchise/backend.svg",
         "How a request moves through the FriendChise backend.",
@@ -60,7 +72,7 @@ export const friendchise = {
     [
       "impact",
       "What changed",
-      "The store moved more than 30 paper processes online. Staff can check the latest instructions during a shift and customers can scan a QR code to see the menu. The pilot user count above is cumulative. It doesn’t represent daily active staff.",
+      "Staff can open a task, find the recipe and adjust ingredient quantities without a separate calculator. Customers can scan a QR code for the menu. When an experienced teammate is away, their instructions are still there.",
     ],
     [
       "tech",
@@ -133,7 +145,7 @@ export const lessons = {
   title: "Building FriendChise",
   category: "Engineering notes",
   summary:
-    "Three things I had to rethink as I watched people use the product on shift.",
+    "What I changed after staff tried the app and other developers started contributing.",
   links: [
     ["Web case study", "friendchise.html"],
     ["iOS case study", "friendchise-mobile.html"],
@@ -162,12 +174,22 @@ export const lessons = {
     [
       "feedback",
       "Listening to staff",
-      "One person asked for a camera to count doughnuts. The problem was keeping stock counts up to date. That conversation taught me to ask how often a count goes wrong and what it costs before deciding whether computer vision is worth building.",
+      "Staff told me the interface was hard to follow. I simplified the steps and built an interactive tour so people could try each action on the screen where they’d actually use it.",
     ],
     [
       "scope",
       "Choosing what to ship",
       "A request for fairer task assignments turned out to be partly about training. Some people kept getting the same jobs because only they knew the steps. Putting instructions beside the task was a useful first step.",
+    ],
+    [
+      "documentation",
+      "One Markdown file per page",
+      "Updating the docs was awkward for new contributors. I wanted a change to the instructions to be as simple as editing a Markdown file. I rewrote the docs system so the folder structure determines the URL and the site builds the navigation from those files. Contributors and coding assistants can read the same instructions in the repository.",
+    ],
+    [
+      "review",
+      "How I review AI-assisted changes",
+      "I use AI to explore designs, draft code and suggest tests. I read the changes myself, including contributor pull requests, and use CodeRabbit for another review. When something breaks, I compare the inputs and outputs and look for what the failing cases have in common.",
     ],
     [
       "lessons",

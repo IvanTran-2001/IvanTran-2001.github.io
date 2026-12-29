@@ -11,6 +11,7 @@ struct Section:Decodable {
     let lines:[String]?
 }
 struct Resume:Decodable {
+    let location:String
     let sections:[Section]
     let contact:[[String]]
 }
@@ -65,7 +66,7 @@ y+=11
 draw("Full-Stack Software Engineer",nameEnd+18,14,true,blue)
 y+=30
 let email = resume.contact[0]
-let cityEnd = draw("Melbourne, Australia  |",margin,10.5,false,muted)
+let cityEnd = draw(resume.location+"  |",margin,10.5,false,muted)
 draw(email[0],cityEnd+6,10.5,true,blue,email[1])
 y+=17
 var x = margin
@@ -113,6 +114,7 @@ func expect(_ phrase:String) {
     remaining = remaining[range.upperBound...]
 }
 expect("Ivan Tran")
+expect(resume.location)
 for contact in resume.contact { expect(contact[0]) }
 for section in resume.sections {
     expect(section.title.uppercased())
