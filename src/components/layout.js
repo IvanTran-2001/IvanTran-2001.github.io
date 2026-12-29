@@ -1,0 +1,95 @@
+import { preferences, tracker } from "./navigation.js";
+import { icon } from "./icons.js";
+import { resume, github, linkedin, email } from "../content/profile.js";
+
+// A real separator stays centred even when labels wrap or fonts change.
+export function meta(text) {
+  return text
+    .split(" · ")
+    .map((label) => `<span>${label}</span>`)
+    .join(" ");
+}
+
+function linkSymbol(url) {
+  if (url.startsWith("mailto:")) return "mail";
+  if (url.endsWith(".pdf")) return "file";
+  if (url.includes("/pull/")) return "pull";
+  if (url.startsWith(github)) return "github";
+  if (url === linkedin) return "linkedin";
+  if (url.includes("loom.com")) return "play";
+  if (url.includes("apps.apple.com") || url.endsWith("friendchise-mobile.html"))
+    return "phone";
+  if (url.includes("leetcode.com")) return "code";
+  if (url.endsWith("/doc")) return "book";
+  if (url.startsWith("https:")) return "external";
+  return url.startsWith("#") ? "down" : "right";
+}
+export function link([label, url, symbol = linkSymbol(url)], style = "") {
+  const newTab = url.endsWith(".pdf");
+  const attrs = newTab
+    ? ` target="_blank" rel="noopener noreferrer" aria-label="${label} (PDF, opens in a new tab)" title="Open PDF in a new tab"`
+    : "";
+  const trailing = ["down", "right", "external"].includes(symbol);
+  return `<a href="${url.replaceAll("&", "&amp;")}" class="link ${style}"${attrs}>${trailing ? label + icon(symbol) : icon(symbol) + label}</a>`;
+}
+export const links = (items) =>
+  `<div class="links">${items.map((item) => link(item)).join("")}</div>`;
+export function projectLinks(items) {
+  const [first, second, ...rest] = items;
+  return `<div class="project-links">${link(first, "button primary")}${second ? link(second) : ""}${rest.length ? `<details><summary>More links</summary>${links(rest)}</details>` : ""}</div>`;
+}
+export const stats = (items) =>
+  `<dl class="stats">${items.map(([n, label]) => `<div><dt>${n}</dt><dd>${label}</dd></div>`).join("")}</dl>`;
+
+export function layout({ title, description, content, project = false }) {
+  const base = project ? "../" : "",
+    home = project ? "../index.html" : "";
+  return `<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title>
+<meta name="description" content="${description}">
+<link rel="icon" href="${base}favicon.svg">
+<link rel="apple-touch-icon" href="${base}apple-touch-icon.png">
+<script>try{if(localStorage.getItem("ivan-theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}</script>
+<link rel="stylesheet" href="${base}site.css">
+<script defer src="${base}ui/navigation.js"></script>
+<script defer src="${base}ui/motion.js"></script>
+${
+  project
+    ? ""
+    : `<script defer src="${base}ui/gallery.js"></script>
+<script defer src="${base}ui/puzzle.js"></script>`
+}
+<link rel="stylesheet" href="${base}lightbox.css">
+<script src="${base}lightbox.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="progress" aria-hidden="true"></div><div class="wrap bar">
+<a class="brand" href="${home || "#top"}"><img src="${base}favicon.svg" alt="" width="34" height="34">Ivan Tran</a>
+<nav aria-label="Main" id="main-nav">${["Work", "Experience", "About", "Contact"].map((x) => `<a href="${x === "Contact" ? "" : home}#${x.toLowerCase()}">${x}</a>`).join("")}</nav>
+<div class="tools">${preferences()}${link(["Resume", base + resume], "button small")}<button hidden aria-label="Menu" aria-expanded="false" aria-controls="main-nav" id="menu">${icon("menu")}${icon("close")}</button></div>
+</div></header>
+${project ? "" : tracker()}
+<main id="main" class="wrap">${content}</main>
+<footer id="contact"><div class="wrap">
+<div class="foot"><div><h2>Get in touch<span>.</span></h2>
+<p>Open to software engineering roles in Melbourne or remote.</p>
+${link([email, "mailto:" + email], "email")}</div>
+${links([
+  ["GitHub", github],
+  ["LinkedIn", linkedin],
+])}</div>
+<details><summary>Send a message</summary>
+<form action="https://formspree.io/f/mgaveajk" method="post" id="contact-form">
+<label>Name<input id="cf-name" required autocomplete="name" name="name"></label>
+<label>Email<input id="cf-email" required autocomplete="email" name="email" type="email"></label>
+<label>Subject (optional)<input id="cf-subject" name="subject"></label>
+<label>Message<textarea id="cf-message" rows="4" name="message" required></textarea></label>
+<button class="button">Send message ${icon("mail")}</button></form></details>
+<div class="bottom">© Ivan Tran · Melbourne, Australia <a class="link" href="#top">Back to top ${icon("up")}</a></div>
+</div></footer></body></html>`;
+}

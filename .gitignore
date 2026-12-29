@@ -1,1 +1,5 @@
 .DS_Store
+/dist/
+/node_modules/
+# Historical media and notes kept locally. Pages publishes only dist/.
+/archive/

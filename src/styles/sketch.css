@@ -1,0 +1,125 @@
+:root {
+  --stroke: polygon(
+    0 60%,
+    28% 24%,
+    67% 8%,
+    98% 21%,
+    100% 49%,
+    68% 47%,
+    33% 72%,
+    2% 95%
+  );
+  --dot: color-mix(in srgb, var(--blue) 13%, transparent);
+}
+/* Fade the dot paper before the longer reading sections. */
+body {
+  background-image:
+    linear-gradient(transparent, var(--paper) 680px),
+    radial-gradient(var(--dot) 0.9px, transparent 1px);
+  background-size:
+    100% 100%,
+    20px 20px;
+}
+.system {
+  margin-top: 0;
+}
+:is(.tag, .meta, .tech, .place) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 0.55em;
+}
+:is(.tag, .meta, .tech, .place) > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+}
+:is(.tag, .meta, .tech, .place) > span + span::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.67;
+}
+.place i {
+  flex: none;
+}
+#about strong:not(#skills strong) {
+  background: linear-gradient(
+    transparent 65%,
+    color-mix(in srgb, var(--marker) 49%, transparent) 65% 94%,
+    transparent 94%
+  );
+}
+[data-theme="dark"] #about strong:not(#skills strong) {
+  background: linear-gradient(
+    transparent 85%,
+    var(--marker) 85% 94%,
+    transparent 94%
+  );
+}
+
+.link,
+.puzzle-row button {
+  position: relative;
+}
+:where(.button, .link, .puzzle-row button)::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 6px;
+  clip-path: var(--stroke);
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.button::after {
+  left: 12%;
+  right: 12%;
+  bottom: 3px;
+  background: var(--marker);
+}
+[data-theme="dark"] .button:not(.primary):not(:hover)::after {
+  background: var(--action);
+}
+:is(.button, .link:not(.button), .puzzle-row button):is(
+    :hover,
+    :focus-visible
+  )::after {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion="on"] :is(.button, .link, .puzzle-row button)::after {
+    transition: transform 0.23s ease-out;
+  }
+}
+@media (min-width: 950px) {
+  .bench {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @supports (grid-template-rows: subgrid) {
+    .bench {
+      row-gap: 0;
+    }
+    .bench article {
+      display: grid;
+      grid-row: span 5;
+      grid-template-rows: subgrid;
+    }
+    .bench p {
+      margin-bottom: 26px;
+    }
+    .desk-paper {
+      margin: 0;
+    }
+    .bench article > .link {
+      align-self: center;
+      margin-top: 12px;
+    }
+  }
+}

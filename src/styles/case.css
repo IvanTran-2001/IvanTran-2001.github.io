@@ -1,0 +1,124 @@
+.case {
+  max-width: 1000px;
+  margin: auto;
+  padding: 40px 0 var(--space);
+}
+.back {
+  display: inline-flex;
+  font-size: 15px;
+  color: var(--muted);
+  margin-bottom: 55px;
+}
+.case h1 {
+  font-size: clamp(40px, 6vw, 84px);
+  overflow-wrap: anywhere;
+}
+.lead {
+  font-size: clamp(18px, 2vw, 23px);
+  max-width: 740px;
+  line-height: 1.5;
+  margin: 20px 0 28px;
+}
+.case .stats,
+.reading,
+.next {
+  margin-top: 54px;
+}
+.reading,
+.next {
+  border-top: 1px solid var(--line);
+  padding-top: 45px;
+}
+.reading {
+  display: grid;
+  grid-template-columns: 26% 1fr;
+  gap: 6%;
+  align-items: start;
+}
+.reading nav {
+  position: sticky;
+  top: 115px;
+  display: grid;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.reading strong {
+  color: var(--ink);
+}
+.reading section + section {
+  margin-top: 42px;
+}
+.reading h2 {
+  font-size: clamp(26px, 3vw, 34px);
+  margin-bottom: 14px;
+  letter-spacing: -0.04em;
+}
+.reading p {
+  font-size: 18px;
+  line-height: 1.7;
+}
+.reading figure {
+  margin-top: 24px;
+}
+.screens {
+  display: flex;
+  gap: 2%;
+  background: #edf1fb;
+  border-radius: 15px;
+  padding: 4%;
+  justify-content: center;
+  align-items: center;
+}
+.screens > * {
+  min-width: 0;
+  width: 100%;
+  border-radius: 8px;
+  max-height: 540px;
+  object-fit: contain;
+}
+figcaption {
+  margin-top: 10px;
+}
+@media (max-width: 760px) {
+  .reading {
+    display: block;
+    margin-top: 32px;
+    padding-top: 30px;
+  }
+  .reading nav {
+    position: static;
+    margin-bottom: 35px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+  .reading nav strong {
+    width: 100%;
+  }
+  .reading nav a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .case {
+    padding-top: 22px;
+  }
+  .back {
+    margin-bottom: 32px;
+  }
+  .reading p {
+    font-size: 16px;
+  }
+}
+.reading > div {
+  min-width: 0;
+}
+.reading nav {
+  max-height: calc(100svh - 140px);
+  overflow: auto;
+}
+@media (max-width: 760px) {
+  .reading nav {
+    max-height: none;
+  }
+}

@@ -1,0 +1,99 @@
+import "./build.js";
+import { meta } from "../src/components/layout.js";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import { credentials, active, total, mercor } from "../src/content/mercor.js";
+import { resume } from "../src/content/profile.js";
+import { resumeData } from "../src/content/resume.js";
+
+const read = (path) => readFileSync("dist/" + path, "utf8");
+const home = read("index.html");
+const html = [
+  home,
+  ...readdirSync("dist/projects")
+    .filter((x) => x.endsWith(".html"))
+    .map((x) => read("projects/" + x)),
+].join("\n");
+assert.equal(new Set(credentials.map((c) => c.url)).size, credentials.length);
+for (const { url, title } of credentials) {
+  assert.match(
+    url,
+    /^https:\/\/work\.mercor\.com\/learn\/verify\/MRC-\d{4}-[A-Z0-9]+$/,
+  );
+  assert(home.includes(url) && home.includes(title));
+}
+assert(active >= 0 && active <= total);
+assert(home.includes(mercor.role) && home.includes(meta(mercor.count)));
+assert(!html.includes("undefined"));
+for (const file of readdirSync("dist/media", {
+  recursive: true,
+  withFileTypes: true,
+})) {
+  if (file.isFile())
+    assert(html.includes("/" + file.name + '"'), "Unused media: " + file.name);
+}
+const pdf = readFileSync("dist/" + decodeURIComponent(resume));
+assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
+for (const section of resumeData.sections)
+  for (const { url } of section.items ?? []) {
+    const id = new URL(url).hash.slice(1);
+    if (id)
+      assert(home.includes('id="' + id + '"'), "Missing resume target " + id);
+  }
+console.log("Checked course links, public counts, media and résumé targets.");
+
+// Verify the static fallback and controls without requiring a browser on Pages.
+for (const page of [
+  home,
+  ...readdirSync("dist/projects")
+    .filter((name) => name.endsWith(".html"))
+    .map((name) => read("projects/" + name)),
+]) {
+  for (const id of ["menu", "main-nav", "theme", "motion"]) {
+    assert(page.includes('id="' + id + '"'), "Missing control " + id);
+  }
+  for (const [, id] of page.matchAll(/aria-controls="([^"]+)"/g))
+    assert(page.includes('id="' + id + '"'), "Unlinked control " + id);
+}
+const slides = [...home.matchAll(/<div class="slide frame-\d+"[^>]*>/g)];
+assert(slides.length > 1);
+assert.equal(slides.filter(([tag]) => !tag.includes(" hidden")).length, 1);
+assert.equal(home.match(/class="device device-/g)?.length, 4);
+assert.equal(home.match(/data-counter/g)?.length, 4);
+console.log("Checked navigation, highlights and gallery fallback.");
+
+const resumeLinks = [
+  ...html.matchAll(/<a [^>]*href="(?:\.\.\/)?Ivan-Tran-Resume\.pdf"[^>]*>/g),
+];
+assert.equal(
+  resumeLinks.length,
+  1 +
+    readdirSync("dist/projects").filter((file) => file.endsWith(".html"))
+      .length,
+);
+for (const [anchor] of resumeLinks) {
+  assert(
+    anchor.includes('target="_blank"') &&
+      anchor.includes("noopener") &&
+      anchor.includes("opens in a new tab"),
+    "Resume link should open separately and announce it",
+  );
+}
+assert(home.includes("icon-github") && home.includes("icon-linkedin"));
+console.log("Verified new-tab résumé links and social icons.");
+
+import { runInNewContext } from "node:vm";
+const puzzle = runInNewContext(read("ui/puzzle.js"));
+assert.equal(home.match(/data-tile=/g)?.length, 9);
+for (const config of puzzle.puzzles) {
+  const board = puzzle.makeBoard(config);
+  assert(!puzzle.trace(board).won);
+  board.forEach((tile, i) => (tile.turn += config[1][i]));
+  assert(puzzle.trace(board).won);
+  for (const tile of board) {
+    tile.turn++;
+    assert(!puzzle.trace(board).won);
+    tile.turn--;
+  }
+}
+console.log("Checked all cable puzzle solutions and broken connections.");
