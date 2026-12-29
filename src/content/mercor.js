@@ -14,6 +14,7 @@ export const total = 4,
   active = 2;
 export const recognition = {
   year: 2026,
+  file: "Mercor-2026.pdf",
   rank: "top 7%",
   group: "Software Engineering experts",
 };
@@ -23,5 +24,6 @@ export const mercor = {
   role: "AI Evaluation Contributor [Contract]",
   text: `Mercor’s ${recognition.year} year in review placed me in the <strong>${recognition.rank}</strong> of its ${recognition.group}. I assess AI responses for accuracy and clarity and explain what needs correcting.`,
   count: `${total} projects · ${active} active`,
+  links: [["View recognition", recognition.file, "file"]],
   credentials,
 };

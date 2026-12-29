@@ -2,7 +2,13 @@ import "./build.js";
 import { meta } from "../src/components/layout.js";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { credentials, active, total, mercor } from "../src/content/mercor.js";
+import {
+  credentials,
+  active,
+  total,
+  mercor,
+  recognition,
+} from "../src/content/mercor.js";
 import { resume } from "../src/content/profile.js";
 import { resumeData } from "../src/content/resume.js";
 
@@ -25,6 +31,17 @@ for (const { url, title } of credentials) {
 assert(active >= 0 && active <= total);
 assert(home.includes(mercor.role) && home.includes(meta(mercor.count)));
 assert(!html.includes("undefined"));
+assert(
+  home.includes(`href="${recognition.file}"`) &&
+    home.includes("View recognition"),
+);
+assert.equal(
+  readFileSync("dist/" + recognition.file)
+    .subarray(0, 5)
+    .toString(),
+  "%PDF-",
+);
+
 for (const file of readdirSync("dist/media", {
   recursive: true,
   withFileTypes: true,
