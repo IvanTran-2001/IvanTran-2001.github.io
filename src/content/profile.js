@@ -1,3 +1,4 @@
+import { destination } from "../components/destination.js";
 import { mercor } from "./mercor.js";
 export const github = "https://github.com/IvanTran-2001";
 export const linkedin = "https://www.linkedin.com/in/ivan-tran-dev";
@@ -34,7 +35,7 @@ export const intro = {
   stack: "TypeScript · React · Next.js · PostgreSQL",
   about: [
     "I’m competitive. I once ranked <strong>#2 in Australia</strong> and <strong>#128 worldwide</strong> in Clash of Clans. I’ve solved <strong>200+ LeetCode problems</strong>, and the ones I remember are the ones I had to come back to.",
-    'My favourite puzzle at work was a set of <a href="projects/echt-warehouse.html#issues-encountered">missing warehouse items</a>. I couldn’t see the software vendor’s code, but I could compare the old and new reports. Every missing row had the same date. That gave the developer the clue they needed.',
+    `My favourite puzzle at work was a set of <a ${destination("projects/echt-warehouse.html#issues-encountered")}>missing warehouse items</a>. I couldn’t see the software vendor’s code, but I could compare the old and new reports. Every missing row had the same date. That gave the developer the clue they needed.`,
   ],
   skills:
     "I work mainly in <strong>TypeScript</strong>, with React and Next.js for the web, React Native and Expo for iOS, and Node.js and PostgreSQL on the backend. I test with Vitest and Playwright.",

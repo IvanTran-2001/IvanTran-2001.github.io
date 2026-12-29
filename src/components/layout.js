@@ -1,3 +1,4 @@
+import { destination } from "./destination.js";
 import { preferences, tracker } from "./navigation.js";
 import { icon } from "./icons.js";
 import { resume, github, linkedin, email } from "../content/profile.js";
@@ -25,12 +26,8 @@ function linkSymbol(url) {
   return url.startsWith("#") ? "down" : "right";
 }
 export function link([label, url, symbol = linkSymbol(url)], style = "") {
-  const newTab = url.endsWith(".pdf");
-  const attrs = newTab
-    ? ` target="_blank" rel="noopener noreferrer" aria-label="${label} (PDF, opens in a new tab)" title="Open PDF in a new tab"`
-    : "";
   const trailing = ["down", "right", "external"].includes(symbol);
-  return `<a href="${url.replaceAll("&", "&amp;")}" class="link ${style}"${attrs}>${trailing ? label + icon(symbol) : icon(symbol) + label}</a>`;
+  return `<a ${destination(url)} class="link ${style}">${trailing ? label + icon(symbol) : icon(symbol) + label}</a>`;
 }
 export const links = (items) =>
   `<div class="links">${items.map((item) => link(item)).join("")}</div>`;
@@ -69,8 +66,8 @@ ${
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="progress" aria-hidden="true"></div><div class="wrap bar">
-<a class="brand" href="${home || "#top"}"><img src="${base}favicon.svg" alt="" width="34" height="34">Ivan Tran</a>
-<nav aria-label="Main" id="main-nav">${["Work", "Experience", "About", "Contact"].map((x) => `<a href="${x === "Contact" ? "" : home}#${x.toLowerCase()}">${x}</a>`).join("")}</nav>
+<a class="brand" ${destination(home || "#top")}><img src="${base}favicon.svg" alt="" width="34" height="34">Ivan Tran</a>
+<nav aria-label="Main" id="main-nav">${["Work", "Experience", "About", "Contact"].map((x) => `<a ${destination((x === "Contact" ? "" : home) + "#" + x.toLowerCase())}>${x}</a>`).join("")}</nav>
 <div class="tools">${preferences()}${link(["Resume", base + resume], "button small")}<button hidden aria-label="Menu" aria-expanded="false" aria-controls="main-nav" id="menu">${icon("menu")}${icon("close")}</button></div>
 </div></header>
 ${project ? "" : tracker()}

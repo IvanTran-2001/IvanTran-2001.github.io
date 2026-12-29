@@ -1,3 +1,4 @@
+import { destination } from "./destination.js";
 import { workbench } from "./workshop.js";
 import { gallery } from "./gallery.js";
 import { highlights } from "./navigation.js";
@@ -23,7 +24,7 @@ ${gallery()}
 <div class="tag">${meta(projects.friendchise.category)}</div>
 <h3>FriendChise</h3>
 <p>${projects.friendchise.preview}</p>
-<p id="project-friendchise-mobile">${projects["friendchise-mobile"].preview} <a href="projects/friendchise-mobile.html">Explore the iOS app</a></p>
+<p id="project-friendchise-mobile">${projects["friendchise-mobile"].preview} <a ${destination("projects/friendchise-mobile.html")}>Explore the iOS app</a></p>
 <div class="project-links">
 ${link(["Read case study", "projects/friendchise.html"], "button primary")}
 ${link(["Live site", live, "globe"])}
@@ -32,13 +33,13 @@ ${link(["Live site", live, "globe"])}
 <details id="walkthrough">
 <summary><span>${icon("play")} Watch FriendChise in 31 seconds</span></summary>
 <video controls playsinline preload="none" poster="media/friendchise/task-poster.jpg" src="media/friendchise/walkthrough.mp4" aria-describedby="demo-note" aria-label="FriendChise tasks and timetable"></video>
-<p id="demo-note">Silent walkthrough · Tasks at 0:00 and the weekly timetable at 0:09. <a href="projects/friendchise-lessons-challenges.html#state">How I kept the sidebar in sync</a></p>
+<p id="demo-note">Silent walkthrough · Tasks at 0:00 and the weekly timetable at 0:09. <a ${destination("projects/friendchise-lessons-challenges.html#state")}>How I kept the sidebar in sync</a></p>
 </details>
 ${stats(pilot)}
 </article>`;
 }
 function selected([slug, item]) {
-  return `<article id="${item.anchor}"><a class="preview" href="projects/${slug}.html" aria-label="Read ${item.title}">${visual(item.visual)}</a>
+  return `<article id="${item.anchor}"><a class="preview" ${destination("projects/" + slug + ".html")} aria-label="Read ${item.title}">${visual(item.visual)}</a>
 <div class="tag">${meta(item.category)}</div><h3>${item.title}</h3><p>${item.summary}</p>
 ${link(["Read case study", "projects/" + slug + ".html"])}</article>`;
 }
@@ -47,7 +48,7 @@ function additionalProjects() {
     .filter(([, item]) => item.thumbnail)
     .map(
       ([slug, item]) =>
-        `<a class="entry" id="${item.anchor}" href="projects/${slug}.html"><img loading="lazy" alt="" src="media/${item.thumbnail}"><b>${item.title}</b><span class="meta">${meta(item.category)}</span>${icon("right")}</a>`,
+        `<a class="entry" id="${item.anchor}" ${destination("projects/" + slug + ".html")}><img loading="lazy" alt="" src="media/${item.thumbnail}"><b>${item.title}</b><span class="meta">${meta(item.category)}</span>${icon("right")}</a>`,
     )
     .join("");
 }

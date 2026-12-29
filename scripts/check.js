@@ -97,3 +97,19 @@ for (const config of puzzle.puzzles) {
   }
 }
 console.log("Checked all cable puzzle solutions and broken connections.");
+
+// Check the rendered pages, including cards, SVG anchors and inline links.
+const anchors = [...html.matchAll(/<a\s[^>]*?href="([^"]+)"[^>]*>/g)];
+for (const [tag, href] of anchors) {
+  if (/^(#|mailto:)/.test(href) || tag.includes('class="back"')) {
+    assert(!tag.includes("target="), "Keep navigation in place: " + href);
+    continue;
+  }
+  assert(
+    tag.includes('target="_blank"') &&
+      tag.includes('rel="noopener noreferrer"') &&
+      tag.includes("opens in a new tab"),
+    "Missing new-tab handling: " + href,
+  );
+}
+console.log("Checked destinations for " + anchors.length + " links.");

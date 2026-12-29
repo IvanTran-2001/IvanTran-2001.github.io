@@ -1,3 +1,4 @@
+import { destination } from "./destination.js";
 // Inline SVG keeps the actual case study links usable without client-side JS.
 const web = "projects/friendchise.html#";
 const devices = [
@@ -13,7 +14,7 @@ const devices = [
 
 function device(index, drawing) {
   const [id, label, href] = devices[index];
-  return `<a class="device device-${id}" href="${href}" aria-label="${label}" data-info="${label}">
+  return `<a class="device device-${id}" ${destination(href)} aria-label="${label}" data-info="${label}">
  <g class="float" style="--phase:-${index * 1.6}s"><g class="lift">${drawing}</g></g></a>`;
 }
 

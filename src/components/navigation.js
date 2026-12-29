@@ -1,3 +1,4 @@
+import { destination } from "./destination.js";
 import { icon } from "./icons.js";
 import { pilot } from "../content/profile.js";
 
@@ -12,7 +13,7 @@ export function highlights() {
       "projects/friendchise.html#impact",
     ],
   ];
-  return `<nav class="highlights" aria-label="Career highlights">${items.map(([value, label, href]) => `<a href="${href}" aria-label="${value} ${label}"><strong data-counter>${value}</strong><span>${label}</span></a>`).join("")}</nav>`;
+  return `<nav class="highlights" aria-label="Career highlights">${items.map(([value, label, href]) => `<a ${destination(href)} aria-label="${value} ${label}"><strong data-counter>${value}</strong><span>${label}</span></a>`).join("")}</nav>`;
 }
 
 export function tracker() {
