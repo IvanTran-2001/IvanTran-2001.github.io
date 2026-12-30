@@ -51,11 +51,11 @@
     }
     & .lift {
       transition:
-        transform 0.28s ease,
+        transform 0.34s cubic-bezier(.2,1.65,.4,1),
         filter 0.28s ease;
     }
     & .device:is(:hover, :focus-visible) .lift {
-      transform: translateY(-7px);
+      transform: translateY(-8px) scale(1.065) rotate(2deg);
     }
     & .slide:not([hidden]) {
       animation: appear 0.38s ease-out;

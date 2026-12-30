@@ -217,7 +217,7 @@ header {
 }
 .device:focus-visible .lift,
 .device:hover .lift {
-  filter: drop-shadow(0 5px 5px #4564fa55);
+  filter: drop-shadow(0 8px 4px #233b8238);
 }
 .highlights {
   display: grid;

@@ -19,5 +19,5 @@ function validator() {
 }
 const visuals = { stock: warehouse, order: validator };
 export function visual(key) {
-  return `<div class="art ${key}" aria-hidden="true">${visuals[key]()}</div>`;
+  return `<div class="art ${key} sheet graph" aria-hidden="true">${visuals[key]()}</div>`;
 }

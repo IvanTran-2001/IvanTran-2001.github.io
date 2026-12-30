@@ -17,7 +17,7 @@ export function experienceRow({
   credentials,
   links: items,
 }) {
-  return `<article class="row" id="${id}"><div><h3>${name}</h3><p class="meta">${meta(role)}</p>${count ? `<p class="count meta">${meta(count)}</p>` : ""}</div>
+  return `<article class="row sheet" id="${id}"><div><h3>${name}</h3><p class="meta">${meta(role)}</p>${count ? `<p class="count meta">${meta(count)}</p>` : ""}</div>
  <div${id === "open-source" ? ' id="devtasks-contrib"' : ""}><p>${text}</p>
  ${items?.length ? links(items) : ""}
  ${credentials ? courses(credentials) : ""}</div></article>`;

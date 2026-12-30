@@ -87,7 +87,7 @@ ${
 ${project ? "" : tracker()}
 <main id="main" class="wrap">${content}</main>
 <footer id="contact"><div class="wrap">
-<div class="foot"><div><h2>Get in touch<span>.</span></h2>
+<div class="foot sheet postcard"><div><h2>Get in touch<span>.</span></h2>
 <p>I’m looking for a full-stack engineering role in Melbourne or a remote role in Australia.</p>
 <p class="availability">Australian citizen · Available to start immediately</p></div>
 <div class="contact-options">

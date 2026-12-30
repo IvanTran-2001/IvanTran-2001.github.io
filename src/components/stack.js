@@ -13,9 +13,19 @@ const devices = [
 ];
 
 function device(index, drawing) {
+  // Keep a fixed hit area under each drawing while the foreground lifts.
+  const [x, y, width, height, accent] = [
+    [42, 76, 270, 157, "20 58"],
+    [390, 70, 85, 185, "370 70"],
+    [131, 320, 180, 65, "116 325"],
+    [373, 328, 100, 70, "356 334"],
+  ][index];
   const [id, label, href] = devices[index];
   return `<a class="device device-${id}" ${destination(href)} aria-label="${label}" data-info="${label}">
- <g class="float" style="--phase:-${index * 1.6}s"><g class="lift">${drawing}</g></g></a>`;
+ <rect x="${x}" y="${y}" width="${width}" height="${height}" fill="transparent"/>
+ <g class="float" style="--phase:-${index * 1.6}s"><g class="lift">${drawing}
+ <path class="ink-rays" transform="translate(${accent})" d="M0 0l-8-10M8-5l-1-14M-5 10l-12-3"
+  fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" pointer-events="none"/></g></g></a>`;
 }
 
 function browser() {
@@ -105,11 +115,11 @@ function database() {
 }
 export function stack() {
   const paths = [
-    "M170 204v50q0 9 10 12l39 13q9 3 9 15v13",
-    "M389 200l-73 29q-9 4-9 14v19q0 10-9 14l-36 20",
-    "M305 352l29 10q10 4 20 0l30-13",
+    "M170 204Q160 261 195 268T228 307",
+    "M389 200Q308 234 308 249T262 296",
+    "M305 352Q343 378 384 349",
   ];
-  return `<figure class="system">
+  return `<figure class="system sheet graph taped">
  <svg class="stack" viewBox="0 0 530 435" role="group" aria-label="Explore the FriendChise architecture">
  <defs><linearGradient id="indigo" x2="1" y2="1"><stop stop-color="#699aff"/><stop offset="1" stop-color="#213cef"/></linearGradient>
  <linearGradient id="metal"><stop stop-color="#9cb6fa"/><stop offset=".5" stop-color="#f8fbff"/><stop offset="1" stop-color="#91a3ee"/></linearGradient>
@@ -125,12 +135,12 @@ export function stack() {
      (
        d,
        i,
-     ) => `<path d="${d}" fill="none" stroke="#829ad8" stroke-width="2" stroke-dasharray="4 4"/>
+     ) => `<path d="${d}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"/>
  <path class="packet" pathLength="100" d="${d}" style="--phase:-${i * 0.73}s" stroke-linecap="round" fill="none" stroke="#426aff" stroke-width="6" stroke-dasharray="5 100"/>`,
    )
    .join("")}
  ${browser()}${phone()}${server()}${database()}
  </g></svg>
- <figcaption>Explore the FriendChise sketch</figcaption>
+ <figcaption>Explore the FriendChise stack ↗</figcaption>
  </figure>`;
 }

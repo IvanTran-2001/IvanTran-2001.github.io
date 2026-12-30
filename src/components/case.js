@@ -15,7 +15,7 @@ function media(asset) {
             `<img class="expandable" loading="lazy" alt="${caption}${file.includes(" ") ? " — step " + (i + 1) : ""}" src="../media/${src}">`,
         )
         .join("");
-  return `<figure><div class="screens">${content}</div><figcaption>${caption}</figcaption></figure>`;
+  return `<figure class="sheet photo"><div class="screens">${content}</div><figcaption class="hand">${caption}</figcaption></figure>`;
 }
 export function casePage(item, next) {
   const words = item.sections.reduce(

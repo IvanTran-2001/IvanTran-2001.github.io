@@ -107,8 +107,7 @@ main > section:not(.hero) {
   margin-top: auto;
   color: var(--blue);
 }
-.entry,
-.row + .row {
+.entry {
   border-top: 1px solid var(--line);
 }
 #more-work {
@@ -142,11 +141,11 @@ main > section:not(.hero) {
   margin-bottom: 10px;
 }
 #experience .row {
-  padding-top: 36px;
-  margin-top: 36px;
+  padding: clamp(18px, 3vw, 34px);
+  margin-top: 16px;
 }
 #experience h2 + .row {
-  margin-top: 8px;
+  margin-top: 30px;
 }
 #about p {
   font-size: 19px;
@@ -225,8 +224,7 @@ main > section:not(.hero) {
   }
   #experience .row {
     gap: 14px;
-    padding-top: 26px;
-    margin-top: 26px;
+    margin-top: 14px;
   }
 }
 @media (max-width: 365px) {

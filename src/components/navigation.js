@@ -40,7 +40,7 @@ export function sectionIndex(sections) {
   const entries = sections.map(([id, title], i) =>
     `<a href="#${id}"><span class="index-number" aria-hidden="true">${i + 1}${icon("loop")}</span><span>${title}</span></a>`
   );
-  return `<nav class="section-index" aria-label="On this page">
+  return `<nav class="section-index sheet" aria-label="On this page">
     <strong class="hand">${icon("pencil")} On this page</strong>
     ${entries.join("")}
   </nav>`;
