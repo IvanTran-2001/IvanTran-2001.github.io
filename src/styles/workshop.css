@@ -230,3 +230,19 @@
     min-height: 0;
   }
 }
+
+#project-touchdesk > .links {
+  margin-top: 16px;
+  align-self: center;
+  gap: 10px 20px;
+}
+@media (max-width: 440px) {
+  #project-touchdesk > .links {
+    column-gap: 12px;
+  }
+  #project-touchdesk > .links .link {
+    font-size: 14px;
+    gap: 5px;
+    min-height: 44px;
+  }
+}

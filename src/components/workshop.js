@@ -1,4 +1,4 @@
-import { link, meta } from "./layout.js";
+import { links, meta } from "./layout.js";
 import { icon } from "./icons.js";
 import { workshop } from "../content/workshop.js";
 
@@ -8,7 +8,7 @@ export function workbench() {
  <h2>On my workbench<span>.</span></h2>
  <div class="bench">
  <article id="project-touchdesk">
- <div class="tag">${meta("TouchDesk · macOS prototype")}</div>
+ <div class="tag">${meta("TouchDesk · macOS preview")}</div>
  <h3>Two screens, one cursor</h3>
  <p>${workshop.touch}</p>
  <figure class="desk-paper">
@@ -29,7 +29,7 @@ export function workbench() {
  <g fill="var(--blue)" stroke="none" class="hand"><text x="187" y="24">mouse stays here</text><text x="165" y="192">touch lands here</text></g></svg>
  <figcaption>Design goal · independent mouse and touch input</figcaption>
  </figure>
- ${link(["Read my TouchDesk notes", "projects/touchdesk.html"])}
+ ${links(workshop.links)}
  </article>
  <article id="puzzle" class="challenge" hidden>
  <div class="tag"><span>A puzzle for you</span><span data-level></span></div>

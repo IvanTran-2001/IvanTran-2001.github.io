@@ -182,3 +182,13 @@ const before = requests;
 await widget(true);
 assert.equal(requests, before);
 console.log("Verified GitHub fallback, unique human contributors and caching.");
+
+const desk = read("projects/touchdesk.html");
+const releaseBase = "https://github.com/IvanTran-2001/TouchDesk/releases/";
+const version = home.match(/TouchDesk\/releases\/tag\/v([\d.]+)"/)?.[1];
+assert(version, "Missing TouchDesk release link on the homepage");
+for (const format of ["zip", "pkg"]) {
+  const asset = `TouchDesk-${version}-macOS-universal.${format}`;
+  assert(desk.includes(releaseBase + "download/v" + version + "/" + asset));
+}
+console.log("Verified TouchDesk release and package versions match.");
