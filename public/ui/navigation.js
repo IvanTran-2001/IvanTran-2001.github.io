@@ -81,15 +81,15 @@
         ),
       );
     const distance = Math.abs(destination() - start);
-    if (root.dataset.motion !== "on" || distance < 2) {
-      target.scrollIntoView({ block: "start", behavior: "auto" });
+    if (root.dataset.scroll === "instant" || distance < 2) {
+      window.scrollTo({ top: destination(), behavior: "instant" });
       return;
     }
-    const duration = Math.min(780, 320 + distance * 0.19);
+    const duration = Math.min(1650, 650 + distance * 0.32);
     const began = performance.now();
     function step(now) {
       const t = Math.min(1, Math.max(0, (now - began) / duration));
-      const ease = t * t * (3 - 2 * t);
+      const ease = (1 - Math.cos(Math.PI * t)) / 2;
       window.scrollTo({
         top: start + (destination() - start) * ease,
         behavior: "instant",

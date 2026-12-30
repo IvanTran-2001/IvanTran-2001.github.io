@@ -5,14 +5,20 @@
   const system = document.querySelector(".system");
   const animations = new Set();
   let paused = false;
+  let smoothWhenReduced = false;
   try {
+    smoothWhenReduced = localStorage.getItem("ivan-smooth-scroll") === "on";
     paused = localStorage.getItem("ivan-motion") === "off";
   } catch {}
   const allowed = () => !reduced.matches && !paused;
   function apply() {
     root.dataset.motion = allowed() ? "on" : "off";
-    button.hidden = reduced.matches;
-    button.title = paused ? "Enable animations" : "Pause animations";
+    // A visitor can opt into section scrolling without enabling decorative motion.
+    const smooth = reduced.matches ? smoothWhenReduced : allowed();
+    root.dataset.scroll = smooth ? "smooth" : "instant";
+    button.title = reduced.matches
+      ? (smooth ? "Disable smooth scrolling" : "Enable smooth scrolling")
+      : (paused ? "Enable animations" : "Pause animations");
     button.setAttribute("aria-label", button.title);
     if (!allowed()) {
       for (const animation of animations) animation.cancel();
@@ -21,6 +27,14 @@
     document.dispatchEvent(new Event("motionchange"));
   }
   button.onclick = () => {
+    if (reduced.matches) {
+      smoothWhenReduced = !smoothWhenReduced;
+      try {
+        localStorage.setItem("ivan-smooth-scroll", smoothWhenReduced ? "on" : "off");
+      } catch {}
+      apply();
+      return;
+    }
     paused = !paused;
     try {
       localStorage.setItem("ivan-motion", paused ? "off" : "on");

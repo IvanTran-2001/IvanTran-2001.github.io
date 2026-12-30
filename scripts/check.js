@@ -97,7 +97,11 @@ for (const [anchor] of resumeLinks) {
   );
 }
 assert(home.includes("icon-github") && home.includes("icon-linkedin"));
-console.log("Verified new-tab résumé links and social icons.");
+for (const file of [resume, "Mercor-2026.pdf"]) {
+  assert(home.includes('href="' + file + '" data-preview='));
+  assert(readFileSync("dist/" + file.replace(".pdf", ".png")).length > 0);
+}
+console.log("Verified PDF previews, fallback links and social icons.");
 
 import { runInNewContext } from "node:vm";
 const puzzle = runInNewContext(read("ui/puzzle.js"));

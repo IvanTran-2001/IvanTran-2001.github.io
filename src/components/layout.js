@@ -71,6 +71,7 @@ ${
 }
 <link rel="stylesheet" href="${base}lightbox.css">
 <script src="${base}lightbox.js" defer></script>
+<script src="${base}ui/documents.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -100,5 +101,15 @@ ${links([
 <button class="button">Send message ${icon("mail")}</button></form></details>
 </div></div>
 <div class="bottom">© Ivan Tran · Melbourne, Australia <a class="link" href="#top">Back to top ${icon("up")}</a></div>
-</div></footer></body></html>`;
+</div></footer>
+<dialog id="document-viewer" aria-labelledby="document-title">
+<div class="document-tools">
+<h2 id="document-title"></h2>
+<button type="button" data-zoom>Zoom in</button>
+<a class="link" target="_blank" rel="noopener noreferrer">Open PDF ${icon("external")}</a>
+<a class="link" download>Download</a>
+<button type="button" data-close aria-label="Close preview" autofocus>×</button>
+</div>
+<div class="document-page" tabindex="0"><img alt=""></div>
+</dialog></body></html>`;
 }

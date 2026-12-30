@@ -9,6 +9,6 @@
     "build": "node scripts/build.js",
     "test": "node scripts/check.js",
     "dev": "node scripts/serve.js",
-    "resume": "node --input-type=module -e \"import {resumeData} from './src/content/resume.js'; console.log(JSON.stringify(resumeData))\" | swift scripts/resume/render.swift"
+    "resume": "node --input-type=module -e \"import {resumeData} from './src/content/resume.js'; console.log(JSON.stringify(resumeData))\" | swift scripts/resume/render.swift && swift scripts/resume/previews.swift"
   }
 }

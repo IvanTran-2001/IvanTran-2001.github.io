@@ -15,3 +15,5 @@ Choose **GitHub Actions** under Settings → Pages → Build and deployment. The
 ## Updating the résumé
 
 Edit `src/content/resume.js`. The public project count and course records live in `src/content/mercor.js`. Run `npm run resume` on macOS with Xcode command line tools, inspect the PDF, then run `npm test`. Include the regenerated PDF in the same commit as changes to its content.
+
+The résumé and recognition links preview single-page PNGs. Run `swift scripts/resume/previews.swift` on macOS after replacing either PDF, then commit the updated previews. The résumé script already does this.
