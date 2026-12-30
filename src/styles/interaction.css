@@ -104,12 +104,12 @@ header {
 #motion .icon-play,
 .autoplay .icon-play,
 [data-theme="dark"] #theme .icon-moon,
-[data-motion="off"] #motion .icon-pause,
+[data-scroll="instant"] #motion .icon-pause,
 .autoplay.paused .icon-pause {
   display: none;
 }
 [data-theme="dark"] #theme .icon-sun,
-[data-motion="off"] #motion .icon-play,
+[data-scroll="instant"] #motion .icon-play,
 .autoplay.paused .icon-play {
   display: block;
 }
