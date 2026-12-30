@@ -13,33 +13,11 @@
 .hero h1 {
   margin-bottom: 0.46em;
 }
-#walkthrough {
-  grid-column: 1/-1;
-  border-block: 1px solid var(--line);
-}
-#walkthrough summary span,
 .puzzle-row,
 .puzzle-row button {
   display: flex;
   align-items: center;
   gap: 10px;
-}
-#walkthrough .icon {
-  color: var(--blue);
-}
-#walkthrough video {
-  display: block;
-  width: 100%;
-  max-width: 900px;
-  aspect-ratio: 1512/834;
-  margin: auto;
-  border-radius: 12px;
-  background: #10141e;
-}
-#demo-note {
-  margin: 14px auto 22px;
-  max-width: 900px;
-  font-size: 15px;
 }
 .pencil,
 .hand {

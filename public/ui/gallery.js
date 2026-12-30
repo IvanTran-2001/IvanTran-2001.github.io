@@ -2,7 +2,8 @@
   const gallery = document.querySelector(".gallery");
   const frames = [...gallery.querySelectorAll(".slide")];
   const controls = gallery.querySelector(".gallery-controls");
-  const label = controls.querySelector("span");
+  const label = controls.querySelector(".slide-name");
+  const count = controls.querySelector(".slide-count");
   const play = controls.querySelector(".autoplay");
   let current = 0,
     paused = false,
@@ -15,6 +16,7 @@
     current = (current + step + frames.length) % frames.length;
     frames[current].hidden = false;
     label.textContent = frames[current].dataset.title;
+    count.textContent = (current + 1) + " / " + frames.length;
   }
   function schedule() {
     clearTimeout(timer);
@@ -22,8 +24,9 @@
     play.classList.toggle("paused", paused);
     play.title = paused ? "Play slideshow" : "Pause slideshow";
     play.setAttribute("aria-label", play.title);
+    count.setAttribute("aria-live", paused || !motion() ? "polite" : "off");
     label.setAttribute("aria-live", paused || !motion() ? "polite" : "off");
-    if (!paused && visible && !hover && motion() && !document.hidden) {
+    if (!demo?.open && !paused && visible && !hover && motion() && !document.hidden) {
       timer = setTimeout(() => {
         show(1);
         schedule();
@@ -31,13 +34,26 @@
     }
   }
   const demo = document.querySelector("#walkthrough");
-  if (demo) {
+  if (demo?.showModal) {
+    const trigger = gallery.querySelector(".watch-demo");
     const video = demo.querySelector("video");
-    demo.addEventListener("toggle", () => {
-      if (!demo.open) video.pause();
+    trigger.setAttribute("aria-haspopup", "dialog");
+    trigger.removeAttribute("aria-description");
+    trigger.title = "Watch FriendChise in 31 seconds";
+    trigger.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      demo.showModal();
+      if (video.ended) video.currentTime = 0;
+      video.play().catch(() => {}); // Native controls remain available.
+      schedule();
     });
-    video.addEventListener("play", () => {
-      paused = true;
+    demo.querySelector(".demo-heading button").onclick = () => demo.close();
+    demo.addEventListener("click", (event) => {
+      if (event.target === demo) demo.close();
+    });
+    demo.addEventListener("close", () => {
+      video.pause();
       schedule();
     });
   }

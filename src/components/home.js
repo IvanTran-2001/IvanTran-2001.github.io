@@ -30,11 +30,6 @@ ${link(["Read case study", "projects/friendchise.html"], "button primary")}
 ${link(["Live site", live, "globe"])}
 </div>
 </div>
-<details id="walkthrough">
-<summary><span>${icon("play")} Watch FriendChise in 31 seconds</span></summary>
-<video controls playsinline preload="none" poster="media/friendchise/task-poster.jpg" src="media/friendchise/walkthrough.mp4" aria-describedby="demo-note" aria-label="FriendChise tasks and timetable"></video>
-<p id="demo-note">Silent walkthrough · Tasks at 0:00 and the weekly timetable at 0:09. <a ${destination("projects/friendchise-lessons-challenges.html#state")}>How I kept the sidebar in sync</a></p>
-</details>
 ${stats(repoStats)}
 </article>`;
 }
@@ -44,13 +39,17 @@ function selected([slug, item]) {
 ${link(["Read case study", "projects/" + slug + ".html"])}</article>`;
 }
 function additionalProjects() {
-  return Object.entries(projects)
-    .filter(([, item]) => item.thumbnail)
+  const items = Object.entries(projects).filter(([, item]) => item.thumbnail);
+  const entries = items
     .map(
       ([slug, item]) =>
         `<a class="entry" id="${item.anchor}" ${destination("projects/" + slug + ".html")}><img loading="lazy" alt="" src="media/${item.thumbnail}"><b>${item.title}</b><span class="meta">${meta(item.category)}</span>${icon("right")}</a>`,
     )
     .join("");
+  return `<details id="more-projects">
+<summary class="reveal-control">${icon("grid")} More projects <span class="amount">${items.length}</span>${icon("chevron")}</summary>
+<div class="project-list">${entries}</div>
+</details>`;
 }
 export function home() {
   return layout({
@@ -72,7 +71,7 @@ ${Object.entries(projects)
   .map(selected)
   .join("")}
 </div>
-<div id="more-work"><details id="more-projects"><summary>More projects</summary>${additionalProjects()}</details></div></section>
+<div id="more-work">${additionalProjects()}</div></section>
 <section id="experience"><h2>Experience &amp; open source<span>.</span></h2>
 ${experience.map(experienceRow).join("")}</section>
 ${workbench()}

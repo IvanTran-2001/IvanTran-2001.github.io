@@ -55,7 +55,7 @@ main > section:not(.hero) {
 }
 .feature {
   grid-template-columns: 1.2fr 1fr;
-  gap: 36px 5%;
+  gap: 26px 5%;
   align-items: center;
   margin-top: 35px;
 }
@@ -92,7 +92,7 @@ main > section:not(.hero) {
 .pair {
   grid-template-columns: 1fr 1fr;
   gap: 42px;
-  margin: 58px 0 40px;
+  margin: 48px 0 32px;
 }
 .pair article {
   display: flex;
@@ -107,10 +107,22 @@ main > section:not(.hero) {
   margin-top: auto;
   color: var(--blue);
 }
-#more-work,
 .entry,
 .row + .row {
   border-top: 1px solid var(--line);
+}
+#more-work {
+  background: linear-gradient(var(--line), var(--line)) center 22px / 100% 1px no-repeat;
+}
+#more-projects > summary {
+  margin-inline: auto;
+  box-shadow: 0 0 0 14px var(--paper);
+}
+.project-list {
+  padding-top: 22px;
+}
+#work:has(#more-projects) {
+  padding-bottom: clamp(32px, 4vw, 56px);
 }
 .entry {
   grid-template-columns: 86px 1fr 1fr auto;
@@ -205,7 +217,7 @@ main > section:not(.hero) {
 
   .entry {
     grid-template-columns: 65px 1fr auto;
-    gap: 4px;
+    gap: 4px 10px;
   }
   .entry > span {
     grid-row: 2;

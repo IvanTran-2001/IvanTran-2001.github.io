@@ -146,6 +146,24 @@
   expandTarget();
   window.addEventListener("hashchange", expandTarget);
 
+  // Without JavaScript the extra links remain visible.
+  const extraLinks = document.querySelector("#extra-links");
+  if (extraLinks) {
+    const toggle = document.querySelector('[aria-controls="extra-links"]');
+    toggle.hidden = false;
+    extraLinks.hidden = true;
+    toggle.onclick = () => {
+      extraLinks.hidden = !extraLinks.hidden;
+      toggle.setAttribute("aria-expanded", String(!extraLinks.hidden));
+    };
+    extraLinks.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        toggle.click();
+        toggle.focus();
+      }
+    });
+  }
+
   const bar = document.querySelector(".progress");
   const groups = [
     ...document.querySelectorAll(".bar nav,.rail,.reading nav"),

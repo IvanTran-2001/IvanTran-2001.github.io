@@ -39,7 +39,11 @@ export const links = (items) =>
   `<div class="links">${items.map((item) => link(item)).join("")}</div>`;
 export function projectLinks(items) {
   const [first, second, ...rest] = items;
-  return `<div class="project-links">${link(first, "button primary")}${second ? link(second) : ""}${rest.length ? `<details><summary>More links</summary>${links(rest)}</details>` : ""}</div>`;
+  const extra = rest.length > 1
+    ? `<button class="reveal-control" hidden aria-expanded="false" aria-controls="extra-links">More links <span class="amount">${rest.length}</span>${icon("chevron")}</button>
+       <div id="extra-links">${links(rest)}</div>`
+    : rest.length ? link(rest[0]) : "";
+  return `<div class="project-links">${link(first, "button primary")}${second ? link(second) : ""}${extra}</div>`;
 }
 export const stats = (items) =>
   `<dl class="stats" data-repository="${friendchiseRepo}">${items.map(([n, label, metric]) => `<div><dt${metric ? ` data-count="${metric}"` : ""}>${n}</dt><dd>${label}</dd></div>`).join("")}</dl>`;

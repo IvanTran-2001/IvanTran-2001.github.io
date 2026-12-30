@@ -1,4 +1,6 @@
+import { destination } from "./destination.js";
 import { icon } from "./icons.js";
+const film = "media/friendchise/walkthrough.mp4";
 const slides = [
   [
     "Weekly roster",
@@ -30,10 +32,20 @@ export function gallery() {
    )
    .join("")}
  </div>
+ <div class="gallery-bar">
  <div class="gallery-controls" hidden>
  <button data-step="-1" aria-label="Previous screenshot">${icon("left")}</button>
- <span>${slides[0][0]}</span>
+ <span class="slide-name">${slides[0][0]}</span><span class="slide-count">1 / ${slides.length}</span>
  <button data-step="1" aria-label="Next screenshot">${icon("right")}</button>
  <button class="autoplay" aria-label="Pause slideshow">${icon("pause")}${icon("play")}</button>
- </div></div>`;
+ </div>
+ <a class="watch-demo" ${destination(film)} aria-label="Watch FriendChise demo, 31 seconds">${icon("play")}Watch demo <span>0:31</span></a>
+ </div>
+ <dialog id="walkthrough" aria-labelledby="demo-title">
+ <div class="demo-heading"><h2 id="demo-title">FriendChise demo</h2>
+ <button aria-label="Close demo" autofocus>${icon("close")}</button></div>
+ <video controls muted playsinline preload="none" poster="media/friendchise/task-poster.jpg" src="${film}" aria-label="Silent walkthrough of tasks and the weekly timetable"></video>
+ <div class="demo-caption"><span>Tasks at 0:00 · Weekly timetable at 0:09</span>
+ <a class="link" ${destination("projects/friendchise-lessons-challenges.html#state")}>How I kept the sidebar in sync ${icon("right")}</a></div>
+ </dialog></div>`;
 }
