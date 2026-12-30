@@ -8,7 +8,7 @@ export const appStore =
 export const live = "https://friendchise.app/";
 export const friendchiseRepo = github + "/FriendChise";
 export const repoStats = [
-  ["30", "GitHub contributors", "contributors"],
+  ["33", "GitHub contributors", "contributors"],
   ["21", "GitHub stars", "stars"],
   ["100+", "Pull requests reviewed"],
 ];

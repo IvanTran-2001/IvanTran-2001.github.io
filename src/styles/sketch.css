@@ -11,12 +11,18 @@
   );
   --dot: color-mix(in srgb, var(--blue) 13%, transparent);
 }
+:root {
+  --grain: url("ui/paper.svg");
+}
+footer { background-image: var(--grain); }
 /* Fade the dot paper before the longer reading sections. */
 body {
   background-image:
+    var(--grain),
     linear-gradient(transparent, var(--paper) 680px),
     radial-gradient(var(--dot) 0.9px, transparent 1px);
   background-size:
+    auto,
     100% 100%,
     20px 20px;
 }

@@ -1,3 +1,4 @@
+import { sectionIndex } from "./navigation.js";
 import { icon } from "./icons.js";
 import { visual } from "./visuals.js";
 import { layout, links, stats, projectLinks, meta } from "./layout.js";
@@ -36,7 +37,7 @@ export function casePage(item, next) {
 ${projectLinks(item.links)}
 ${item.metrics ? stats(item.metrics) : ""}
 <div class="reading" id="jump">
-<nav aria-label="On this page"><strong>On this page</strong>${item.sections.map(([id, title]) => `<a href="#${id}">${title}</a>`).join("")}</nav>
+${sectionIndex(item.sections)}
 <div>${item.sections
       .map(
         ([id, title, body, asset]) =>

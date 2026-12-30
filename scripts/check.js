@@ -158,13 +158,14 @@ const widget = (ok) =>
     AbortSignal,
     fetch: async (url) => {
       requests++;
-      const data = url.includes("/contributors?")
+      const data = url.includes("/contributors?anon=1")
         ? [
             { id: 1, type: "User" },
             { id: 2, type: "Bot" },
+            { type: "Anonymous" },
             { id: 1, type: "User" },
           ]
-        : { stargazers_count: 22 };
+        : { stargazers_count: 22, forks_count: 12 };
       return { ok, json: async () => data };
     },
   });
@@ -176,12 +177,12 @@ assert.deepEqual(
 await widget(true);
 assert.deepEqual(
   counts.map((c) => c.textContent),
-  ["22", "1"],
+  ["22", "3"],
 );
 const before = requests;
 await widget(true);
 assert.equal(requests, before);
-console.log("Verified GitHub fallback, unique human contributors and caching.");
+console.log("Verified GitHub fallback, contributor totals including bots and anonymous authors and caching.");
 
 const desk = read("projects/touchdesk.html");
 const releaseBase = "https://github.com/IvanTran-2001/TouchDesk/releases/";

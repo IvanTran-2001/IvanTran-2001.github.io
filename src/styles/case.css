@@ -35,17 +35,6 @@
   gap: 6%;
   align-items: start;
 }
-.reading nav {
-  position: sticky;
-  top: 115px;
-  display: grid;
-  gap: 12px;
-  font-size: 15px;
-  color: var(--muted);
-}
-.reading strong {
-  color: var(--ink);
-}
 .reading section + section {
   margin-top: 42px;
 }
@@ -86,20 +75,6 @@ figcaption {
     margin-top: 32px;
     padding-top: 30px;
   }
-  .reading nav {
-    position: static;
-    margin-bottom: 35px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 16px;
-  }
-  .reading nav strong {
-    width: 100%;
-  }
-  .reading nav a {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
   .case {
     padding-top: 22px;
   }
@@ -113,12 +88,61 @@ figcaption {
 .reading > div {
   min-width: 0;
 }
-.reading nav {
+
+.section-index {
+  position: sticky;
+  top: 115px;
   max-height: calc(100svh - 140px);
   overflow: auto;
+  padding: 12px clamp(10px, 1.4vw, 18px);
+  background: var(--grain), color-mix(in srgb, var(--paper) 65%, var(--soft));
+  border: 1px solid var(--line);
+  border-radius: 3px 6px 4px 2px;
+  box-shadow: 1px 3px 5px #1720330b, 2px 3px var(--soft), 2px 4px var(--line);
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.35;
+}
+.section-index strong,
+.section-index a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding-block: 8px;
+}
+.section-index strong { padding-left: 4px; }
+.section-index a { border-top: 1px solid var(--line); }
+.section-index a:focus-visible { outline-offset: 1px; }
+.index-number {
+  position: relative;
+  flex: 0 0 26px;
+  text-align: center;
+  font: 13px/26px ui-monospace, monospace;
+}
+.index-number .icon-loop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke-width: 1.5;
+  stroke-dasharray: 80;
+  stroke-dashoffset: 80;
+}
+.section-index a:is([aria-current], :hover, :focus-visible) .icon-loop {
+  stroke-dashoffset: 0;
+}
+.section-index a[aria-current] span:last-child {
+  background: linear-gradient(175deg, transparent 54%, color-mix(in srgb, var(--marker) 42%, transparent) 55% 88%, transparent 90%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion="on"] .icon-loop { transition: stroke-dashoffset .32s ease; }
 }
 @media (max-width: 760px) {
-  .reading nav {
+  .section-index {
+    position: static;
     max-height: none;
+    margin-bottom: 32px;
+    padding: 6px 14px;
   }
 }

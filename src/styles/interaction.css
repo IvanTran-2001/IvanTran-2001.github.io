@@ -135,13 +135,6 @@ header {
 .bar nav a:is(:hover, [aria-current])::after {
   transform: scaleX(1);
 }
-.reading nav a {
-  border-left: 2px solid transparent;
-  padding-left: 10px;
-}
-.reading nav a[aria-current] {
-  border-color: currentColor;
-}
 .rail {
   display: none;
 }
@@ -341,10 +334,6 @@ header {
   }
   .bar nav a::after {
     bottom: -2px;
-  }
-  .reading nav a {
-    padding-left: 0;
-    border: 0;
   }
   .brand {
     gap: 7px;
