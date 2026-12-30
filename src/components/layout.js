@@ -54,6 +54,8 @@ export function layout({ title, description, content, project = false }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${description}">
+<meta property="og:image" content="https://ivantran-2001.github.io/portfolio.png">
+<meta property="og:image:alt" content="Ivan Tran, full-stack software engineer. A sketch of FriendChise on web and iPhone connected to its API and database.">
 <link rel="icon" href="${base}favicon.svg">
 <link rel="apple-touch-icon" href="${base}apple-touch-icon.png">
 <script>try{if(localStorage.getItem("ivan-theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}</script>
@@ -81,12 +83,14 @@ ${project ? "" : tracker()}
 <main id="main" class="wrap">${content}</main>
 <footer id="contact"><div class="wrap">
 <div class="foot"><div><h2>Get in touch<span>.</span></h2>
-<p>I’m an Australian citizen based in Melbourne, available to start full-time immediately. I’m looking for a full-stack engineering role in Melbourne or remotely.</p>
-${link([email, "mailto:" + email], "email")}</div>
+<p>I’m looking for a full-stack engineering role in Melbourne or a remote role in Australia.</p>
+<p class="availability">Australian citizen · Available to start immediately</p></div>
+<div class="contact-options">
+${link([email, "mailto:" + email], "email")}
 ${links([
   ["GitHub", github],
   ["LinkedIn", linkedin],
-])}</div>
+])}
 <details><summary>Send a message</summary>
 <form action="https://formspree.io/f/mgaveajk" method="post" id="contact-form">
 <label>Name<input id="cf-name" required autocomplete="name" name="name"></label>
@@ -94,6 +98,7 @@ ${links([
 <label>Subject (optional)<input id="cf-subject" name="subject"></label>
 <label>Message<textarea id="cf-message" rows="4" name="message" required></textarea></label>
 <button class="button">Send message ${icon("mail")}</button></form></details>
+</div></div>
 <div class="bottom">© Ivan Tran · Melbourne, Australia <a class="link" href="#top">Back to top ${icon("up")}</a></div>
 </div></footer></body></html>`;
 }
