@@ -15,6 +15,7 @@ const strokes = {
   phone: "M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2Zm4 16h2",
   book: "M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14",
   code: "m8 7-5 5 5 5m8-10 5 5-5 5M14 3l-4 18",
+  folder: "M3 19V6q0-2 2-2h5l2 3h7q2 0 2 2v2M3 19l2-8h17l-2 8q0 1-2 1H5q-2 0-2-1Z",
   grid: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
   menu: "M3 6h18M3 12h18M3 18h18",
   close: "M5 5l14 14M5 19 19 5",

@@ -467,7 +467,7 @@ header {
 .reveal-control::after {
   content: none;
 }
-.reveal-control .icon-grid,
+.reveal-control .icon-folder,
 .reveal-control .icon-chevron {
   color: var(--blue);
 }

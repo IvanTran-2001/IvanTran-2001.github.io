@@ -47,8 +47,8 @@ function additionalProjects() {
     )
     .join("");
   return `<details id="more-projects">
-<summary class="reveal-control">${icon("grid")} More projects <span class="amount">${items.length}</span>${icon("chevron")}</summary>
-<div class="project-list">${entries}</div>
+<summary class="project-folder"><span class="reveal-control">${icon("folder")} More projects <span class="amount">${items.length}</span>${icon("chevron")}</span></summary>
+<div class="project-list sheet">${entries}</div>
 </details>`;
 }
 export function home() {

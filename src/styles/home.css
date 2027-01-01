@@ -107,19 +107,70 @@ main > section:not(.hero) {
   margin-top: auto;
   color: var(--blue);
 }
-.entry {
-  border-top: 1px solid var(--line);
+/* The tab and front lip share one native disclosure target. */
+#more-projects {
+  --stock: color-mix(in srgb, var(--marker) 36%, var(--sheet));
+  --edge: color-mix(in srgb, #bd8734 35%, var(--line));
+  position: relative;
+  isolation: isolate;
 }
-#more-work {
-  background: linear-gradient(var(--line), var(--line)) center 22px / 100% 1px no-repeat;
+#more-projects::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 34px 0 0;
+  border-radius: 0 9px 10px 10px;
+  background: var(--grain), var(--stock);
+  border: 1px solid var(--edge);
+  box-shadow: 0 3px 5px #3820050b;
 }
-#more-projects > summary {
-  margin-inline: auto;
-  box-shadow: 0 0 0 14px var(--paper);
+.project-folder {
+  position: relative;
+  display: block;
+  padding: 0 0 35px;
+  border-radius: 10px;
 }
-.project-list {
-  padding-top: 22px;
+.project-folder .reveal-control {
+  position: relative;
+  padding: 9px 35px 9px 17px;
+  background: var(--grain), var(--stock);
+  border: 0;
+  border-radius: 10px 0 0 0;
+  clip-path: polygon(0 0, calc(100% - 28px) 0, calc(100% - 22px) 2px, calc(100% - 3px) 33px, 100% 35px, 100% 100%, 0 100%);
 }
+.project-folder::before,
+#more-projects > .project-folder::after {
+  content: "";
+  position: absolute;
+  width: auto;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid var(--edge);
+}
+.project-folder::before {
+  inset: 43px 2% 5px;
+  background: var(--grain), var(--sheet);
+  box-shadow: 3px -3px var(--soft), 4px -4px var(--edge);
+}
+#more-projects > .project-folder::after {
+  inset: 52px 0 0;
+  border-radius: 6px 6px 10px 10px;
+  background: var(--grain), color-mix(in srgb, var(--marker) 23%, var(--sheet));
+}
+.project-folder:is(:hover,:focus-visible) .reveal-control,
+[open] > .project-folder .reveal-control { color: var(--blue); }
+[data-motion="on"] .project-folder::before { transition: translate .22s ease; }
+.project-folder:is(:hover,:focus-visible)::before { translate: 0 -3px; }
+#more-projects[open] > .project-folder { padding-bottom: 0; }
+#more-projects[open] > .project-folder::before,
+#more-projects[open] > .project-folder::after { display: none; }
+#more-projects .project-list {
+  margin: 0 1.3% 0;
+  padding-inline: clamp(10px, 2vw, 24px);
+  border-radius: 6px;
+}
+#more-projects[open] { padding-bottom: 14px; }
+.entry + .entry { border-top: 1px solid var(--line); }
 #work:has(#more-projects) {
   padding-bottom: clamp(32px, 4vw, 56px);
 }
