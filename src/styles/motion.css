@@ -288,3 +288,26 @@
   transition: scale .18s ease-out;
 }
 .tilt-print:active { scale: .987; }
+
+/* Let the loose corner lift while the paper stays attached at the pin. */
+[data-motion="on"] #experience .sheet {
+  transform-origin: calc(92% - 6.5px) 2px;
+  transition: rotate .32s ease, translate .32s ease, box-shadow .32s ease;
+}
+[data-motion="on"] #experience .sheet::before {
+  transition: transform .28s cubic-bezier(.2,1.55,.4,1), box-shadow .28s ease;
+}
+@media (hover: hover) {
+  [data-motion="on"] #experience .sheet:hover { --pin-lift: 1; }
+}
+[data-motion="on"] #experience .sheet:is(:focus-within,:active) { --pin-lift: 1; }
+[data-motion="on"] #experience .sheet {
+  translate: 0 calc(-2px * var(--pin-lift, 0));
+  rotate: calc(.16deg * var(--pin-lift, 0));
+  box-shadow: 2px 3px var(--soft), 2px 4px var(--line),
+    0 calc(10px * var(--pin-lift, 0)) calc(18px * var(--pin-lift, 0)) -6px #1720332b;
+}
+[data-motion="on"] #experience .sheet::before {
+  transform: translateY(calc(-3px * var(--pin-lift, 0))) scale(calc(1 + .16 * var(--pin-lift, 0)));
+  box-shadow: 0 2px #8b3034, 2px calc(5px + 4px * var(--pin-lift, 0)) 4px #32141638;
+}

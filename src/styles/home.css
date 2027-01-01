@@ -121,10 +121,10 @@ main > section:not(.hero) {
   position: absolute;
   z-index: -1;
   inset: 32px 0 0;
-  border-radius: 0 10px 11px 11px;
+  border-radius: 0 10px 0 0;
   background: var(--grain), var(--stock);
   border: 1px solid var(--edge);
-  box-shadow: 0 3px 5px #3820050b;
+  border-bottom: 0;
 }
 .project-folder {
   position: relative;
@@ -147,36 +147,42 @@ main > section:not(.hero) {
 }
 .folder-label .icon { color: var(--blue); }
 .folder-pocket {
-  display: block;
   position: relative;
-  height: 54px;
+  display: flex;
+  justify-content: center;
+  gap: 4%;
+  height: 72px;
+  overflow: hidden;
   pointer-events: none;
 }
-.folder-pocket::before, .folder-pocket::after {
+.folder-pocket img {
+  width: 27%;
+  height: 70px;
+  margin-top: 12px;
+  border: 4px solid var(--sheet);
+  border-radius: 4px;
+  object-fit: cover;
+  object-position: top;
+  box-shadow: 0 0 0 1px var(--edge), 0 2px 5px #38200520;
+  rotate: -4deg;
+}
+.folder-pocket img:nth-child(2) { rotate: 1deg; margin-top: 9px; }
+.folder-pocket img:nth-child(3) { rotate: 4deg; }
+.folder-pocket::after {
   content: "";
   position: absolute;
+  inset: 34px 0 0;
   border: 1px solid var(--edge);
-  border-radius: 6px;
-}
-.folder-pocket::before {
-  inset: 7px 14px 4px 12px;
-  background: var(--grain), var(--sheet);
-  box-shadow: 3px -3px var(--soft), 4px -4px var(--edge);
-  transform-origin: left center;
-}
-.folder-pocket::after {
-  inset: 15px -1px 0;
-  border-radius: 7px 7px 11px 11px;
+  border-radius: 7px 7px 0 0;
   background: var(--grain), linear-gradient(175deg, var(--stock), color-mix(in srgb, var(--marker) 19%, var(--sheet)));
   transform-origin: bottom center;
   box-shadow: 0 -2px 3px #563a1412;
 }
-[data-motion="on"] .folder-pocket::before,
-[data-motion="on"] .folder-pocket::after {
+[data-motion="on"] :is(.folder-pocket img, .folder-pocket::after) {
   transition: transform .32s cubic-bezier(.2,.75,.25,1), box-shadow .3s;
 }
-[data-motion="on"] .project-folder:is(:hover,:focus-visible,:active) .folder-pocket::before {
-  transform: translateY(-2px) rotate(-1.25deg);
+[data-motion="on"] .project-folder:is(:hover,:focus-visible,:active) img {
+  transform: translateY(-6px);
 }
 [data-motion="on"] .project-folder:is(:hover,:focus-visible,:active) .folder-pocket::after {
   transform: perspective(700px) rotateX(-29deg) scaleY(.88);
@@ -190,9 +196,13 @@ main > section:not(.hero) {
   border-radius: 6px;
 }
 #more-projects[open] { padding-bottom: 10px; }
+#more-work {
+  padding-top: 12px;
+  background: radial-gradient(ellipse min(280px, 52%) 8px at bottom, #40281024, transparent);
+}
 .entry + .entry { border-top: 1px solid var(--line); }
 #work:has(#more-projects) {
-  padding-bottom: clamp(32px, 4vw, 56px);
+  padding-bottom: 0;
 }
 .entry {
   grid-template-columns: 65px minmax(0, 1fr) auto;
