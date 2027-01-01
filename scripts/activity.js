@@ -68,8 +68,7 @@ try {
       levels: recent.levels.slice(skip),
     },
   };
-  for (let offset = 1; offset <= 3; offset++) {
-    const year = end.getUTCFullYear() - offset;
+  for (let year = end.getUTCFullYear() - 1; year >= 2026; year--) {
     snapshot[year] = cache[year] ?? (await fetchPeriod(year));
   }
   writeFileSync(file, JSON.stringify(snapshot) + "\n");

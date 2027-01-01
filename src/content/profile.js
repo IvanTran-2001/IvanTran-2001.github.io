@@ -57,6 +57,16 @@ export const intro = {
   location: "Melbourne, Australia · Available full-time",
   bio: 'I’m Ivan. I like building tools for the people I work with. At Walker’s Doughnuts in Moonee Ponds, I pitched and built <a href="#project-friendchise">FriendChise</a> so staff could find recipes and check tasks on the web or an iPhone.',
   stack: "TypeScript · React · Next.js · PostgreSQL",
+  currentProject: {
+    title: "Currently on my desk",
+    updated: "2027-01",
+    name: "DoSomething",
+    repo: github + "/DoSomething",
+    story:
+      "I’m building a React Native app to help you pick something to do from the ideas you’ve saved.",
+    progress:
+      "The prototype collects notes and links for one session. I’m planning local storage first, then AI suggestions based on your free time, budget and location.",
+  },
   personalNote: {
     title: "Clash of Clans",
     rank: "#128 worldwide",

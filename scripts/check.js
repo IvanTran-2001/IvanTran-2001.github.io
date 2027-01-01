@@ -94,13 +94,16 @@ assert.equal(home.match(/data-count="contributors"/g)?.length, 2);
 assert.deepEqual(summarise([0, 0]), ["0", 0, "0 days"]);
 assert.deepEqual(summarise([1, 0, 2, 3, 0, 4]), ["10", 4, "2 days"]);
 assert.deepEqual(summarise([0, 1]), ["1", 1, "1 day"]);
-assert.equal(Object.keys(activity).length, 4);
+assert(activity.recent && activity["2026"]);
+assert(!home.match(/"label":"202[45]"/));
+
 for (const [period, { start, counts, levels }] of Object.entries(activity)) {
   assert.equal(levels.length, counts.length);
   assert.match(levels, /^[0-4]+$/);
   assert(counts.every((n) => Number.isSafeInteger(n) && n >= 0));
   if (period === "recent") assert([365, 366].includes(counts.length));
   else {
+    assert(Number(period) >= 2026);
     assert.equal(start, period + "-01-01");
     assert.equal(
       Date.parse(start) + counts.length * 86400000,

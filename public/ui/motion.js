@@ -220,6 +220,7 @@
           ".challenge",
           ".next",
           ".foot",
+          ".current-note",
           "#work>h2",
           "#experience>h2",
           "#workshop>h2",

@@ -44,7 +44,7 @@ export function activity() {
   const periods = [
     "recent",
     ...Object.keys(snapshot)
-      .filter((key) => key !== "recent")
+      .filter((key) => key !== "recent" && snapshot[key].counts.some(Boolean))
       .sort()
       .reverse(),
   ].map(period);

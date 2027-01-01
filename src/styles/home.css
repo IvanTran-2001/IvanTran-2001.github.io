@@ -390,3 +390,72 @@ main > section:not(.hero) {
 [data-motion="on"] .rank-print:active {
   transform: rotate(-2deg) scale(0.98);
 }
+
+.current-note {
+  display: grid;
+  grid-template-columns: auto 1fr 92px;
+  align-items: center;
+  gap: 28px;
+  width: 98%;
+  margin: 10px auto 36px;
+  padding: 22px 28px;
+  background:
+    var(--grain), linear-gradient(179deg, #bcdff8 0 8%, #d9efff 9%, #cbe9ff);
+  color: #193451;
+  rotate: -0.65deg;
+}
+.current-note .hand {
+  margin: 0 0 4px;
+  letter-spacing: normal;
+}
+.current-note .link {
+  color: #193b75;
+  font-size: 20px;
+  gap: 7px;
+  margin-block: 5px;
+}
+.current-note .link:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.current-note time {
+  display: block;
+  color: #395878;
+  font-size: 13px;
+  padding-left: 26px;
+}
+.current-note p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.current-note > svg {
+  color: #29589c;
+  width: 100%;
+}
+@media (max-width: 900px) {
+  .current-note {
+    grid-template-columns: 1fr 72px;
+    gap: 10px 16px;
+    padding: 22px;
+  }
+  .current-note p {
+    grid-column: 1/-1;
+  }
+  .current-note > svg {
+    grid-area: 1/2;
+  }
+}
+@media (max-width: 440px) {
+  .current-note {
+    grid-template-columns: 1fr 50px;
+    padding: 22px 16px 18px;
+    gap: 10px 5px;
+  }
+  .current-note .hand {
+    font-size: 16px;
+  }
+  .current-note p {
+    font-size: 15px;
+  }
+}
