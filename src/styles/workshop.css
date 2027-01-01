@@ -47,11 +47,9 @@
 }
 .desk-paper,
 .puzzle-body {
-  --rule: color-mix(in srgb, var(--blue) 8%, transparent);
   background:
     linear-gradient(var(--rule) 1px, transparent 1px),
-    linear-gradient(90deg, var(--rule) 1px, transparent 1px),
-    color-mix(in srgb, var(--paper) 94%, #eab947);
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
   background-size: 20px 20px;
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -221,4 +219,20 @@
     gap: 5px;
     min-height: 44px;
   }
+}
+
+.bench :is(.desk-paper, .puzzle-body) {
+  --rule: #4161961a;
+  background-color: #fff;
+  border-color: #9aa9bf;
+  box-shadow: 0 3px 0 #192a481a;
+}
+[data-theme="dark"] .bench :is(.desk-paper, .puzzle-body) {
+  --rule: #bbd4ff12;
+  --blue: #bcd4ff;
+  --line: #8295b2;
+  --muted: #d6e1f5;
+  background-color: #26354c;
+  border-color: #7187a6;
+  box-shadow: 0 3px 0 #0005;
 }

@@ -17,6 +17,52 @@
       ? "Swipe or select a day"
       : "Select a day to see its count";
 
+  const pencil = chart.querySelector(".activity-pencil");
+  let visible = false;
+  let strokes = [];
+  function stopDrawing() {
+    for (const stroke of strokes) stroke.cancel();
+    strokes = [];
+  }
+
+  // Sweep the visible width only, even when the calendar scrolls horizontally.
+  function reveal() {
+    stopDrawing();
+    if (
+      !visible ||
+      document.documentElement.dataset.motion !== "on" ||
+      !scroller.animate
+    )
+      return;
+    const width = scroller.clientWidth;
+    const height = scroller.clientHeight;
+    const passes = width > 600 ? 14 : 8;
+    const masks = [],
+      positions = [];
+    for (let i = 0; i <= passes; i++) {
+      const x = (width * i) / passes;
+      const edge = Math.min(x, width - x, (width / passes) * 0.52);
+      const skew = i % 2 ? edge : -edge;
+      masks.push({
+        clipPath: `polygon(0 0, ${x - skew}px 0, ${x + skew}px 100%, 0 100%)`,
+      });
+      const left = scroller.offsetLeft + x + (i === 0 ? 0 : edge) - 4;
+      const top = (i % 2 ? height - 9 : 32) - 23;
+      positions.push({
+        transform: `translate(${left}px,${top}px) rotate(${i % 2 ? 6 : -12}deg)`,
+        opacity: i === 0 || i === passes ? 0 : 1,
+      });
+    }
+    const timing = { duration: passes * 85, easing: "ease-in-out" };
+    strokes = [
+      scroller.animate(masks, timing),
+      pencil.animate(positions, timing),
+    ];
+  }
+  document.addEventListener("motionchange", stopDrawing);
+  for (const name of ["pointerdown", "focusin", "wheel"])
+    scroller.addEventListener(name, stopDrawing);
+
   function draw(button) {
     const { start, counts, levels, values, range } = JSON.parse(
       button.dataset.period,
@@ -63,10 +109,7 @@
     output.textContent = values[1]
       ? hint()
       : "No contributions recorded for this year";
-    for (const animation of scroller.getAnimations()) {
-      animation.currentTime = 0;
-      animation.play();
-    }
+    reveal();
   }
 
   function inspect(cell) {
@@ -114,8 +157,17 @@
   buttons[0].parentElement.hidden = chart.hidden = key.hidden = false;
   draw(buttons[0]);
   if ("IntersectionObserver" in window) {
-    new IntersectionObserver(([entry]) => {
-      scroller.classList.toggle("drawing", entry.isIntersecting);
-    }).observe(chart);
+    new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) {
+          visible = false;
+          stopDrawing();
+        } else if (!visible && entry.intersectionRatio >= 0.35) {
+          visible = true;
+          reveal();
+        }
+      },
+      { threshold: [0, 0.35] },
+    ).observe(chart);
   }
 })();

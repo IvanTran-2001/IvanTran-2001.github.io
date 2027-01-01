@@ -455,3 +455,40 @@ main > section:not(.hero) {
     font-size: 15px;
   }
 }
+
+/* Keep the two paper colours recognisable in low light. */
+[data-theme="dark"] .sticky-note {
+  --strip: #594622;
+  --note: #473a22;
+  --edge: #3e321c;
+  --pen: #ffda80;
+  color: #fff4d7;
+  background:
+    var(--grain),
+    linear-gradient(
+      178deg,
+      var(--strip) 0 20px,
+      var(--note) 23px 88%,
+      var(--edge)
+    );
+  box-shadow:
+    inset 0 0 0 1px #ffffff21,
+    3px 9px 13px -6px #0009;
+}
+[data-theme="dark"] .current-note {
+  --strip: #304d70;
+  --note: #223954;
+  --edge: #1d324b;
+  --pen: #afd9ff;
+  color: #edf6ff;
+}
+[data-theme="dark"] .sticky-note :is(.hand, .link, time, small),
+[data-theme="dark"] .current-note > svg {
+  color: var(--pen);
+}
+[data-theme="dark"] .sticky-note .link:hover {
+  color: white;
+}
+[data-theme="dark"] .rank-print {
+  border-color: #e1d3b3;
+}

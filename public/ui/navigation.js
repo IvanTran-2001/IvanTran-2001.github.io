@@ -1,5 +1,18 @@
 (() => {
   const root = document.documentElement;
+  const closeFolder = document.querySelector(".folder-close");
+  if (closeFolder) {
+    const folder = closeFolder.closest("details");
+    closeFolder.hidden = false;
+    closeFolder.onclick = () => {
+      folder.open = false;
+      folder.querySelector("summary").focus({ preventScroll: true });
+      if (folder.getBoundingClientRect().top < 72)
+        folder
+          .querySelector("summary")
+          .scrollIntoView({ block: "center", behavior: "instant" });
+    };
+  }
   const theme = document.querySelector("#theme");
   function setTheme(dark) {
     root.dataset.theme = dark ? "dark" : "light";

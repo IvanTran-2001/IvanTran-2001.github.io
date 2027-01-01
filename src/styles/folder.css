@@ -9,6 +9,16 @@
   max-width: 420px;
   margin-inline: auto;
 }
+[data-theme="dark"] #more-projects {
+  --stock: #443826;
+  --edge: #d5af69;
+  --blue: #ffdc93;
+  --muted: #f0e4cf;
+}
+[data-theme="dark"] .folder-label .amount {
+  color: #fff2ce;
+  background: #201a12;
+}
 #more-projects::before {
   content: "";
   position: absolute;
@@ -160,7 +170,7 @@
 }
 #more-projects .project-list {
   margin-inline: 7px;
-  padding: 0 12px 34px;
+  padding: 0 12px 46px;
   border-radius: 6px;
 }
 @supports selector(details::details-content) {
@@ -234,4 +244,41 @@
   object-fit: cover;
   border-radius: 6px;
   border: 1px solid var(--line);
+}
+
+/* The real button covers the full flap, including the area above its tilted edge. */
+.folder-insert {
+  position: relative;
+}
+.folder-close {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  gap: 5px;
+  width: 100%;
+  height: 44px;
+  border: 0;
+  background: none;
+  padding: 0 0 5px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 17px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.folder-close .icon {
+  rotate: 180deg;
+  width: 16px;
+  height: 16px;
+}
+.folder-close:is(:hover, :focus-visible) {
+  color: var(--blue);
+  text-decoration: underline;
+}
+.folder-close:focus-visible {
+  outline-offset: -3px;
 }

@@ -65,6 +65,7 @@ export function activity() {
       <div class="activity-chart" hidden>
         <div class="activity-weekdays" aria-hidden="true"><span>Mon</span><span>Wed</span><span>Fri</span></div>
         <div class="activity-scroll"></div>
+        <span class="activity-pencil" aria-hidden="true">${icon("pencil")}</span>
         <div class="activity-tip hand" hidden></div>
       </div>
       <div class="activity-key" hidden>

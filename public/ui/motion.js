@@ -52,12 +52,18 @@
   });
   restorePreferences();
 
-  function animate(node, frames, duration = 440, delay = 0) {
+  function animate(
+    node,
+    frames,
+    duration = 440,
+    delay = 0,
+    easing = "cubic-bezier(.2,.8,.2,1)",
+  ) {
     if (!allowed() || !node.animate) return;
     const handle = node.animate(frames, {
       duration,
       delay,
-      easing: "cubic-bezier(.2,.8,.2,1)",
+      easing,
       fill: "backwards",
     });
     animations.add(handle);
@@ -185,6 +191,32 @@
       .querySelectorAll(".art")
       .forEach((node) => illustrations.observe(node));
 
+    const photo = document.querySelector(".rank-print");
+    if (photo) {
+      let ready = true;
+      new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) ready = true;
+            else if (ready && entry.intersectionRatio >= 0.65) {
+              ready = false;
+              // Individual rotate leaves the independent hover transform intact.
+              animate(
+                photo,
+                [1.5, -2.5, 4, -0.6, 2.4, 1.5].map((angle) => ({
+                  rotate: angle + "deg",
+                })),
+                650,
+                0,
+                "linear",
+              );
+            }
+          }
+        },
+        { threshold: [0, 0.65] },
+      ).observe(photo);
+    }
+
     const tracksScroll =
       CSS.supports("animation-timeline: view()") &&
       CSS.supports("animation-range: entry 0% exit 100%");
@@ -274,13 +306,11 @@
       );
       track(sheet, "--lift", progress * progress * (3 - 2 * progress));
     }
-    if (mobile.matches) {
-      for (const print of prints) {
-        const rect = print.getBoundingClientRect();
-        if (rect.bottom < -50 || rect.top > height + 50) continue;
-        const offset = (rect.top + rect.height / 2) / height - 0.5;
-        track(print, "--tilt", Math.max(-1, Math.min(1, offset * 1.6)));
-      }
+    for (const print of prints) {
+      const rect = print.getBoundingClientRect();
+      if (rect.bottom < -50 || rect.top > height + 50) continue;
+      const offset = (rect.top + rect.height / 2) / height - 0.5;
+      track(print, "--tilt", Math.max(-1, Math.min(1, offset * 1.6)));
     }
     for (const [node, property, value] of changes)
       node.style.setProperty(property, value);
@@ -297,7 +327,7 @@
       print.classList.toggle("tilt-print", tilt);
       if (!tilt) print.style.removeProperty("--tilt");
     }
-    if (allowed() && (sheets.length || tilt)) {
+    if (tilt && (sheets.length || prints.length)) {
       addEventListener("scroll", queuePaper, { passive: true });
       addEventListener("resize", queuePaper);
       resize?.observe(document.body);

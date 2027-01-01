@@ -26,6 +26,9 @@ export function projectFolder(items) {
 ${items.slice(0, 3).map(thumbnail).join("")}
 </span></span>
 </summary>
-<div class="folder-insert"><div class="project-list sheet">${items.map(entry).join("")}</div></div>
+<div class="folder-insert">
+  <div class="project-list sheet">${items.map(entry).join("")}</div>
+  <button type="button" class="folder-close" hidden aria-label="Close more projects">Close ${icon("chevron")}</button>
+</div>
 </details>`;
 }

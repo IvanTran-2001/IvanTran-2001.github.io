@@ -386,3 +386,24 @@
     color: var(--ink);
   }
 }
+
+/* Desktop responds to deliberate interaction, mobile to viewport position. */
+@property --lift {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@media (min-width: 761px) {
+  [data-motion="on"] :is(.pinned, #more-projects) {
+    transition: --lift 0.42s ease;
+  }
+  [data-motion="on"]
+    :is(
+      .pinned:has(
+        :is(a, summary, button, .expandable):is(:hover, :focus-visible)
+      ),
+      #more-projects:has(> summary:is(:hover, :focus-visible))
+    ) {
+    --lift: 1;
+  }
+}
