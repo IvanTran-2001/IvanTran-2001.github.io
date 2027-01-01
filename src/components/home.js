@@ -47,7 +47,13 @@ function additionalProjects() {
     )
     .join("");
   return `<details id="more-projects">
-<summary class="project-folder"><span class="reveal-control">${icon("folder")} More projects <span class="amount">${items.length}</span>${icon("chevron")}</span></summary>
+<summary class="project-folder">
+<svg class="folder-tab" aria-hidden="true" width="244" height="34" viewBox="0 0 244 34">
+<path d="M.5 34V11Q.5 .5 11 .5H200Q208 .5 213 8L226 26Q231 32.5 239 32.5H244V34" fill="var(--stock)" stroke="var(--edge)"/>
+</svg>
+<span class="folder-label">${icon("folder")} More projects <span class="amount">${items.length}</span>${icon("chevron")}</span>
+<span class="folder-pocket" aria-hidden="true"></span>
+</summary>
 <div class="project-list sheet">${entries}</div>
 </details>`;
 }
