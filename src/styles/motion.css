@@ -118,14 +118,14 @@
   }
 }
 @supports (interpolate-size: allow-keywords) {
-  [data-motion="on"] details::details-content {
+  [data-motion="on"] details:not(#more-projects)::details-content {
     height: 0;
     overflow: clip;
     transition:
       height 0.25s,
       content-visibility 0.25s allow-discrete;
   }
-  [data-motion="on"] details[open]::details-content {
+  [data-motion="on"] details[open]:not(#more-projects)::details-content {
     height: auto;
   }
 }
@@ -273,12 +273,19 @@
   }
 }
 
+/* The ink dot stays sharp while its surrounding wash breathes. */
 @keyframes availability-glow {
-  0%, 100% { filter: brightness(1); }
-  50% { filter: brightness(1.22) drop-shadow(0 0 3px #18b57b45); }
+  0%, 100% { opacity: .11; scale: .84; }
+  50% { opacity: .23; scale: 1.08; }
 }
-[data-motion="on"] .place i {
-  animation: availability-glow 4.8s ease-in-out infinite;
+.place i { position: relative; }
+[data-motion="on"] .place i::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  background: inherit;
+  animation: availability-glow 4.6s ease-in-out infinite;
 }
 
 /* A shallow tilt keeps captions legible and touch targets close to their resting position. */
@@ -302,10 +309,9 @@
   --lift: var(--pin-lift, 0);
   --pin-motion: .42s cubic-bezier(.22,1.18,.38,1);
   transform-origin: calc(92% - 8px) 11px;
-  transform: perspective(1600px) rotateX(calc(.95deg * var(--lift))) rotateZ(calc(.12deg * var(--lift)));
-  translate: 0 calc(-2px * var(--lift));
+  transform: translateY(calc(-2px * var(--lift))) perspective(1600px) rotateX(calc(.95deg * var(--lift))) rotateZ(calc(.12deg * var(--lift)));
   box-shadow: var(--paper-edge), 0 calc(5px + 9px * var(--lift)) calc(8px + 11px * var(--lift)) -5px #17203328;
-  transition: transform .36s ease, translate .36s ease, box-shadow .36s ease;
+  transition: transform .36s ease, box-shadow .36s ease;
 }
 .pushpin, .pushpin::before, .pushpin::after {
   transition: transform var(--pin-motion, 0s), filter var(--pin-motion, 0s);
@@ -315,4 +321,25 @@
 [data-motion="on"] .pushpin::after {
   transform: translateY(calc(-17px * var(--lift))) scale(calc(1 + .08 * var(--lift)));
   filter: drop-shadow(1px calc(2px + 5px * var(--lift)) calc(1px + 2px * var(--lift)) #32141638);
+}
+
+/* Short edge ranges leave the reading area still, even for tall case studies.
+   Individual translate preserves the perspective transform on mobile prints. */
+@keyframes paper-pass {
+  entry 0% { opacity: .62; translate: 0 9px; }
+  entry 24%, exit 76% { opacity: 1; translate: 0; }
+  exit 100% { opacity: .62; translate: 0 -9px; }
+}
+@media screen {
+  [data-motion="on"] .scroll-fallback {
+    transition-property: opacity, transform, box-shadow;
+    transition-duration: .24s, .36s, .36s;
+  }
+  [data-motion="on"] .scroll-fallback.at-edge:not(:focus-within, :target) {
+    opacity: .72;
+  }
+  [data-motion="on"] .scroll-paper:not(:focus-within, :target) {
+    animation: paper-pass linear both;
+    animation-timeline: view();
+  }
 }

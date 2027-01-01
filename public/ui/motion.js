@@ -130,24 +130,40 @@
           200 + i * 70,
         );
       });
-    } else animate(node, rise);
+    }
   }
   if ("IntersectionObserver" in window) {
-    const once = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries)
-          if (e.isIntersecting) {
-            once.unobserve(e.target);
-            reveal(e.target);
-          }
-      },
-      { rootMargin: "0px 0px -4% 0px" },
-    );
-    document
-      .querySelectorAll(
-        ".highlights,.art,.feature,.row,.reading section,.stats,.foot,#work>h2,#experience>h2",
-      )
-      .forEach((node) => once.observe(node));
+    // Replay illustrations on return. Keep live counts stable after the first visit.
+    const visits = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        if (target.matches(".highlights")) visits.unobserve(target);
+        reveal(target);
+      }
+    });
+    document.querySelectorAll(".highlights,.art").forEach(node => visits.observe(node));
+
+    const tracksScroll = CSS.supports("animation-timeline: view()") &&
+      CSS.supports("animation-range: entry 0% exit 100%");
+    // Older mobile browsers can still soften both edges without a scroll listener.
+    const edges = !tracksScroll && new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const visible = entry.intersectionRect.height;
+        const full = Math.min(entry.boundingClientRect.height, innerHeight);
+        entry.target.classList.toggle("at-edge", visible < full * .15);
+      }
+    }, { threshold: [0, .025, .05, .1, .15, .2] });
+    document.querySelectorAll([
+      ".hero>div", ".system", ".case>h1", ".case>.lead", ".stats", ".feature .copy",
+      ".gallery", ".pair article", "#more-work", ".row", ".reading section", ".photo",
+      ".bench", ".challenge", ".next", ".foot", "#work>h2", "#experience>h2", "#workshop>h2",
+    ].join(",")).forEach(node => {
+      if (tracksScroll) node.classList.add("scroll-paper");
+      else {
+        node.classList.add("scroll-fallback");
+        edges.observe(node);
+      }
+    });
     if (system)
       new IntersectionObserver(([e]) =>
         system.classList.toggle("in-view", e.isIntersecting),

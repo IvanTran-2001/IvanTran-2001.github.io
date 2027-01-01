@@ -37,7 +37,7 @@ export function gallery() {
  <button data-step="-1" aria-label="Previous screenshot" aria-keyshortcuts="ArrowLeft" title="Previous screenshot (Left arrow)">${icon("left")}</button>
  <span class="slide-name">${slides[0][0]}</span><span class="slide-count">1 / ${slides.length}</span>
  <button data-step="1" aria-label="Next screenshot" aria-keyshortcuts="ArrowRight" title="Next screenshot (Right arrow)">${icon("right")}</button>
- <button class="autoplay" aria-label="Pause slideshow">${icon("pause")}${icon("play")}</button>
+ <button class="autoplay" aria-label="Pause slideshow">${icon("pause")}${icon("play")}<small>Slides</small></button>
  </div>
  <a class="watch-demo" ${destination(film)} aria-label="Watch FriendChise demo, 31 seconds">${icon("play")}Watch demo <span>0:31</span></a>
  </div>

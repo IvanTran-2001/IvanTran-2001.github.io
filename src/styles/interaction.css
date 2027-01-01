@@ -544,6 +544,15 @@ details[open] > .reveal-control {
   border-color: transparent;
   background: var(--soft);
 }
+.gallery-controls .autoplay:not([hidden]) {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  width: 70px;
+  border-radius: 9px;
+  font-size: 14px;
+}
+.autoplay .icon { width: 13px; }
 .gallery-controls .autoplay {
   background: transparent;
 }
@@ -618,14 +627,17 @@ details[open] > .reveal-control {
   font-variant-numeric: tabular-nums;
   color: var(--muted);
 }
-@container (max-width: 440px) {
+@container (max-width: 485px) {
   .gallery-controls .slide-name { display: none; }
   .gallery-controls .slide-count { display: block; }
   .gallery-controls { gap: 3px; }
 }
-@container (max-width: 325px) {
+@container (max-width: 365px) {
   .watch-demo span { display: none; }
   .watch-demo { padding-inline: 8px; }
+}
+@container (max-width: 300px) {
+  .gallery-bar { justify-content: center; }
 }
 html:has(#walkthrough[open]) { overflow: hidden; }
 #walkthrough {
