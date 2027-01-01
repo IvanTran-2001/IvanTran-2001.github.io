@@ -185,22 +185,6 @@
       .querySelectorAll(".art")
       .forEach((node) => illustrations.observe(node));
 
-    // The tab and project list stay still while the front opens to reveal the prints.
-    const pocket = document.querySelector(".folder-pocket");
-    if (pocket) {
-      const folder = pocket.closest("details");
-      new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (!entry.isIntersecting) folder.classList.remove("in-view");
-            else if (entry.intersectionRatio >= 0.6)
-              folder.classList.add("in-view");
-          }
-        },
-        { threshold: [0, 0.6] },
-      ).observe(pocket);
-    }
-
     const tracksScroll =
       CSS.supports("animation-timeline: view()") &&
       CSS.supports("animation-range: entry 0% exit 100%");
@@ -256,7 +240,13 @@
   }
   // Batch geometry reads before writes. Both effects follow the scroll position,
   // so pausing or reversing a scroll also pauses or reverses the movement.
-  const sheets = [...document.querySelectorAll(".pinned")];
+  const sheets = [...document.querySelectorAll(".pinned, #more-projects")].map(
+    (sheet) => ({
+      sheet,
+      // The pocket stays in place even when the project list expands.
+      anchor: sheet.querySelector(".folder-pocket") ?? sheet,
+    }),
+  );
   const prints = [
     ...document.querySelectorAll(
       ".system, .showcase, .art, .desk-paper, .photo .screens:not(:has(video))",
@@ -274,8 +264,8 @@
       if (node.style.getPropertyValue(property) !== next)
         changes.push([node, property, next]);
     }
-    for (const sheet of sheets) {
-      const rect = sheet.getBoundingClientRect();
+    for (const { sheet, anchor } of sheets) {
+      const rect = anchor.getBoundingClientRect();
       const distance = Math.abs((rect.top + rect.bottom - height) / 2);
       // Hold full lift across the middle 10%, then ease down at either edge.
       const progress = Math.max(
@@ -318,7 +308,7 @@
       removeEventListener("resize", queuePaper);
       cancelAnimationFrame(frame);
       frame = null;
-      for (const sheet of sheets) sheet.style.removeProperty("--lift");
+      for (const { sheet } of sheets) sheet.style.removeProperty("--lift");
     }
   }
   mobile.addEventListener("change", syncPaper);

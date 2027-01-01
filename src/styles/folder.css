@@ -104,25 +104,29 @@
   transform: perspective(550px) rotateX(0deg);
   box-shadow: 0 -2px 3px #563a1412;
 }
-[data-motion="on"] #more-projects::after {
-  transition:
-    transform var(--folder-motion),
-    box-shadow var(--folder-motion);
+/* Only the click transition is timed. The preview tracks scrolling directly. */
+@property --folder-expanded {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
 }
-
-/* Keep the flap ajar until the folder leaves the viewport. */
-[data-motion="on"] #more-projects.in-view:not([open])::after {
-  transform: perspective(550px) rotateX(-38deg);
-  box-shadow: 0 -4px 8px #563a1426;
+[data-motion="on"] #more-projects::after {
+  --openness: calc(
+    var(--lift, 0) + (1 - var(--lift, 0)) * var(--folder-expanded, 0)
+  );
+  transform: perspective(550px)
+    rotateX(calc(-38deg * var(--openness) - 15deg * var(--folder-expanded, 0)));
+  box-shadow: 0 calc(-2px - 2px * var(--openness))
+    calc(3px + 5px * var(--openness)) #563a1426;
+  transition: --folder-expanded var(--folder-motion);
+}
+[data-motion="on"] #more-projects[open]::after {
+  --folder-expanded: 1;
 }
 [data-motion="on"] .folder-pocket img {
   transform-origin: 50% 90%;
-  transition:
-    translate 0.48s ease-out,
-    transform 0.38s cubic-bezier(0.22, 1.15, 0.42, 1);
-}
-[data-motion="on"] #more-projects.in-view .folder-pocket img {
-  translate: 0 -6px;
+  translate: 0 calc(-6px * var(--lift, 0));
+  transition: transform 0.38s cubic-bezier(0.22, 1.15, 0.42, 1);
 }
 @media (hover: hover) and (pointer: fine) {
   [data-motion="on"] #more-projects:not([open]):has(> .project-folder:hover) {
