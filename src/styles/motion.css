@@ -280,3 +280,11 @@
 [data-motion="on"] .place i {
   animation: availability-glow 4.8s ease-in-out infinite;
 }
+
+/* A shallow tilt keeps captions legible and touch targets close to their resting position. */
+.tilt-print {
+  transform: perspective(950px) rotateX(calc(var(--tilt, 0) * -3deg))
+    rotateZ(calc(var(--tilt, 0) * .85deg)) translateY(calc(var(--tilt, 0) * -5px));
+  transition: scale .18s ease-out;
+}
+.tilt-print:active { scale: .987; }

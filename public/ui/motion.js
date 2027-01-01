@@ -153,6 +153,49 @@
         system.classList.toggle("in-view", e.isIntersecting),
       ).observe(system);
   }
+  // Centre each print as it crosses the viewport. Read geometry before writing styles.
+  const prints = [...document.querySelectorAll(
+    ".system, .showcase, .art, .desk-paper, .photo .screens:not(:has(video))",
+  )];
+  if (prints.length) {
+    const mobile = matchMedia("(max-width: 760px)");
+    let frame = null;
+    function tilt() {
+      frame = null;
+      const height = Math.max(innerHeight, 1);
+      const positions = prints.map((print) => {
+        const rect = print.getBoundingClientRect();
+        if (rect.bottom < -50 || rect.top > height + 50) return null;
+        const offset = (rect.top + rect.height / 2) / height - 0.5;
+        return Math.max(-1, Math.min(1, offset * 1.6));
+      });
+      positions.forEach((position, i) => {
+        if (position !== null)
+          prints[i].style.setProperty("--tilt", position.toFixed(3));
+      });
+    }
+    function queueTilt() {
+      if (frame === null) frame = requestAnimationFrame(tilt);
+    }
+    function syncTilt() {
+      const active = mobile.matches && allowed();
+      for (const print of prints) print.classList.toggle("tilt-print", active);
+      if (active) {
+        addEventListener("scroll", queueTilt, { passive: true });
+        addEventListener("resize", queueTilt);
+        queueTilt();
+      } else {
+        removeEventListener("scroll", queueTilt);
+        removeEventListener("resize", queueTilt);
+        cancelAnimationFrame(frame);
+        frame = null;
+        for (const print of prints) print.style.removeProperty("--tilt");
+      }
+    }
+    mobile.addEventListener("change", syncTilt);
+    document.addEventListener("motionchange", syncTilt);
+    syncTilt();
+  }
   document.querySelectorAll("details").forEach((el) =>
     el.addEventListener("toggle", () => {
       if (el.open)
