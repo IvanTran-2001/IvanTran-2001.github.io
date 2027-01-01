@@ -30,7 +30,6 @@ export function tracker() {
     ["top", "Intro"],
     ["work", "Work"],
     ["experience", "Experience"],
-    ["open-source", "Open source"],
     ["github-activity", "GitHub activity"],
     ["workshop", "Workshop"],
     ["about", "About"],

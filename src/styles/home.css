@@ -414,10 +414,6 @@ main > section:not(.hero) {
   gap: 7px;
   margin-block: 5px;
 }
-.current-note .link:is(:hover, :focus-visible) {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
 .current-note time {
   display: block;
   color: #395878;

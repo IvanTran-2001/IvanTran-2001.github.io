@@ -185,6 +185,30 @@
       .querySelectorAll(".art")
       .forEach((node) => illustrations.observe(node));
 
+    // Observe the fixed-height pocket so changing the list height never triggers a peek.
+    const pocket = document.querySelector(".folder-pocket");
+    if (pocket) {
+      const folder = pocket.closest("details");
+      let ready = true;
+      const reset = () => folder.classList.remove("peeking");
+      folder.addEventListener("toggle", reset);
+      document.addEventListener("motionchange", reset);
+      new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) {
+              ready = true;
+              reset();
+            } else if (ready && entry.intersectionRatio >= 0.95) {
+              ready = false;
+              if (!folder.open && allowed()) folder.classList.add("peeking");
+            }
+          }
+        },
+        { threshold: [0, 0.95] },
+      ).observe(pocket);
+    }
+
     const tracksScroll =
       CSS.supports("animation-timeline: view()") &&
       CSS.supports("animation-range: entry 0% exit 100%");

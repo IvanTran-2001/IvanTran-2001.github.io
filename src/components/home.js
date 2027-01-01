@@ -100,7 +100,7 @@ ${Object.entries(projects)
   .join("")}
 </div>
 <div id="more-work">${projectFolder(Object.entries(projects).filter(([, item]) => item.thumbnail))}</div></section>
-<section id="experience"><h2>Experience &amp; open source<span>.</span></h2>
+<section id="experience"><h2>Experience<span>.</span></h2>
 ${experience.map(experienceRow).join("")}
 </section>
 ${activity()}
