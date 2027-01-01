@@ -1,0 +1,29 @@
+[
+  {
+    "height" : 542,
+    "lines" : [
+      {
+        "height" : 22.647999999999968,
+        "text" : "Ivan Tran \/ Mercor 2026",
+        "width" : 223.17400000000012,
+        "x" : 28,
+        "y" : 23.475000000000023
+      },
+      {
+        "height" : 16.310000000000002,
+        "text" : "Top 7% of Mercor’s Software Engineering experts",
+        "width" : 310.604,
+        "x" : 28,
+        "y" : 54.672000000000025
+      },
+      {
+        "height" : 12.815000000000001,
+        "text" : "Excerpts from My Year at Mercor. The middle section has been omitted.",
+        "width" : 351.90100000000007,
+        "x" : 28,
+        "y" : 506.528
+      }
+    ],
+    "width" : 561
+  }
+]

@@ -107,6 +107,7 @@ for (const file of [resume, "Mercor-2026.pdf"]) {
   assert(home.includes('href="' + file + '" data-preview='));
   assert(readFileSync("dist/" + file.replace(".pdf", ".png")).length > 0);
 }
+assert.match(html, /href="report.pdf" data-preview="[^"]+" data-pages="3"/);
 console.log("Verified PDF previews, fallback links and social icons.");
 
 import { runInNewContext } from "node:vm";

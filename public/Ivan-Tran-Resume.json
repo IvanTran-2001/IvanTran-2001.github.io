@@ -1,0 +1,246 @@
+[
+  {
+    "height" : 842,
+    "lines" : [
+      {
+        "height" : 33.375999999999976,
+        "text" : "Ivan Tran Full-Stack Software Engineer",
+        "width" : 334.06399999999996,
+        "x" : 37,
+        "y" : 37.42000000000007
+      },
+      {
+        "height" : 12.515999999999963,
+        "text" : "Melbourne, Australia | Australian citizen | mystoganx2001@gmail.com",
+        "width" : 337.716,
+        "x" : 37,
+        "y" : 77.78250000000003
+      },
+      {
+        "height" : 12.232499999999959,
+        "text" : "ivantran-2001.github.io github.com\/IvanTran-2001 linkedin.com\/in\/ivan-tran-dev",
+        "width" : 401.369,
+        "x" : 37,
+        "y" : 95.024
+      },
+      {
+        "height" : 12.396799999999985,
+        "text" : "WORK EXPERIENCE",
+        "width" : 102.63759999999996,
+        "x" : 37,
+        "y" : 127.75599999999997
+      },
+      {
+        "height" : 13.45640000000003,
+        "text" : "Walker’s Doughnuts · Software Development & Store Operations | Feb 2026 – Aug 2026",
+        "width" : 459.49800000000005,
+        "x" : 37,
+        "y" : 147.86199999999997
+      },
+      {
+        "height" : 12.698499999999967,
+        "text" : "Pitched and built FriendChise during paid shifts for the Moonee Ponds store. Linked tasks to recipes",
+        "width" : 488.60339999999974,
+        "x" : 50,
+        "y" : 168.13919999999996
+      },
+      {
+        "height" : 12.698499999999967,
+        "text" : "and added a calculator to scale ingredient quantities.",
+        "width" : 258.0248,
+        "x" : 50,
+        "y" : 183.63919999999996
+      },
+      {
+        "height" : 12.698499999999967,
+        "text" : "Designed a multi-tenant Node.js API and PostgreSQL database for the Next.js and React Native apps,",
+        "width" : 497.06179999999983,
+        "x" : 50,
+        "y" : 203.63919999999996
+      },
+      {
+        "height" : 12.698499999999967,
+        "text" : "with server-side access checks for each store.",
+        "width" : 225.2812,
+        "x" : 50,
+        "y" : 219.13919999999996
+      },
+      {
+        "height" : 12.698499999999967,
+        "text" : "Published the iOS app on the App Store. Redesigned Scan-to-Task so staff could compare and merge",
+        "width" : 497.20349999999974,
+        "x" : 50,
+        "y" : 239.13919999999996
+      },
+      {
+        "height" : 12.698499999999967,
+        "text" : "duplicate AI-generated drafts from overlapping photos.",
+        "width" : 267.70400000000006,
+        "x" : 50,
+        "y" : 254.63919999999996
+      },
+      {
+        "height" : 12.698499999999967,
+        "text" : "Reviewed 100+ pull requests and set up GitHub Actions to run 440+ tests. Simplified documentation for",
+        "width" : 505.12779999999975,
+        "x" : 50,
+        "y" : 274.63919999999996
+      },
+      {
+        "height" : 12.698499999999967,
+        "text" : "contributors by generating pages and navigation from Markdown files.",
+        "width" : 341.38800000000003,
+        "x" : 50,
+        "y" : 290.13919999999996
+      },
+      {
+        "height" : 13.45640000000003,
+        "text" : "ECHT Apparel · Warehouse Team Member (inventory project) | Dec 2023",
+        "width" : 382.318,
+        "x" : 37,
+        "y" : 313.86199999999997
+      },
+      {
+        "height" : 12.698500000000024,
+        "text" : "Proposed combining three stock reports into one list. Worked with inventory managers and the software",
+        "width" : 505.5201999999997,
+        "x" : 50,
+        "y" : 334.13919999999996
+      },
+      {
+        "height" : 12.698500000000024,
+        "text" : "vendor to define replenishment rules and verify the results.",
+        "width" : 284.47909999999996,
+        "x" : 50,
+        "y" : 349.63919999999996
+      },
+      {
+        "height" : 12.698500000000024,
+        "text" : "Traced missing rows to a shared date, helping the vendor find a fault. One operator could now handle a",
+        "width" : 501.91229999999973,
+        "x" : 50,
+        "y" : 369.63919999999996
+      },
+      {
+        "height" : 12.698500000000024,
+        "text" : "two-person process. The report was still in use when I left about six months later.",
+        "width" : 394.2638999999999,
+        "x" : 50,
+        "y" : 385.13919999999996
+      },
+      {
+        "height" : 12.396799999999985,
+        "text" : "ADDITIONAL EXPERIENCE",
+        "width" : 133.82719999999998,
+        "x" : 37,
+        "y" : 422.75600000000003
+      },
+      {
+        "height" : 13.45640000000003,
+        "text" : "Mercor · AI Evaluation Contributor [Contract] | Aug 2026 – Present",
+        "width" : 351.42600000000004,
+        "x" : 37,
+        "y" : 442.86199999999997
+      },
+      {
+        "height" : 12.698500000000024,
+        "text" : "Ranked in the top 7% of Mercor’s Software Engineering experts in 2026.",
+        "width" : 352.29890000000006,
+        "x" : 50,
+        "y" : 463.1392
+      },
+      {
+        "height" : 12.698500000000024,
+        "text" : "Evaluated AI responses for accuracy and clarity across 4 projects, including 2 currently active.",
+        "width" : 457.26589999999976,
+        "x" : 50,
+        "y" : 483.1392
+      },
+      {
+        "height" : 12.396799999999985,
+        "text" : "SELECTED PROJECTS",
+        "width" : 113.66160000000002,
+        "x" : 37,
+        "y" : 520.7560000000001
+      },
+      {
+        "height" : 13.45640000000003,
+        "text" : "DevTasks · Open-source contributor | Jun 2026",
+        "width" : 254.10600000000005,
+        "x" : 37,
+        "y" : 540.862
+      },
+      {
+        "height" : 12.698500000000024,
+        "text" : "Added favourites and persistent sidebar navigation in two merged pull requests.",
+        "width" : 388.73760000000004,
+        "x" : 50,
+        "y" : 561.1392000000001
+      },
+      {
+        "height" : 13.456399999999974,
+        "text" : "QA Wolf · Technical assessment | Jan 2026",
+        "width" : 231.31880000000012,
+        "x" : 37,
+        "y" : 584.8620000000001
+      },
+      {
+        "height" : 12.698499999999996,
+        "text" : "Reached the paid final stage with a Playwright test that checks the order of the 100 newest Hacker",
+        "width" : 480.47199999999975,
+        "x" : 50,
+        "y" : 605.1392
+      },
+      {
+        "height" : 12.698499999999996,
+        "text" : "News stories across page boundaries.",
+        "width" : 186.31370000000004,
+        "x" : 50,
+        "y" : 620.6392
+      },
+      {
+        "height" : 12.396800000000013,
+        "text" : "TECHNICAL SKILLS",
+        "width" : 99.57999999999998,
+        "x" : 37,
+        "y" : 658.256
+      },
+      {
+        "height" : 12.581999999999994,
+        "text" : "Languages and UI: TypeScript, JavaScript, React, Next.js, React Native, Expo, Tailwind CSS",
+        "width" : 444.03120000000007,
+        "x" : 37,
+        "y" : 678.6104
+      },
+      {
+        "height" : 12.581999999999994,
+        "text" : "Backend and data: Node.js, REST APIs, tRPC, SQL, PostgreSQL, Prisma, MongoDB, Redis",
+        "width" : 441.0935999999999,
+        "x" : 37,
+        "y" : 695.6104
+      },
+      {
+        "height" : 12.581999999999994,
+        "text" : "Testing and delivery: Playwright, Vitest, Jest, GitHub Actions, Docker, Vercel, Sentry",
+        "width" : 402.4619999999999,
+        "x" : 37,
+        "y" : 712.6104
+      },
+      {
+        "height" : 12.396799999999999,
+        "text" : "EDUCATION",
+        "width" : 61.245599999999996,
+        "x" : 37,
+        "y" : 743.256
+      },
+      {
+        "height" : 12.581999999999994,
+        "text" : "RMIT University | Computer Science studies | 2025",
+        "width" : 245.05200000000013,
+        "x" : 37,
+        "y" : 763.6104
+      }
+    ],
+    "width" : 595
+  }
+]

@@ -1,7 +1,8 @@
 // Keep site navigation native, including Back, middle-click and modifier keys.
 const previews = new Map([
-  ["Ivan-Tran-Resume.pdf", "Ivan Tran · Résumé"],
-  ["Mercor-2026.pdf", "Mercor · 2026 recognition"],
+  ["Ivan-Tran-Resume.pdf", ["Ivan Tran · Résumé", 1]],
+  ["Mercor-2026.pdf", ["Mercor · 2026 recognition", 1]],
+  ["report.pdf", ["ECHT · Technical report", 3]],
 ]);
 
 export function destination(url) {
@@ -11,9 +12,12 @@ export function destination(url) {
   const file = /\.(pdf|mp4|zip|dmg)$/i.test(path);
   if (!external && !file) return href;
 
-  const preview = previews.get(path.split("/").pop());
+  const [preview, pages] =
+    !external && /\.pdf$/i.test(path)
+      ? (previews.get(path.split("/").pop()) ?? ["Document preview", 1])
+      : [];
   const description = path.endsWith(".pdf")
     ? "PDF, opens in a new tab"
     : "Link opens in a new tab";
-  return `${href}${preview ? ` data-preview="${preview}"` : ""} target="_blank" rel="noopener noreferrer" title="${description}" aria-description="${description}"`;
+  return `${href}${preview ? ` data-preview="${preview}" data-pages="${pages}"` : ""} target="_blank" rel="noopener noreferrer" title="${description}" aria-description="${description}"`;
 }

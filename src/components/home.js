@@ -1,3 +1,4 @@
+import { icon } from "./icons.js";
 import { destination } from "./destination.js";
 import { workbench } from "./workshop.js";
 import { gallery } from "./gallery.js";
@@ -38,6 +39,15 @@ function selected([slug, item]) {
 <div class="tag">${meta(item.category)}</div><h3>${item.title}</h3><p>${item.summary}</p>
 ${link(["Read case study", "projects/" + slug + ".html"])}</article>`;
 }
+function stickyNote({ title, rank, label, story }) {
+  return `<aside class="sticky-note" aria-label="${title}">
+    <h3 class="hand">${icon("trophy")}${title}</h3>
+    <b>${rank}</b>
+    <small>${label}</small>
+    <p>${story}</p>
+  </aside>`;
+}
+
 export function home() {
   return layout({
     title: intro.title,
@@ -65,6 +75,7 @@ ${workbench()}
 <section id="about" class="row"><h2>About me<span>.</span></h2><div>
 ${intro.about.map((text) => `<p>${text}</p>`).join("")}
 <p id="skills">${intro.skills}</p>
-${links([["LeetCode", "https://leetcode.com/u/C0XKIES/"]])}</div></section>`,
+${links([["LeetCode", "https://leetcode.com/u/C0XKIES/"]])}</div>
+${stickyNote(intro.personalNote)}</section>`,
   });
 }

@@ -57,9 +57,15 @@ export const intro = {
   location: "Melbourne, Australia · Available full-time",
   bio: 'I’m Ivan. I like building tools for the people I work with. At Walker’s Doughnuts in Moonee Ponds, I pitched and built <a href="#project-friendchise">FriendChise</a> so staff could find recipes and check tasks on the web or an iPhone.',
   stack: "TypeScript · React · Next.js · PostgreSQL",
+  personalNote: {
+    title: "Clash of Clans",
+    rank: "#128 worldwide",
+    label: "Legacy all-time best",
+    story:
+      "I spent 18 months chasing #1 in Australia. I tried different attacks across several accounts, coached other players and made it to #2.",
+  },
   about: [
     "At uni, some friends and I built a village generator. We kept adding to it after we’d met the assignment requirements. That’s still my favourite part of building something with a team. Someone has an idea and suddenly everyone wants to try it.",
-    "I spent 18 months chasing the top Australian spot in Clash of Clans. I practised different strategies across several accounts and coached other players. I reached <strong>#2 in Australia</strong> and <strong>#128 worldwide</strong>.",
     'I’ve solved <strong>200+ LeetCode problems</strong>. If you like puzzles too, try <a href="#workshop">connecting the screens on my workbench</a>.',
   ],
   skills:

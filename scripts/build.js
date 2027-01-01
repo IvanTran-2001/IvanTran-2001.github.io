@@ -41,6 +41,26 @@ for (const [path, html] of Object.entries(pages)) {
     const file = decodeURIComponent(url.pathname.slice(1));
     if (!ids.has(file) && !assets.has(file) && file !== "site.css")
       throw Error(path + ": missing " + ref);
+    if (/\.pdf$/i.test(file)) {
+      const anchor = html
+        .match(/<a [^>]*>/g)
+        ?.find((tag) => tag.includes(`href="${ref}"`));
+      const count = Number(anchor?.match(/data-pages="(\d+)"/)?.[1]);
+      if (!anchor?.includes("data-preview=") || !count)
+        throw Error(path + ": missing PDF popup for " + ref);
+      const layers = JSON.parse(
+        readFileSync("public/" + file.replace(/\.pdf$/i, ".json"), "utf8"),
+      );
+      if (layers.length !== count)
+        throw Error("Check PDF text layers: " + file);
+      for (let page = 1; page <= count; page++) {
+        const preview = file.replace(
+          /\.pdf$/i,
+          page === 1 ? ".png" : `-${page}.png`,
+        );
+        if (!assets.has(preview)) throw Error(path + ": missing " + preview);
+      }
+    }
     if (url.hash && !ids.get(file)?.has(url.hash.slice(1)))
       throw Error(path + ": invalid fragment " + ref);
   }

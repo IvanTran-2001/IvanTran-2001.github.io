@@ -303,3 +303,49 @@ main > section:not(.hero) {
     width: 15px;
   }
 }
+
+/* Keep the personal note in the spare margin on wide screens. */
+@media (min-width: 761px) {
+  #about {
+    grid-template-rows: auto 1fr;
+    row-gap: 26px;
+  }
+  #about > div {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+}
+.sticky-note {
+  align-self: start;
+  width: min(94%, 280px);
+  margin: 4px auto 10px;
+  padding: 26px 22px 24px;
+  rotate: -2deg;
+  color: #302b20;
+  background:
+    var(--grain),
+    linear-gradient(178deg, #f6df86 0 12%, #fff1a6 13%, #ffed96 91%, #f8e38c);
+  box-shadow:
+    1px 2px 3px #39270624,
+    5px 12px 14px -9px #39270655;
+  border-bottom-right-radius: 48px 7px;
+}
+.sticky-note .hand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #294681;
+  margin: 12px 0 14px;
+}
+.sticky-note b {
+  display: block;
+  font-size: 23px;
+  letter-spacing: -0.04em;
+}
+.sticky-note small {
+  color: #625229;
+}
+#about .sticky-note p {
+  margin: 14px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+}

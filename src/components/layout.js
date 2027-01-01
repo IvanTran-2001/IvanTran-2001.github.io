@@ -112,11 +112,12 @@ ${links([
 <dialog id="document-viewer" aria-labelledby="document-title">
 <div class="document-tools">
 <h2 id="document-title"></h2>
+<button type="button" data-copy hidden aria-live="polite">Copy text</button>
 <button type="button" data-zoom>Zoom in</button>
 <a class="link" target="_blank" rel="noopener noreferrer">Open PDF ${icon("external")}</a>
 <a class="link" download>Download</a>
 <button type="button" data-close aria-label="Close preview" autofocus>×</button>
 </div>
-<div class="document-page" tabindex="0"><img alt=""></div>
+<div class="document-page" tabindex="0"></div>
 </dialog></body></html>`;
 }

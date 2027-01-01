@@ -173,7 +173,10 @@ html:has(#document-viewer[open]) {
   max-width: none;
   color: #121723;
 }
-.document-page.zoomed img {
+.pdf-sheet + .pdf-sheet {
+  border-top: 8px solid var(--line);
+}
+.document-page.zoomed .pdf-sheet {
   width: 200%;
 }
 @media (max-width: 630px) {
@@ -191,5 +194,46 @@ html:has(#document-viewer[open]) {
   .document-tools button,
   .document-tools .link {
     font-size: 14px;
+  }
+}
+
+.pdf-sheet {
+  position: relative;
+  container-type: inline-size;
+}
+.pdf-sheet img {
+  user-select: none;
+  pointer-events: none;
+}
+.pdf-text {
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  cursor: text;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.pdf-text span {
+  position: absolute;
+  white-space: pre;
+  font:
+    1em/1 Arial,
+    sans-serif;
+  letter-spacing: normal;
+  transform-origin: left top;
+}
+.pdf-text span::selection {
+  color: transparent;
+  background: rgb(60 113 255 / 28%);
+}
+@media (max-width: 440px) {
+  .document-tools {
+    gap: 0 7px;
+    padding-inline: 8px;
+  }
+  .document-tools button:not([data-close]),
+  .document-tools .link {
+    font-size: 13px;
+    padding-inline: 2px;
   }
 }
