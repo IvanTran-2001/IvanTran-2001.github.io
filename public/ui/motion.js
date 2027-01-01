@@ -198,22 +198,27 @@
         (entries) => {
           for (const entry of entries) {
             if (!entry.isIntersecting) ready = true;
-            else if (ready && entry.intersectionRatio >= 0.65) {
+            else if (ready && entry.intersectionRatio >= 0.35) {
               ready = false;
-              // Individual rotate leaves the independent hover transform intact.
+              // Offset the corner pivot as the print shrinks. Hover owns transform.
               animate(
                 photo,
-                [1.5, -2.5, 4, -0.6, 2.4, 1.5].map((angle) => ({
-                  rotate: angle + "deg",
-                })),
-                650,
+                [
+                  { scale: "1.32", rotate: "-4deg", translate: "-8% -13%" },
+                  { scale: "1.22", rotate: "6deg", translate: "-6% -9%" },
+                  { scale: "1.12", rotate: "-2deg", translate: "-3% -5%" },
+                  { scale: "1.05", rotate: "3.5deg", translate: "-1% -2%" },
+                  { scale: "0.99", rotate: "0.6deg", translate: "0% 0%" },
+                  { scale: "1", rotate: "1.5deg", translate: "0% 0%" },
+                ].map((frame) => ({ ...frame, easing: "ease-in-out" })),
+                740,
                 0,
                 "linear",
               );
             }
           }
         },
-        { threshold: [0, 0.65] },
+        { threshold: [0, 0.35] },
       ).observe(photo);
     }
 
