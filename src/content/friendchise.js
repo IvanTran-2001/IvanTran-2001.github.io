@@ -11,7 +11,7 @@ export const friendchise = {
   preview:
     "When I added checklist scanning, a folder of overlapping photos could flood the task list with duplicates. I borrowed an idea from Git so staff could compare possible matches and choose what to merge.",
   summary:
-    "I pitched FriendChise to the team at Walker’s Doughnuts and built the web and iPhone apps. Staff can look up a recipe, scale the quantities and see what needs doing on shift.",
+    "I pitched and built FriendChise for the team at one Walker’s Doughnuts store in Moonee Ponds. On the web or an iPhone, staff can find recipes, scale ingredients and check shift tasks.",
   links: [
     ["Live site", live, "globe"],
     ["GitHub", friendchiseRepo],
@@ -28,7 +28,7 @@ export const friendchise = {
     [
       "overview",
       "The shift handover",
-      "On shift, I saw how much we relied on paper recipes, calculators and whoever knew the steps by heart. I proposed putting the instructions where people checked their tasks. Walker’s covered subscription costs and gave me time during shifts to build it.",
+      "On shift, I saw how much we relied on paper recipes, calculators and whoever knew the steps by heart. I proposed putting the instructions where people checked their tasks. The store covered subscription costs and gave me time during shifts to build it.",
     ],
     [
       "role",
@@ -58,7 +58,7 @@ export const friendchise = {
     [
       "architecture",
       "Keeping stores separate",
-      "I designed the backend so stores can share the software while keeping their rosters and tasks separate. The server checks the user’s membership and permissions for the selected organisation before it reads or changes data.",
+      "The rollout was limited to Moonee Ponds. I designed the backend to support additional stores while keeping their rosters and tasks separate. The server checks the user’s membership and permissions for the selected organisation before it reads or changes data.",
       [
         "friendchise/backend.svg",
         "How a request moves through the FriendChise backend.",

@@ -14,10 +14,10 @@ export const repoStats = [
 ];
 export const experience = [
   {
-    name: "Walker’s Doughnuts",
+    name: "Walker’s Doughnuts — Moonee Ponds",
     id: "walkers",
     role: "FriendChise creator · Web and iOS",
-    text: "I built FriendChise during paid shifts, with Walker’s covering subscription costs. I designed the API and database, wrote most of the code and reviewed contributions from other developers.",
+    text: "I built FriendChise during paid shifts, with the store covering subscription costs. I designed the API and database, wrote most of the code and reviewed contributions from other developers.",
     links: [
       [
         "How I simplified contributor docs",
@@ -53,9 +53,9 @@ export const experience = [
 export const intro = {
   title: "Ivan Tran — Full-stack engineer in Melbourne",
   description:
-    "Web and iOS projects by Ivan Tran, including FriendChise at Walker’s Doughnuts, warehouse operations at ECHT and open-source contributions.",
+    "Web and iOS projects by Ivan Tran, including FriendChise at Walker’s Doughnuts in Moonee Ponds, warehouse operations at ECHT and open-source contributions.",
   location: "Melbourne, Australia · Available full-time",
-  bio: 'I’m Ivan. I like building tools for the people I work with. At Walker’s Doughnuts, I pitched and built <a href="#project-friendchise">FriendChise</a> so staff could find recipes and check tasks on the web or an iPhone.',
+  bio: 'I’m Ivan. I like building tools for the people I work with. At Walker’s Doughnuts in Moonee Ponds, I pitched and built <a href="#project-friendchise">FriendChise</a> so staff could find recipes and check tasks on the web or an iPhone.',
   stack: "TypeScript · React · Next.js · PostgreSQL",
   about: [
     "At uni, some friends and I built a village generator. We kept adding to it after we’d met the assignment requirements. That’s still my favourite part of building something with a team. Someone has an idea and suddenly everyone wants to try it.",

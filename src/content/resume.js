@@ -15,12 +15,12 @@ export const resumeData = {
       items: [
         {
           name: "Walker’s Doughnuts",
-          role: "Full-Stack Developer (FriendChise project)",
+          role: "Software Development & Store Operations",
           date: "Feb 2026 – Aug 2026",
           url: site + "projects/friendchise.html",
           points: [
-            "Proposed and built FriendChise during shifts at Walker’s. Linked tasks to current recipes and added a calculator to scale ingredient quantities.",
-            "Designed a shared Node.js API and PostgreSQL database for the Next.js and React Native apps. Checked store membership and permissions on the server.",
+            "Pitched and built FriendChise during paid shifts for the Moonee Ponds store. Linked tasks to recipes and added a calculator to scale ingredient quantities.",
+            "Designed a multi-tenant Node.js API and PostgreSQL database for the Next.js and React Native apps, with server-side access checks for each store.",
             "Published the iOS app on the App Store. Redesigned Scan-to-Task so staff could compare and merge duplicate AI-generated drafts from overlapping photos.",
             "Reviewed 100+ pull requests and set up GitHub Actions to run 440+ tests. Simplified documentation for contributors by generating pages and navigation from Markdown files.",
           ],
