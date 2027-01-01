@@ -218,3 +218,43 @@ body {
   .system { margin-block: 18px 8px; width: 96%; }
   .hero { padding-bottom: 42px; }
 }
+
+/* Small paper fasteners and a measuring edge for the hardware sketch. */
+#experience .sheet { position: relative; }
+#experience .sheet::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  right: 8%;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 26%, #ffddd0 5%, #ed7062 24%, #cc443d 64%, #922f30);
+  box-shadow: 0 2px #8b3034, 2px 5px 3px #32141638;
+  pointer-events: none;
+}
+.desk-paper::after {
+  content: "";
+  position: absolute;
+  inset: auto 4% 0;
+  height: 11px;
+  background:
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 50px),
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 10px) bottom / 100% 5px no-repeat;
+  color: var(--blue);
+  opacity: .52;
+  pointer-events: none;
+}
+.desk-paper { padding-bottom: 24px; }
+@media (min-width: 761px) {
+  .gallery-controls [data-step] {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--sheet);
+    box-shadow: 0 3px 0 var(--line);
+  }
+  .gallery-controls [data-step]:active {
+    translate: 0 2px;
+    box-shadow: 0 1px 0 var(--line);
+  }
+}

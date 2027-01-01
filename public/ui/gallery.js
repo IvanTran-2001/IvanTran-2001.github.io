@@ -58,14 +58,19 @@
     });
   }
   controls.hidden = false;
-  controls.querySelectorAll("[data-step]").forEach(
-    (btn) =>
-      (btn.onclick = () => {
-        paused = true;
-        schedule();
-        show(Number(btn.dataset.step));
-      }),
-  );
+  for (const button of controls.querySelectorAll("[data-step]")) {
+    button.onclick = () => {
+      paused = true;
+      schedule();
+      show(Number(button.dataset.step));
+    };
+  }
+  controls.addEventListener("keydown", (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    controls.querySelector(`[aria-keyshortcuts="${event.key}"]`).click();
+  });
   play.onclick = () => {
     paused = !paused;
     schedule();
