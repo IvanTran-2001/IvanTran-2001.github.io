@@ -312,21 +312,9 @@
   scale: 0.987;
 }
 
-/* The pin lifts only while an action on the paper is targeted. */
-@media (hover: hover) {
-  [data-motion="on"] .pinned:has(:is(a, summary, button, .expandable):hover) {
-    --pin-lift: 1;
-  }
-}
-[data-motion="on"]
-  .pinned:has(
-    :is(a, summary, button, .expandable):is(:focus-visible, :active)
-  ) {
-  --pin-lift: 1;
-}
+/* --lift is driven by the sheet's distance from the viewport centre. */
 [data-motion="on"] .pinned {
-  --lift: var(--pin-lift, 0);
-  --pin-motion: 0.42s cubic-bezier(0.22, 1.18, 0.38, 1);
+  --lift: 0;
   transform-origin: calc(92% - 8px) 11px;
   transform: translateY(calc(-2px * var(--lift))) perspective(1600px)
     rotateX(calc(0.95deg * var(--lift))) rotateZ(calc(0.12deg * var(--lift)));
@@ -334,16 +322,7 @@
     var(--paper-edge),
     0 calc(5px + 9px * var(--lift)) calc(8px + 11px * var(--lift)) -5px
       #17203328;
-  transition:
-    transform 0.36s ease,
-    box-shadow 0.36s ease;
-}
-.pushpin,
-.pushpin::before,
-.pushpin::after {
-  transition:
-    transform var(--pin-motion, 0s),
-    filter var(--pin-motion, 0s);
+  transition: none;
 }
 [data-motion="on"] .pushpin {
   transform: rotate(calc(9deg + 18deg * var(--lift)));

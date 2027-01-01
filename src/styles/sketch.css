@@ -376,8 +376,4 @@ body {
       calc(10px + 13px * var(--lift)) -8px #17203338;
   border-bottom-left-radius: calc(26px + 48px * var(--lift))
     calc(4px + 8px * var(--lift));
-  transition:
-    transform 0.42s ease,
-    box-shadow 0.42s ease,
-    border-radius 0.42s ease;
 }

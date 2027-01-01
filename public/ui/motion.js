@@ -185,27 +185,19 @@
       .querySelectorAll(".art")
       .forEach((node) => illustrations.observe(node));
 
-    // Observe the fixed-height pocket so changing the list height never triggers a peek.
+    // The tab and project list stay still while the front opens to reveal the prints.
     const pocket = document.querySelector(".folder-pocket");
     if (pocket) {
       const folder = pocket.closest("details");
-      let ready = true;
-      const reset = () => folder.classList.remove("peeking");
-      folder.addEventListener("toggle", reset);
-      document.addEventListener("motionchange", reset);
       new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
-            if (!entry.isIntersecting) {
-              ready = true;
-              reset();
-            } else if (ready && entry.intersectionRatio >= 0.95) {
-              ready = false;
-              if (!folder.open && allowed()) folder.classList.add("peeking");
-            }
+            if (!entry.isIntersecting) folder.classList.remove("in-view");
+            else if (entry.intersectionRatio >= 0.6)
+              folder.classList.add("in-view");
           }
         },
-        { threshold: [0, 0.95] },
+        { threshold: [0, 0.6] },
       ).observe(pocket);
     }
 
@@ -262,51 +254,76 @@
         system.classList.toggle("in-view", e.isIntersecting),
       ).observe(system);
   }
-  // Centre each print as it crosses the viewport. Read geometry before writing styles.
+  // Batch geometry reads before writes. Both effects follow the scroll position,
+  // so pausing or reversing a scroll also pauses or reverses the movement.
+  const sheets = [...document.querySelectorAll(".pinned")];
   const prints = [
     ...document.querySelectorAll(
       ".system, .showcase, .art, .desk-paper, .photo .screens:not(:has(video))",
     ),
   ];
-  if (prints.length) {
-    const mobile = matchMedia("(max-width: 760px)");
-    let frame = null;
-    function tilt() {
-      frame = null;
-      const height = Math.max(innerHeight, 1);
-      const positions = prints.map((print) => {
+  const mobile = matchMedia("(max-width: 760px)");
+  let frame = null;
+
+  function updatePaper() {
+    frame = null;
+    const height = Math.max(innerHeight, 1);
+    const changes = [];
+    function track(node, property, value) {
+      const next = value.toFixed(3);
+      if (node.style.getPropertyValue(property) !== next)
+        changes.push([node, property, next]);
+    }
+    for (const sheet of sheets) {
+      const rect = sheet.getBoundingClientRect();
+      const distance = Math.abs((rect.top + rect.bottom - height) / 2);
+      // Hold full lift across the middle 10%, then ease down at either edge.
+      const progress = Math.max(
+        0,
+        Math.min(1, (0.46 - distance / height) / 0.41),
+      );
+      track(sheet, "--lift", progress * progress * (3 - 2 * progress));
+    }
+    if (mobile.matches) {
+      for (const print of prints) {
         const rect = print.getBoundingClientRect();
-        if (rect.bottom < -50 || rect.top > height + 50) return null;
+        if (rect.bottom < -50 || rect.top > height + 50) continue;
         const offset = (rect.top + rect.height / 2) / height - 0.5;
-        return Math.max(-1, Math.min(1, offset * 1.6));
-      });
-      positions.forEach((position, i) => {
-        if (position !== null)
-          prints[i].style.setProperty("--tilt", position.toFixed(3));
-      });
-    }
-    function queueTilt() {
-      if (frame === null) frame = requestAnimationFrame(tilt);
-    }
-    function syncTilt() {
-      const active = mobile.matches && allowed();
-      for (const print of prints) print.classList.toggle("tilt-print", active);
-      if (active) {
-        addEventListener("scroll", queueTilt, { passive: true });
-        addEventListener("resize", queueTilt);
-        queueTilt();
-      } else {
-        removeEventListener("scroll", queueTilt);
-        removeEventListener("resize", queueTilt);
-        cancelAnimationFrame(frame);
-        frame = null;
-        for (const print of prints) print.style.removeProperty("--tilt");
+        track(print, "--tilt", Math.max(-1, Math.min(1, offset * 1.6)));
       }
     }
-    mobile.addEventListener("change", syncTilt);
-    document.addEventListener("motionchange", syncTilt);
-    syncTilt();
+    for (const [node, property, value] of changes)
+      node.style.setProperty(property, value);
   }
+
+  function queuePaper() {
+    if (frame === null) frame = requestAnimationFrame(updatePaper);
+  }
+  const resize =
+    "ResizeObserver" in window ? new ResizeObserver(queuePaper) : null;
+  function syncPaper() {
+    const tilt = mobile.matches && allowed();
+    for (const print of prints) {
+      print.classList.toggle("tilt-print", tilt);
+      if (!tilt) print.style.removeProperty("--tilt");
+    }
+    if (allowed() && (sheets.length || tilt)) {
+      addEventListener("scroll", queuePaper, { passive: true });
+      addEventListener("resize", queuePaper);
+      resize?.observe(document.body);
+      queuePaper();
+    } else {
+      resize?.disconnect();
+      removeEventListener("scroll", queuePaper);
+      removeEventListener("resize", queuePaper);
+      cancelAnimationFrame(frame);
+      frame = null;
+      for (const sheet of sheets) sheet.style.removeProperty("--lift");
+    }
+  }
+  mobile.addEventListener("change", syncPaper);
+  document.addEventListener("motionchange", syncPaper);
+  syncPaper();
   document.querySelectorAll("details").forEach((el) =>
     el.addEventListener("toggle", () => {
       if (el.open && el.id === "more-projects") {
