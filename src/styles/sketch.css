@@ -198,9 +198,6 @@ body {
 .photo { padding: clamp(8px, 1.6vw, 16px); }
 .photo .screens { border-radius: 3px; }
 .photo figcaption { padding: 0 4px; line-height: 1.45; }
-#experience .sheet {
-  box-shadow: 2px 3px var(--soft), 2px 4px var(--line);
-}
 .postcard {
   padding: clamp(18px, 4vw, 54px);
   gap: clamp(22px, 5vw, 72px);
@@ -220,18 +217,36 @@ body {
 }
 
 /* Small paper fasteners and a measuring edge for the hardware sketch. */
-#experience .sheet { position: relative; }
-#experience .sheet::before {
+#experience .sheet {
+  position: relative;
+  --paper-edge: 0 2px var(--sheet), 0 3px var(--line);
+  box-shadow: var(--paper-edge), 0 5px 8px -5px #17203328;
+}
+#experience .sheet::before,
+#experience .sheet::after {
   content: "";
   position: absolute;
-  top: -5px;
+  pointer-events: none;
+}
+#experience .sheet::after {
+  top: -15px;
+  right: calc(8% + 5px);
+  width: 3px;
+  height: 27px;
+  background: linear-gradient(90deg, #455066, #dbe3ed 48%, #485269 85%);
+  clip-path: polygon(0 0, 100% 0, 100% 80%, 48% 100%, 0 80%);
+  transform-origin: bottom;
+  transform: rotate(24deg) scaleY(0);
+}
+#experience .sheet::before {
+  z-index: 1;
+  top: -3px;
   right: 8%;
   width: 13px;
   height: 13px;
   border-radius: 50%;
   background: radial-gradient(circle at 34% 26%, #ffddd0 5%, #ed7062 24%, #cc443d 64%, #922f30);
   box-shadow: 0 2px #8b3034, 2px 5px 3px #32141638;
-  pointer-events: none;
 }
 .desk-paper::after {
   content: "";

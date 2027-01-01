@@ -146,14 +146,21 @@ main > section:not(.hero) {
   color: var(--ink);
 }
 .folder-label .icon { color: var(--blue); }
+/* Clip the prints at the hinge, leaving the front free to swing past both edges. */
 .folder-pocket {
   position: relative;
+  display: block;
+  height: 72px;
+  pointer-events: none;
+}
+.folder-prints {
+  position: absolute;
+  inset: -10px 0 0;
+  padding-top: 10px;
   display: flex;
   justify-content: center;
   gap: 4%;
-  height: 72px;
   overflow: hidden;
-  pointer-events: none;
 }
 .folder-pocket img {
   width: 27%;
@@ -171,9 +178,9 @@ main > section:not(.hero) {
 .folder-pocket::after {
   content: "";
   position: absolute;
-  inset: 34px 0 0;
+  inset: 31px 0 0;
   border: 1px solid var(--edge);
-  border-radius: 7px 7px 0 0;
+  border-radius: 8px 8px 2px 2px;
   background: var(--grain), linear-gradient(175deg, var(--stock), color-mix(in srgb, var(--marker) 19%, var(--sheet)));
   transform-origin: bottom center;
   box-shadow: 0 -2px 3px #563a1412;
@@ -185,8 +192,8 @@ main > section:not(.hero) {
   transform: translateY(-6px);
 }
 [data-motion="on"] .project-folder:is(:hover,:focus-visible,:active) .folder-pocket::after {
-  transform: perspective(700px) rotateX(-29deg) scaleY(.88);
-  box-shadow: 0 -5px 8px #563a1426;
+  transform: perspective(550px) rotateX(-32deg);
+  box-shadow: 0 -4px 8px #563a1426, 0 3px 4px #38200512;
 }
 .project-folder:is(:hover,:focus-visible) .folder-label { color: var(--blue); }
 [open] > .project-folder .folder-pocket { display: none; }
@@ -226,7 +233,7 @@ main > section:not(.hero) {
 }
 #experience .row {
   padding: clamp(18px, 3vw, 34px);
-  margin-top: 16px;
+  margin-top: 26px;
 }
 #experience h2 + .row {
   margin-top: 30px;
@@ -302,7 +309,6 @@ main > section:not(.hero) {
 
   #experience .row {
     gap: 14px;
-    margin-top: 14px;
   }
 }
 @media (max-width: 365px) {
