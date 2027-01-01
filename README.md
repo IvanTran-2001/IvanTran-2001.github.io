@@ -17,3 +17,7 @@ Choose **GitHub Actions** under Settings → Pages → Build and deployment. The
 Edit `src/content/resume.js`. The public project count and course records live in `src/content/mercor.js`. Run `npm run resume` on macOS with Xcode command line tools, inspect the PDF, then run `npm test`. Include the regenerated PDF in the same commit as changes to its content.
 
 Local PDFs use the shared popup. Set the title and page count in `src/components/destination.js`. Run `swift scripts/resume/previews.swift` on macOS after adding or replacing PDFs, then commit the updated page images and selectable JSON text layers. The résumé script already does this.
+
+## GitHub activity
+
+The Pages workflow refreshes the public contribution calendar on deployment and daily at 14:17 UTC. Run `node scripts/activity.js` to refresh the dated snapshot locally. If GitHub is unavailable or changes its calendar markup, the build keeps the committed snapshot. Only daily totals and intensity levels are stored.

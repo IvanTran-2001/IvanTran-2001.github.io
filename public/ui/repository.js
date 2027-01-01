@@ -8,7 +8,7 @@
   const valid = (n) => Number.isSafeInteger(n) && n >= 0;
   function show(stats) {
     if (!valid(stats?.stars) || !valid(stats?.contributors)) return false;
-    for (const node of panel.querySelectorAll("[data-count]")) {
+    for (const node of document.querySelectorAll("[data-count]")) {
       node.textContent = String(stats[node.dataset.count]);
     }
     return true;

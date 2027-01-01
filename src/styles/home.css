@@ -370,24 +370,23 @@ main > section:not(.hero) {
   height: auto;
   transform: translate(-70.8%, -61.4%);
 }
-.rank-print .icon {
-  position: absolute;
-  right: 3px;
-  top: 3px;
-  pointer-events: none;
-  background: #182443cc;
-  color: white;
-  padding: 3px;
-  border-radius: 4px;
-}
 .rank-print:focus-within {
   outline: 3px solid #274da4;
   outline-offset: 3px;
 }
 [data-motion="on"] .rank-print {
-  transition: translate .25s ease, rotate .25s ease;
+  transform-origin: 24% 12%;
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease;
 }
-.rank-print:is(:hover, :focus-within) {
-  translate: 0 -3px;
-  rotate: 0deg;
+@media (hover: hover) and (pointer: fine) {
+  [data-motion="on"] .rank-print:hover {
+    transform: perspective(600px) translateY(-4px) rotateX(5deg) rotate(-4deg)
+      scale(1.035);
+    box-shadow: 2px 9px 12px -4px #39270655;
+  }
+}
+[data-motion="on"] .rank-print:active {
+  transform: rotate(-2deg) scale(0.98);
 }

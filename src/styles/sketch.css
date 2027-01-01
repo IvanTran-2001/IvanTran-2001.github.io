@@ -361,3 +361,23 @@ body {
     box-shadow: 0 1px 0 var(--line);
   }
 }
+
+/* A single paper edge sits flat at the pin and curves up at the free corner. */
+#experience .pinned {
+  --paper-edge: 0 1px 2px #17203312;
+  border-bottom-left-radius: 26px 4px;
+}
+[data-motion="on"] #experience .pinned {
+  transform: perspective(1800px) rotateX(calc(1.5deg * var(--lift)))
+    rotateZ(calc(0.24deg * var(--lift)));
+  box-shadow:
+    var(--paper-edge),
+    calc(-3px * var(--lift)) calc(5px + 14px * var(--lift))
+      calc(10px + 13px * var(--lift)) -8px #17203338;
+  border-bottom-left-radius: calc(26px + 48px * var(--lift))
+    calc(4px + 8px * var(--lift));
+  transition:
+    transform 0.42s ease,
+    box-shadow 0.42s ease,
+    border-radius 0.42s ease;
+}

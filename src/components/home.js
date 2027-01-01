@@ -5,6 +5,7 @@ import { gallery } from "./gallery.js";
 import { highlights } from "./navigation.js";
 import { projectFolder } from "./folder.js";
 import { visual } from "./visuals.js";
+import { activity } from "./activity.js";
 import { experienceRow } from "./experience.js";
 import { layout, link, links, stats, meta } from "./layout.js";
 import { stack } from "./stack.js";
@@ -49,7 +50,6 @@ function stickyNote({ title, rank, label, story, image }) {
       <img class="expandable" src="${image}" loading="lazy" decoding="async"
         alt="${title} profile showing ${rank} as my legacy all-time best"
         data-lightbox-caption="${title} · ${label} · ${rank}">
-      ${icon("expand")}
     </span>
   </aside>`;
 }
@@ -76,7 +76,8 @@ ${Object.entries(projects)
 </div>
 <div id="more-work">${projectFolder(Object.entries(projects).filter(([, item]) => item.thumbnail))}</div></section>
 <section id="experience"><h2>Experience &amp; open source<span>.</span></h2>
-${experience.map(experienceRow).join("")}</section>
+${experience.map(experienceRow).join("")}
+${activity()}</section>
 ${workbench()}
 <section id="about" class="row"><h2>About me<span>.</span></h2><div>
 ${intro.about.map((text) => `<p>${text}</p>`).join("")}

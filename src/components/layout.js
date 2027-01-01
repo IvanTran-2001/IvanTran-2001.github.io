@@ -74,6 +74,7 @@ ${
   project
     ? ""
     : `<script defer src="${base}ui/gallery.js"></script>
+<script defer src="${base}ui/activity.js"></script>
 <script defer src="${base}ui/puzzle.js"></script>`
 }
 <link rel="stylesheet" href="${base}lightbox.css">

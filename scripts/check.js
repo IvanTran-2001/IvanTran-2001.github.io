@@ -88,6 +88,8 @@ for (const [, entry] of entries) assert.match(entry, /<span>[^<]+<\/span>/);
 for (const [stats] of html.matchAll(/<dl class="stats".*?<\/dl>/gs)) {
   assert.equal(stats.match(/<dt data-counter/g)?.length, 3);
 }
+assert.equal(home.match(/data-count="contributors"/g)?.length, 2);
+assert(home.includes('id="github-activity"') && home.includes("Top 7%"));
 console.log("Checked navigation, highlights and gallery fallback.");
 
 const resumeLinks = [
@@ -154,8 +156,8 @@ const widget = (ok) =>
     document: {
       querySelector: () => ({
         dataset: { repository: "https://github.com/IvanTran-2001/FriendChise" },
-        querySelectorAll: () => counts,
       }),
+      querySelectorAll: () => counts,
     },
     localStorage: {
       getItem: (key) => cache.get(key),

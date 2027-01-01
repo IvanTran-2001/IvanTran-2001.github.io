@@ -1,19 +1,28 @@
 import { destination } from "./destination.js";
 import { icon } from "./icons.js";
-import { appStore } from "../content/profile.js";
+import { recognition } from "../content/mercor.js";
+import { appStore, repoStats, friendchiseRepo } from "../content/profile.js";
 
 export function highlights() {
+  const [contributors, , reviews] = repoStats;
   const items = [
-    ["1", "iOS app on the App Store", appStore],
-    ["440+", "Automated tests", "projects/friendchise.html#testing"],
-    ["2", "Merged DevTasks pull requests", "#open-source"],
+    ["1", "iOS app published", appStore],
     [
-      "3 → 1",
-      "Warehouse reports combined",
-      "projects/echt-warehouse.html#spec",
+      contributors[0],
+      "FriendChise contributors",
+      friendchiseRepo + "/graphs/contributors",
+      contributors[2],
+    ],
+    [reviews[0], reviews[1], "projects/friendchise.html#role"],
+    [
+      recognition.rank.replace("top", "Top"),
+      `Mercor · Software Engineering (${recognition.year})`,
+      "#mercor",
     ],
   ];
-  return `<nav class="highlights" aria-label="Career highlights">${items.map(([value, label, href]) => `<a ${destination(href)} aria-label="${value} ${label}"><strong data-counter>${value}</strong><span>${label}</span></a>`).join("")}</nav>`;
+  return `<nav class="highlights" aria-label="Career highlights">
+    ${items.map(([value, label, href, metric]) => `<a ${destination(href)}><strong data-counter${metric ? ` data-count="${metric}"` : ""}>${value}</strong><span>${label}</span></a>`).join("")}
+  </nav>`;
 }
 
 export function tracker() {

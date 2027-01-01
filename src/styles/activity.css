@@ -1,0 +1,110 @@
+#github-activity {
+  margin-top: 26px;
+  padding: clamp(16px, 3vw, 34px);
+}
+.activity-heading,
+.activity-key,
+.activity-key span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.activity-heading small,
+.activity-key {
+  font-size: 13px;
+  color: var(--muted);
+}
+.activity-heading .link {
+  color: var(--blue);
+}
+.activity-scroll {
+  overflow-x: auto;
+  padding: 4px;
+  margin: 12px -4px;
+  scrollbar-width: thin;
+}
+.activity-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--weeks), 1fr);
+  min-width: calc(var(--weeks) * 16px);
+  gap: 3px;
+}
+.activity-week {
+  position: relative;
+  padding-top: 24px;
+}
+.activity-week::before {
+  content: attr(data-month);
+  position: absolute;
+  top: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+#github-activity [data-level] {
+  display: block;
+  border: 0;
+  padding: 0;
+  border-radius: 2px;
+  background: color-mix(
+    in srgb,
+    var(--blue) var(--ink-density, 9%),
+    var(--sheet)
+  );
+}
+.activity-week button {
+  width: 100%;
+  aspect-ratio: 1;
+  cursor: pointer;
+}
+.activity-week button + button {
+  margin-top: 3px;
+}
+.activity-week button:is([data-selected], :focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+.activity-key i {
+  width: 11px;
+  height: 11px;
+}
+.activity-key span {
+  gap: 4px;
+}
+#github-activity [data-level="1"] {
+  --ink-density: 39%;
+}
+#github-activity [data-level="2"] {
+  --ink-density: 60%;
+}
+#github-activity [data-level="3"] {
+  --ink-density: 79%;
+}
+#github-activity [data-level="4"] {
+  --ink-density: 100%;
+}
+@keyframes draw-calendar {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+[data-motion="on"] .activity-scroll.drawing {
+  animation: draw-calendar 0.65s ease-out;
+}
+@media (max-width: 760px) {
+  .activity-grid {
+    min-width: calc(var(--weeks) * 23px);
+  }
+}
+@media (max-width: 480px) {
+  .activity-heading h3 {
+    font-size: 21px;
+  }
+  .activity-key {
+    min-height: 46px;
+  }
+}

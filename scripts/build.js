@@ -80,6 +80,7 @@ writeFileSync(
     "base",
     "home",
     "folder",
+    "activity",
     "case",
     "visuals",
     "interaction",
