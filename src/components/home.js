@@ -2,7 +2,7 @@ import { destination } from "./destination.js";
 import { workbench } from "./workshop.js";
 import { gallery } from "./gallery.js";
 import { highlights } from "./navigation.js";
-import { icon } from "./icons.js";
+import { projectFolder } from "./folder.js";
 import { visual } from "./visuals.js";
 import { experienceRow } from "./experience.js";
 import { layout, link, links, stats, meta } from "./layout.js";
@@ -38,27 +38,6 @@ function selected([slug, item]) {
 <div class="tag">${meta(item.category)}</div><h3>${item.title}</h3><p>${item.summary}</p>
 ${link(["Read case study", "projects/" + slug + ".html"])}</article>`;
 }
-function additionalProjects() {
-  const items = Object.entries(projects).filter(([, item]) => item.thumbnail);
-  const entries = items
-    .map(
-      ([slug, item]) =>
-        `<a class="entry" id="${item.anchor}" ${destination("projects/" + slug + ".html")}><img loading="lazy" alt="" src="media/${item.thumbnail}"><b>${item.title}</b><span class="meta">${meta(item.category)}</span>${icon("right")}</a>`,
-    )
-    .join("");
-  return `<details id="more-projects">
-<summary class="project-folder">
-<svg class="folder-tab" aria-hidden="true" width="244" height="34" viewBox="0 0 244 34">
-<path d="M.5 34V11Q.5 .5 11 .5H200Q208 .5 213 8L226 26Q231 32.5 239 32.5H244V34" fill="var(--stock)" stroke="var(--edge)"/>
-</svg>
-<span class="folder-label">${icon("folder")} More projects <span class="amount">${items.length}</span>${icon("chevron")}</span>
-<span class="folder-pocket" aria-hidden="true"><span class="folder-prints">
-${items.slice(0, 3).map(([, item]) => `<img loading="lazy" src="media/${item.thumbnail}" alt="">`).join("")}
-</span></span>
-</summary>
-<div class="folder-insert"><div class="project-list sheet">${entries}</div></div>
-</details>`;
-}
 export function home() {
   return layout({
     title: intro.title,
@@ -79,7 +58,7 @@ ${Object.entries(projects)
   .map(selected)
   .join("")}
 </div>
-<div id="more-work">${additionalProjects()}</div></section>
+<div id="more-work">${projectFolder(Object.entries(projects).filter(([, item]) => item.thumbnail))}</div></section>
 <section id="experience"><h2>Experience &amp; open source<span>.</span></h2>
 ${experience.map(experienceRow).join("")}</section>
 ${workbench()}

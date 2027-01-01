@@ -59,6 +59,7 @@ writeFileSync(
   [
     "base",
     "home",
+    "folder",
     "case",
     "visuals",
     "interaction",
@@ -72,13 +73,19 @@ writeFileSync(
 // Refresh cached styles and scripts only when their contents change.
 const versions = new Map();
 for (const [path, html] of Object.entries(pages)) {
-  const versioned = html.replace(/(?:href|src)="(?:\.\.\/)?([\w./-]+\.(?:css|js))"/g, (tag, file) => {
-    if (!versions.has(file)) {
-      const bytes = readFileSync(output + "/" + file);
-      versions.set(file, createHash("sha256").update(bytes).digest("hex").slice(0, 12));
-    }
-    return tag.slice(0, -1) + "?v=" + versions.get(file) + '"';
-  });
+  const versioned = html.replace(
+    /(?:href|src)="(?:\.\.\/)?([\w./-]+\.(?:css|js))"/g,
+    (tag, file) => {
+      if (!versions.has(file)) {
+        const bytes = readFileSync(output + "/" + file);
+        versions.set(
+          file,
+          createHash("sha256").update(bytes).digest("hex").slice(0, 12),
+        );
+      }
+      return tag.slice(0, -1) + "?v=" + versions.get(file) + '"';
+    },
+  );
   writeFileSync(output + "/" + path, versioned);
 }
 console.log("Built and checked " + ids.size + " pages.");

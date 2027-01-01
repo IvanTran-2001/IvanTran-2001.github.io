@@ -108,14 +108,23 @@ figcaption {
   min-height: 42px;
   padding-block: 8px;
 }
-.section-index strong { padding-left: 4px; gap: 18px; }
-.section-index a { border-top: 1px solid var(--line); }
-.section-index a:focus-visible { outline-offset: 1px; }
+.section-index strong {
+  padding-left: 4px;
+  gap: 18px;
+}
+.section-index a {
+  border-top: 1px solid var(--line);
+}
+.section-index a:focus-visible {
+  outline-offset: 1px;
+}
 .index-number {
   position: relative;
   flex: 0 0 26px;
   text-align: center;
-  font: 13px/26px ui-monospace, monospace;
+  font:
+    13px/26px ui-monospace,
+    monospace;
 }
 .index-number .icon-loop {
   position: absolute;
@@ -130,9 +139,16 @@ figcaption {
   stroke-dashoffset: 0;
 }
 .section-index a[aria-current] span:last-child {
-  background: linear-gradient(175deg, transparent 54%, color-mix(in srgb, var(--marker) 42%, transparent) 55% 88%, transparent 90%);
+  background: linear-gradient(
+    175deg,
+    transparent 54%,
+    color-mix(in srgb, var(--marker) 42%, transparent) 55% 88%,
+    transparent 90%
+  );
 }
-[data-motion="on"] .icon-loop { transition: stroke-dashoffset .32s ease; }
+[data-motion="on"] .icon-loop {
+  transition: stroke-dashoffset 0.32s ease;
+}
 @media (max-width: 760px) {
   .section-index {
     position: static;

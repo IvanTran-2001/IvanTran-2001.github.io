@@ -100,6 +100,7 @@ export const projects = {
     title: "ThinkBoard",
     category: "MongoDB · Express · React · Node.js",
     thumbnail: "projects/thinkboard.png",
+    preview: "Private notes with React and Express.",
     anchor: "project-thinkboard",
     summary:
       "I built a notes app to practise keeping each person’s notes private across a React interface and an Express API.",
@@ -141,6 +142,7 @@ export const projects = {
     title: "Multi-tenant storefront",
     category: "Next.js · Payload CMS · tRPC",
     thumbnail: "projects/storefront.png",
+    preview: "A Next.js tutorial on keeping sellers’ catalogues separate.",
     anchor: "project-multitenant",
     summary:
       "A tutorial project in progress. I’m exploring how several sellers can share an app while each manages their own products.",
@@ -186,6 +188,7 @@ export const projects = {
     title: "Vending machine",
     category: "C++14 · Data structures",
     thumbnail: "projects/vending.png",
+    preview: "A C++ simulator that saves stock between sessions.",
     anchor: "project-vending-machine",
     summary:
       "I built a console vending machine with custom linked lists, file storage and manual memory management.",

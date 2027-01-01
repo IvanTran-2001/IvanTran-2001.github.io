@@ -33,7 +33,9 @@
     const accounts = new Set();
     let anonymous = 0;
     for (let page = 1; page <= 10; page++) {
-      const entries = await read("/contributors?anon=1&per_page=100&page=" + page);
+      const entries = await read(
+        "/contributors?anon=1&per_page=100&page=" + page,
+      );
       if (!Array.isArray(entries) || (!entries.length && page === 1)) return;
       for (const entry of entries) {
         if (entry.type === "Anonymous") anonymous++;

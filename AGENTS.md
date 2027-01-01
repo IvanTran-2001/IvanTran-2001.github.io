@@ -30,6 +30,10 @@ Use first-person Australian English. State Ivan's role and a concrete result fir
 - Shared browser behaviour is in `public/ui/`. Keep the scripts deferred and in order. The gallery runs only on the homepage. Check native fragment links, reduced motion, keyboard controls and the static fallback when changing scripts.
 - `src/styles/interaction.css` holds the interactive controls and theme variables. `motion.css` contains animation rules. Never hide content until a scroll handler runs.
 
+- Use `src/components/destination.js` for link behaviour. Internal pages stay in the current tab. External sites open separately. Local media and PDFs use previews with native fallback links.
+- The project folder lives in `src/components/folder.js` and `src/styles/folder.css`. Projects with a thumbnail appear automatically. Supply a short `preview` or the summary will be used.
+- Mark numeric highlights and statistics with `data-counter`. The visual frame is temporary. Keep the real number in the HTML for accessibility and live updates.
+
 ## Workshop
 
 - Edit TouchDesk copy in `src/content/workshop.js` and its sketch in `src/components/workshop.js`. Keep prototype goals distinct from working features.

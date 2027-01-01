@@ -14,12 +14,13 @@ import { resumeData } from "../src/content/resume.js";
 
 const read = (path) => readFileSync("dist/" + path, "utf8");
 const home = read("index.html");
-const html = [
+const pages = [
   home,
   ...readdirSync("dist/projects")
     .filter((x) => x.endsWith(".html"))
     .map((x) => read("projects/" + x)),
-].join("\n");
+];
+const html = pages.join("\n");
 assert.equal(new Set(credentials.map((c) => c.url)).size, credentials.length);
 for (const { url, title } of credentials) {
   assert.match(
@@ -60,13 +61,16 @@ for (const section of resumeData.sections)
 console.log("Checked course links, public counts, media and résumé targets.");
 
 // Verify the static fallback and controls without requiring a browser on Pages.
-for (const page of [
-  home,
-  ...readdirSync("dist/projects")
-    .filter((name) => name.endsWith(".html"))
-    .map((name) => read("projects/" + name)),
-]) {
-  for (const id of ["menu", "main-nav", "theme", "motion", "motion-options", "ivan-motion", "ivan-smooth-scroll"]) {
+for (const page of pages) {
+  for (const id of [
+    "menu",
+    "main-nav",
+    "theme",
+    "motion",
+    "motion-options",
+    "ivan-motion",
+    "ivan-smooth-scroll",
+  ]) {
     assert(page.includes('id="' + id + '"'), "Missing control " + id);
   }
   for (const [, id] of page.matchAll(/aria-controls="([^"]+)"/g))
@@ -76,18 +80,20 @@ const slides = [...home.matchAll(/<div class="slide frame-\d+"[^>]*>/g)];
 assert(slides.length > 1);
 assert.equal(slides.filter(([tag]) => !tag.includes(" hidden")).length, 1);
 assert.equal(home.match(/class="device device-/g)?.length, 4);
-assert.equal(home.match(/data-counter/g)?.length, 4);
+assert.equal(home.match(/<strong data-counter/g)?.length, 4);
+const entries = [...home.matchAll(/<a class="entry"[^>]*>(.*?)<\/a>/gs)];
+assert(entries.length > 0);
+for (const [, entry] of entries) assert.match(entry, /<span>[^<]+<\/span>/);
+
+for (const [stats] of html.matchAll(/<dl class="stats".*?<\/dl>/gs)) {
+  assert.equal(stats.match(/<dt data-counter/g)?.length, 3);
+}
 console.log("Checked navigation, highlights and gallery fallback.");
 
 const resumeLinks = [
   ...html.matchAll(/<a [^>]*href="(?:\.\.\/)?Ivan-Tran-Resume\.pdf"[^>]*>/g),
 ];
-assert.equal(
-  resumeLinks.length,
-  1 +
-    readdirSync("dist/projects").filter((file) => file.endsWith(".html"))
-      .length,
-);
+assert.equal(resumeLinks.length, pages.length);
 for (const [anchor] of resumeLinks) {
   assert(
     anchor.includes('target="_blank"') &&
@@ -122,7 +128,7 @@ console.log("Checked all cable puzzle solutions and broken connections.");
 // Check the rendered pages, including cards, SVG anchors and inline links.
 const anchors = [...html.matchAll(/<a\s[^>]*?href="([^"]+)"[^>]*>/g)];
 for (const [tag, href] of anchors) {
-  if (/^(#|mailto:)/.test(href) || tag.includes('class="back"')) {
+  if (/^(#|mailto:)|^[^:?#]+\.html(?:[?#]|$)/.test(href)) {
     assert(!tag.includes("target="), "Keep navigation in place: " + href);
     continue;
   }
@@ -182,7 +188,9 @@ assert.deepEqual(
 const before = requests;
 await widget(true);
 assert.equal(requests, before);
-console.log("Verified GitHub fallback, contributor totals including bots and anonymous authors and caching.");
+console.log(
+  "Verified GitHub fallback, contributor totals including bots and anonymous authors and caching.",
+);
 
 const desk = read("projects/touchdesk.html");
 const releaseBase = "https://github.com/IvanTran-2001/TouchDesk/releases/";

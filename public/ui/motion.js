@@ -7,13 +7,16 @@
   const options = document.getElementById("motion-options");
   const motion = document.getElementById("ivan-motion");
   const scroll = document.getElementById("ivan-smooth-scroll");
-  const enabled = (field) => field.value === "auto" ? !reduced.matches : field.value === "on";
+  const enabled = (field) =>
+    field.value === "auto" ? !reduced.matches : field.value === "on";
   const allowed = () => enabled(motion);
   function apply() {
     root.dataset.motion = allowed() ? "on" : "off";
     root.dataset.scroll = enabled(scroll) ? "smooth" : "instant";
     document.getElementById("motion-default").textContent =
-      "Device default is " + (reduced.matches ? "off" : "on") + ". Changes apply only to this site.";
+      "Device default is " +
+      (reduced.matches ? "off" : "on") +
+      ". Changes apply only to this site.";
     if (!allowed()) {
       for (const animation of animations) animation.cancel();
       if (system) system.querySelector(".circuit").style.transform = "";
@@ -21,11 +24,19 @@
     document.dispatchEvent(new Event("motionchange"));
   }
   button.onclick = () => options.showModal();
-  for (const field of [motion, scroll]) {
-    try {
-      const saved = localStorage.getItem(field.id);
-      if (saved === "on" || saved === "off") field.value = saved;
-    } catch {}
+  const preferences = [motion, scroll];
+  function restorePreferences() {
+    for (const field of preferences) {
+      try {
+        const saved = localStorage.getItem(field.id);
+        field.value = saved === "on" || saved === "off" ? saved : "auto";
+      } catch {
+        // Keep the current choice when storage is unavailable.
+      }
+    }
+    apply();
+  }
+  for (const field of preferences) {
     field.onchange = () => {
       try {
         if (field.value === "auto") localStorage.removeItem(field.id);
@@ -35,7 +46,11 @@
     };
   }
   reduced.addEventListener("change", apply);
-  apply();
+  // Back can restore a page without running its scripts again.
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) restorePreferences();
+  });
+  restorePreferences();
 
   function animate(node, frames, duration = 440, delay = 0) {
     if (!allowed() || !node.animate) return;
@@ -92,87 +107,142 @@
       () => (circuit.style.transform = ""),
     );
   }
-  function count(node) {
-    const end = node.textContent;
-    const value = parseInt(end, 10);
-    const start = performance.now();
-    function tick(now) {
-      const t = Math.min(1, Math.max(0, (now - start) / 750));
-      if (t === 1 || !allowed()) {
-        node.textContent = end;
-        return;
-      }
-      node.textContent = end.replace(
-        /^\d+/,
-        String(Math.round(value * (1 - (1 - t) ** 3))),
-      );
-      requestAnimationFrame(tick);
-    }
-    if (allowed()) requestAnimationFrame(tick);
-  }
-  function reveal(node) {
-    if (node.matches(".highlights"))
-      node.querySelectorAll("[data-counter]").forEach(count);
-    else if (node.matches(".art")) {
-      node.querySelectorAll(".example>div").forEach((row, i) => {
-        const check = row.querySelector(".icon-check");
-        animate(row, row.matches(".result") ? pop : rise, 350, i * 220);
-        if (check) animate(check, pop, 300, i * 220 + 250);
-      });
-      node.querySelectorAll(".sources span").forEach((field, i) => {
-        animate(
-          field,
-          [
-            { transform: `translate(${(i - 1) * 20}px,-10px)`, opacity: 0 },
-            { transform: "none", opacity: 1 },
-          ],
-          430,
-          200 + i * 70,
-        );
-      });
-    }
-  }
-  if ("IntersectionObserver" in window) {
-    // Replay illustrations on return. Keep live counts stable after the first visit.
-    const visits = new IntersectionObserver((entries) => {
-      for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting) continue;
-        if (target.matches(".highlights")) visits.unobserve(target);
-        reveal(target);
-      }
+  function illustrate(node) {
+    node.querySelectorAll(".example>div").forEach((row, i) => {
+      const check = row.querySelector(".icon-check");
+      animate(row, row.matches(".result") ? pop : rise, 350, i * 220);
+      if (check) animate(check, pop, 300, i * 220 + 250);
     });
-    document.querySelectorAll(".highlights,.art").forEach(node => visits.observe(node));
+    node.querySelectorAll(".sources span").forEach((field, i) => {
+      animate(
+        field,
+        [
+          { transform: `translate(${(i - 1) * 20}px,-10px)`, opacity: 0 },
+          { transform: "none", opacity: 1 },
+        ],
+        430,
+        200 + i * 70,
+      );
+    });
+  }
 
-    const tracksScroll = CSS.supports("animation-timeline: view()") &&
+  // Keep the real text intact for assistive technology, selection and GitHub updates.
+  // A single frame loop draws only the visible numbers, never the underlying data.
+  const counters = new Map();
+  let counterFrame;
+  function drawCounters(now) {
+    counterFrame = null;
+    for (const [node, start] of counters) {
+      const progress = Math.max(0, (now - start) / 720);
+      if (progress >= 1 || !allowed()) {
+        delete node.dataset.frame;
+        counters.delete(node);
+        continue;
+      }
+      const ease = 1 - (1 - progress) ** 3;
+      const value = node.textContent.replace(/^\d+/, (digits) =>
+        String(Math.round(Number(digits) * ease)),
+      );
+      if (node.dataset.frame !== value) node.dataset.frame = value;
+    }
+    if (counters.size) counterFrame = requestAnimationFrame(drawCounters);
+  }
+
+  function visitCounters(entries) {
+    for (const { target, isIntersecting, intersectionRatio } of entries) {
+      if (!isIntersecting) {
+        counters.delete(target);
+        delete target.dataset.frame;
+        delete target.dataset.seen;
+      } else if (
+        intersectionRatio >= 0.3 &&
+        !target.dataset.seen &&
+        allowed()
+      ) {
+        target.dataset.seen = "true";
+        // Comparisons like 3 → 1 must never show a misleading intermediate ratio.
+        if (/^\d+\+?$/.test(target.textContent)) {
+          target.dataset.frame = target.textContent.replace(/^\d+/, "0");
+          counters.set(target, performance.now());
+          if (!counterFrame) counterFrame = requestAnimationFrame(drawCounters);
+        } else animate(target, pop);
+      }
+    }
+  }
+
+  if ("IntersectionObserver" in window) {
+    const visits = new IntersectionObserver(visitCounters, {
+      threshold: [0, 0.3],
+    });
+    document
+      .querySelectorAll("[data-counter]")
+      .forEach((node) => visits.observe(node));
+    const illustrations = new IntersectionObserver((entries) => {
+      for (const entry of entries)
+        if (entry.isIntersecting) illustrate(entry.target);
+    });
+    document
+      .querySelectorAll(".art")
+      .forEach((node) => illustrations.observe(node));
+
+    const tracksScroll =
+      CSS.supports("animation-timeline: view()") &&
       CSS.supports("animation-range: entry 0% exit 100%");
     // Older mobile browsers can still soften both edges without a scroll listener.
-    const edges = !tracksScroll && new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        const visible = entry.intersectionRect.height;
-        const full = Math.min(entry.boundingClientRect.height, innerHeight);
-        entry.target.classList.toggle("at-edge", visible < full * .15);
-      }
-    }, { threshold: [0, .025, .05, .1, .15, .2] });
-    document.querySelectorAll([
-      ".hero>div", ".system", ".case>h1", ".case>.lead", ".stats", ".feature .copy",
-      ".gallery", ".pair article", "#more-work", ".row", ".reading section", ".photo",
-      ".bench", ".challenge", ".next", ".foot", "#work>h2", "#experience>h2", "#workshop>h2",
-    ].join(",")).forEach(node => {
-      if (tracksScroll) node.classList.add("scroll-paper");
-      else {
-        node.classList.add("scroll-fallback");
-        edges.observe(node);
-      }
-    });
+    const edges =
+      !tracksScroll &&
+      new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            const visible = entry.intersectionRect.height;
+            const full = Math.min(entry.boundingClientRect.height, innerHeight);
+            entry.target.classList.toggle("at-edge", visible < full * 0.15);
+          }
+        },
+        { threshold: [0, 0.025, 0.05, 0.1, 0.15, 0.2] },
+      );
+    document
+      .querySelectorAll(
+        [
+          ".hero>div",
+          ".system",
+          ".case>h1",
+          ".case>.lead",
+          ".stats",
+          ".feature .copy",
+          ".gallery",
+          ".pair article",
+          "#more-work",
+          ".row",
+          ".reading section",
+          ".photo",
+          ".bench",
+          ".challenge",
+          ".next",
+          ".foot",
+          "#work>h2",
+          "#experience>h2",
+          "#workshop>h2",
+        ].join(","),
+      )
+      .forEach((node) => {
+        if (tracksScroll) node.classList.add("scroll-paper");
+        else {
+          node.classList.add("scroll-fallback");
+          edges.observe(node);
+        }
+      });
     if (system)
       new IntersectionObserver(([e]) =>
         system.classList.toggle("in-view", e.isIntersecting),
       ).observe(system);
   }
   // Centre each print as it crosses the viewport. Read geometry before writing styles.
-  const prints = [...document.querySelectorAll(
-    ".system, .showcase, .art, .desk-paper, .photo .screens:not(:has(video))",
-  )];
+  const prints = [
+    ...document.querySelectorAll(
+      ".system, .showcase, .art, .desk-paper, .photo .screens:not(:has(video))",
+    ),
+  ];
   if (prints.length) {
     const mobile = matchMedia("(max-width: 760px)");
     let frame = null;

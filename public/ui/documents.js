@@ -13,12 +13,19 @@
     link.setAttribute("aria-description", link.title);
     link.setAttribute("aria-haspopup", "dialog");
     link.addEventListener("click", (event) => {
-      if (event.defaultPrevented || event.button || event.metaKey ||
-          event.ctrlKey || event.altKey || event.shiftKey) return;
+      if (
+        event.defaultPrevented ||
+        event.button ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey ||
+        event.shiftKey
+      )
+        return;
       event.preventDefault();
       const name = link.dataset.preview;
       viewer.querySelector("h2").textContent = name;
-      viewer.querySelectorAll("a").forEach(a => a.href = link.href);
+      viewer.querySelectorAll("a").forEach((a) => (a.href = link.href));
       page.alt = name + ". Open the PDF for accessible text and links.";
       page.src = link.href.replace(/\.pdf$/, ".png");
       setZoom(false);
@@ -28,7 +35,7 @@
   }
   zoom.onclick = () => setZoom(!pane.classList.contains("zoomed"));
   viewer.querySelector("[data-close]").onclick = () => viewer.close();
-  viewer.onclick = event => {
+  viewer.onclick = (event) => {
     if (event.target === viewer) viewer.close();
   };
 })();

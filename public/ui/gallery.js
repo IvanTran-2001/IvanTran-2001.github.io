@@ -16,7 +16,7 @@
     current = (current + step + frames.length) % frames.length;
     frames[current].hidden = false;
     label.textContent = frames[current].dataset.title;
-    count.textContent = (current + 1) + " / " + frames.length;
+    count.textContent = current + 1 + " / " + frames.length;
   }
   function schedule() {
     clearTimeout(timer);
@@ -26,7 +26,14 @@
     play.setAttribute("aria-label", play.title);
     count.setAttribute("aria-live", paused || !motion() ? "polite" : "off");
     label.setAttribute("aria-live", paused || !motion() ? "polite" : "off");
-    if (!demo?.open && !paused && visible && !hover && motion() && !document.hidden) {
+    if (
+      !demo?.open &&
+      !paused &&
+      visible &&
+      !hover &&
+      motion() &&
+      !document.hidden
+    ) {
       timer = setTimeout(() => {
         show(1);
         schedule();
@@ -41,7 +48,8 @@
     trigger.removeAttribute("aria-description");
     trigger.title = "Watch FriendChise in 31 seconds";
     trigger.addEventListener("click", (event) => {
-      if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey)
+        return;
       event.preventDefault();
       demo.showModal();
       if (video.ended) video.currentTime = 0;
@@ -66,7 +74,8 @@
     };
   }
   controls.addEventListener("keydown", (event) => {
-    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
+      return;
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     event.preventDefault();
     controls.querySelector(`[aria-keyshortcuts="${event.key}"]`).click();

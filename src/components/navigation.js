@@ -36,9 +36,15 @@ export function preferences() {
  <form method="dialog">
  <h2 id="motion-heading">Motion settings</h2>
  <p id="motion-default"></p>
- ${[["ivan-motion", "Animations"], ["ivan-smooth-scroll", "Smooth scrolling"]].map(([id, label]) =>
-   `<label>${label}<select id="${id}"><option value="auto">Device default</option><option value="on">On</option><option value="off">Off</option></select></label>`
- ).join("")}
+ ${[
+   ["ivan-motion", "Animations"],
+   ["ivan-smooth-scroll", "Smooth scrolling"],
+ ]
+   .map(
+     ([id, label]) =>
+       `<label>${label}<select id="${id}"><option value="auto">Device default</option><option value="on">On</option><option value="off">Off</option></select></label>`,
+   )
+   .join("")}
  <button class="button primary">Done</button>
  </form></dialog>
  <button id="theme" aria-label="Use dark mode">${icon("moon")}${icon("sun")}</button>
@@ -46,8 +52,9 @@ export function preferences() {
 }
 
 export function sectionIndex(sections) {
-  const entries = sections.map(([id, title], i) =>
-    `<a href="#${id}"><span class="index-number" aria-hidden="true">${i + 1}${icon("loop")}</span><span>${title}</span></a>`
+  const entries = sections.map(
+    ([id, title], i) =>
+      `<a href="#${id}"><span class="index-number" aria-hidden="true">${i + 1}${icon("loop")}</span><span>${title}</span></a>`,
   );
   return `<nav class="section-index sheet" aria-label="On this page">
     <strong class="hand">${icon("pencil")} On this page</strong>

@@ -14,30 +14,34 @@
   var TRANSITION_MS = 200;
 
   function prefersReducedMotion() {
-    return document.documentElement.dataset.motion === 'off' || window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return (
+      document.documentElement.dataset.motion === "off" ||
+      (window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    );
   }
 
   function buildDialog() {
     if (dialogEl) return dialogEl;
 
-    dialogEl = document.createElement('dialog');
-    dialogEl.className = 'lightbox';
-    dialogEl.setAttribute('aria-label', 'Expanded image');
+    dialogEl = document.createElement("dialog");
+    dialogEl.className = "lightbox";
+    dialogEl.setAttribute("aria-label", "Expanded image");
 
-    innerEl = document.createElement('div');
-    innerEl.className = 'lightbox-inner';
+    innerEl = document.createElement("div");
+    innerEl.className = "lightbox-inner";
 
-    var closeBtn = document.createElement('button');
-    closeBtn.type = 'button';
-    closeBtn.className = 'lightbox-close';
-    closeBtn.setAttribute('aria-label', 'Close expanded image');
-    closeBtn.innerHTML = '&times;';
+    var closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "lightbox-close";
+    closeBtn.setAttribute("aria-label", "Close expanded image");
+    closeBtn.innerHTML = "&times;";
 
-    mediaEl = document.createElement('img');
-    mediaEl.className = 'lightbox-media';
+    mediaEl = document.createElement("img");
+    mediaEl.className = "lightbox-media";
 
-    captionEl = document.createElement('p');
-    captionEl.className = 'lightbox-caption';
+    captionEl = document.createElement("p");
+    captionEl.className = "lightbox-caption";
 
     innerEl.appendChild(closeBtn);
     innerEl.appendChild(mediaEl);
@@ -48,15 +52,15 @@
     // Any click inside the dialog (backdrop, media, caption, or the close
     // button) closes it \u2014 keeps the interaction simple and matches the
     // "click outside or click the media to close" requirement.
-    dialogEl.addEventListener('click', requestClose);
+    dialogEl.addEventListener("click", requestClose);
 
     // Intercept Escape/native cancel so the exit transition still plays.
-    dialogEl.addEventListener('cancel', function (event) {
+    dialogEl.addEventListener("cancel", function (event) {
       event.preventDefault();
       requestClose();
     });
 
-    dialogEl.addEventListener('close', function () {
+    dialogEl.addEventListener("close", function () {
       lockScroll(false);
       if (lastTrigger) {
         lastTrigger.focus();
@@ -71,11 +75,11 @@
     var html = document.documentElement;
     if (lock) {
       var scrollbarWidth = window.innerWidth - html.clientWidth;
-      html.classList.add('lightbox-lock');
-      if (scrollbarWidth > 0) html.style.paddingRight = scrollbarWidth + 'px';
+      html.classList.add("lightbox-lock");
+      if (scrollbarWidth > 0) html.style.paddingRight = scrollbarWidth + "px";
     } else {
-      html.classList.remove('lightbox-lock');
-      html.style.paddingRight = '';
+      html.classList.remove("lightbox-lock");
+      html.style.paddingRight = "";
     }
   }
 
@@ -83,28 +87,28 @@
     buildDialog();
     clearTimeout(closeTimer);
 
-    var src = trigger.currentSrc || trigger.getAttribute('src');
+    var src = trigger.currentSrc || trigger.getAttribute("src");
     mediaEl.src = src;
-    mediaEl.alt = trigger.getAttribute('alt') || '';
+    mediaEl.alt = trigger.getAttribute("alt") || "";
 
-    var caption = trigger.getAttribute('data-lightbox-caption') || '';
+    var caption = trigger.getAttribute("data-lightbox-caption") || "";
     captionEl.textContent = caption;
 
     lastTrigger = trigger;
     lockScroll(true);
 
-    if (typeof dialogEl.showModal === 'function') {
+    if (typeof dialogEl.showModal === "function") {
       dialogEl.showModal();
     } else {
-      dialogEl.setAttribute('open', '');
+      dialogEl.setAttribute("open", "");
     }
 
     if (prefersReducedMotion()) {
-      innerEl.classList.add('is-visible');
+      innerEl.classList.add("is-visible");
     } else {
       requestAnimationFrame(function () {
         requestAnimationFrame(function () {
-          innerEl.classList.add('is-visible');
+          innerEl.classList.add("is-visible");
         });
       });
     }
@@ -112,7 +116,7 @@
 
   function requestClose() {
     if (!dialogEl || !dialogEl.open) return;
-    innerEl.classList.remove('is-visible');
+    innerEl.classList.remove("is-visible");
     var delay = prefersReducedMotion() ? 0 : TRANSITION_MS;
     clearTimeout(closeTimer);
     closeTimer = setTimeout(function () {
@@ -126,30 +130,33 @@
   }
 
   function onTriggerKeydown(event) {
-    if (event.key === 'Enter' || event.key === ' ') {
+    if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       open(event.currentTarget);
     }
   }
 
   function init() {
-    var triggers = document.querySelectorAll('img.expandable');
+    var triggers = document.querySelectorAll("img.expandable");
     triggers.forEach(function (img) {
       if (img.dataset.lightboxBound) return;
-      img.dataset.lightboxBound = 'true';
-      img.setAttribute('role', 'button');
-      img.setAttribute('tabindex', '0');
-      if (!img.hasAttribute('aria-label')) {
-        var alt = img.getAttribute('alt');
-        img.setAttribute('aria-label', alt ? 'Expand image: ' + alt : 'Expand image');
+      img.dataset.lightboxBound = "true";
+      img.setAttribute("role", "button");
+      img.setAttribute("tabindex", "0");
+      if (!img.hasAttribute("aria-label")) {
+        var alt = img.getAttribute("alt");
+        img.setAttribute(
+          "aria-label",
+          alt ? "Expand image: " + alt : "Expand image",
+        );
       }
-      img.addEventListener('click', onTriggerActivate);
-      img.addEventListener('keydown', onTriggerKeydown);
+      img.addEventListener("click", onTriggerActivate);
+      img.addEventListener("keydown", onTriggerKeydown);
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
   } else {
     init();
   }

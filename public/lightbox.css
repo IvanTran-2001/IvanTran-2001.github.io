@@ -37,7 +37,9 @@ dialog.lightbox::backdrop {
   padding: 16px;
   opacity: 0;
   transform: scale(0.97);
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
 }
 
 .lightbox-inner.is-visible {
@@ -110,7 +112,9 @@ dialog.lightbox::backdrop {
   }
 }
 
-html:has(#document-viewer[open]) { overflow: hidden; }
+html:has(#document-viewer[open]) {
+  overflow: hidden;
+}
 #document-viewer {
   width: min(850px, 96vw);
   max-width: none;
@@ -122,8 +126,13 @@ html:has(#document-viewer[open]) { overflow: hidden; }
   color: var(--ink);
   background: var(--paper);
 }
-#document-viewer[open] { display: flex; flex-direction: column; }
-#document-viewer::backdrop { background: rgb(10 18 42 / 72%); }
+#document-viewer[open] {
+  display: flex;
+  flex-direction: column;
+}
+#document-viewer::backdrop {
+  background: rgb(10 18 42 / 72%);
+}
 .document-tools {
   display: flex;
   flex-wrap: wrap;
@@ -132,7 +141,10 @@ html:has(#document-viewer[open]) { overflow: hidden; }
   padding: 10px 18px;
   border-bottom: 1px solid var(--line);
 }
-.document-tools h2 { font-size: 19px; margin-right: auto; }
+.document-tools h2 {
+  font-size: 19px;
+  margin-right: auto;
+}
 .document-tools button {
   color: var(--blue);
   background: none;
@@ -142,14 +154,42 @@ html:has(#document-viewer[open]) { overflow: hidden; }
   font-weight: 600;
   min-height: 40px;
 }
-.document-tools button:hover { text-decoration: underline; }
-.document-tools [data-close] { font-size: 26px; line-height: 1; width: 40px; }
-.document-page { overflow: auto; overscroll-behavior: contain; background: white; }
-.document-page img { display: block; width: 100%; max-width: none; color: #121723; }
-.document-page.zoomed img { width: 200%; }
+.document-tools button:hover {
+  text-decoration: underline;
+}
+.document-tools [data-close] {
+  font-size: 26px;
+  line-height: 1;
+  width: 40px;
+}
+.document-page {
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: white;
+}
+.document-page img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  color: #121723;
+}
+.document-page.zoomed img {
+  width: 200%;
+}
 @media (max-width: 630px) {
-  .document-tools { gap: 0 12px; padding: 6px 12px; }
-  .document-tools h2 { flex: 1 0 70%; order: -2; }
-  .document-tools [data-close] { order: -1; }
-  .document-tools button, .document-tools .link { font-size: 14px; }
+  .document-tools {
+    gap: 0 12px;
+    padding: 6px 12px;
+  }
+  .document-tools h2 {
+    flex: 1 0 70%;
+    order: -2;
+  }
+  .document-tools [data-close] {
+    order: -1;
+  }
+  .document-tools button,
+  .document-tools .link {
+    font-size: 14px;
+  }
 }

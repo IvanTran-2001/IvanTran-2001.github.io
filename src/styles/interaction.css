@@ -236,7 +236,6 @@ header {
   font-size: clamp(26px, 3vw, 39px);
   line-height: 1.25;
   letter-spacing: -0.055em;
-  font-variant-numeric: tabular-nums;
 }
 .highlights span {
   font-size: 15px;
@@ -552,7 +551,9 @@ details[open] > .reveal-control {
   border-radius: 9px;
   font-size: 14px;
 }
-.autoplay .icon { width: 13px; }
+.autoplay .icon {
+  width: 13px;
+}
 .gallery-controls .autoplay {
   background: transparent;
 }
@@ -628,18 +629,32 @@ details[open] > .reveal-control {
   color: var(--muted);
 }
 @container (max-width: 485px) {
-  .gallery-controls .slide-name { display: none; }
-  .gallery-controls .slide-count { display: block; }
-  .gallery-controls { gap: 3px; }
+  .gallery-controls .slide-name {
+    display: none;
+  }
+  .gallery-controls .slide-count {
+    display: block;
+  }
+  .gallery-controls {
+    gap: 3px;
+  }
 }
 @container (max-width: 365px) {
-  .watch-demo span { display: none; }
-  .watch-demo { padding-inline: 8px; }
+  .watch-demo span {
+    display: none;
+  }
+  .watch-demo {
+    padding-inline: 8px;
+  }
 }
 @container (max-width: 300px) {
-  .gallery-bar { justify-content: center; }
+  .gallery-bar {
+    justify-content: center;
+  }
 }
-html:has(#walkthrough[open]) { overflow: hidden; }
+html:has(#walkthrough[open]) {
+  overflow: hidden;
+}
 #walkthrough {
   width: min(940px, 94vw);
   max-height: 94dvh;
@@ -650,7 +665,9 @@ html:has(#walkthrough[open]) { overflow: hidden; }
   color: var(--ink);
   background: var(--paper);
 }
-#walkthrough::backdrop { background: rgb(10 18 42 / 74%); }
+#walkthrough::backdrop {
+  background: rgb(10 18 42 / 74%);
+}
 #walkthrough video {
   display: block;
   background: #10141e;
@@ -665,8 +682,13 @@ html:has(#walkthrough[open]) { overflow: hidden; }
   gap: 12px;
   padding: 10px 18px;
 }
-.demo-heading { justify-content: space-between; }
-.demo-heading h2 { font-size: 20px; letter-spacing: -0.03em; }
+.demo-heading {
+  justify-content: space-between;
+}
+.demo-heading h2 {
+  font-size: 20px;
+  letter-spacing: -0.03em;
+}
 #walkthrough button {
   cursor: pointer;
   color: var(--blue);
@@ -682,9 +704,18 @@ html:has(#walkthrough[open]) { overflow: hidden; }
   font-weight: 600;
   gap: 6px;
 }
-#walkthrough button:is(:hover,:focus-visible) { background: var(--soft); }
-.demo-caption { flex-wrap: wrap; justify-content: space-between; gap: 6px; font-size: 14px; }
-.demo-caption .link { font-size: inherit; }
+#walkthrough button:is(:hover, :focus-visible) {
+  background: var(--soft);
+}
+.demo-caption {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 14px;
+}
+.demo-caption .link {
+  font-size: inherit;
+}
 #motion-options {
   width: min(390px, 92vw);
   padding: 24px;
@@ -694,9 +725,17 @@ html:has(#walkthrough[open]) { overflow: hidden; }
   border: 1px solid var(--line);
   border-radius: 14px;
 }
-#motion-options::backdrop { background: #10162888; }
-#motion-options h2 { font-size: 26px; }
-#motion-options p { margin: 12px 0; color: var(--muted); font-size: 15px; }
+#motion-options::backdrop {
+  background: #10162888;
+}
+#motion-options h2 {
+  font-size: 26px;
+}
+#motion-options p {
+  margin: 12px 0;
+  color: var(--muted);
+  font-size: 15px;
+}
 #motion-options label {
   display: flex;
   align-items: center;
@@ -716,4 +755,7 @@ html:has(#walkthrough[open]) { overflow: hidden; }
   background: var(--sheet);
   color: var(--ink);
 }
-#motion-options button { margin-top: 10px; width: 100%; }
+#motion-options button {
+  margin-top: 10px;
+  width: 100%;
+}
