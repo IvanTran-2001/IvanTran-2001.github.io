@@ -56,7 +56,7 @@ function additionalProjects() {
 ${items.slice(0, 3).map(([, item]) => `<img loading="lazy" src="media/${item.thumbnail}" alt="">`).join("")}
 </span></span>
 </summary>
-<div class="project-list sheet">${entries}</div>
+<div class="folder-insert"><div class="project-list sheet">${entries}</div></div>
 </details>`;
 }
 export function home() {

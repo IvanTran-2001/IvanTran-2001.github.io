@@ -6,7 +6,8 @@ import { layout, links, stats, projectLinks, meta } from "./layout.js";
 function media(asset) {
   if (!asset) return "";
   const [file, caption] = asset;
-  const content = file.endsWith(".mp4")
+  const video = file.endsWith(".mp4");
+  const content = video
     ? `<video controls playsinline preload="none" poster="../media/${file.replace(".mp4", "-poster.jpg")}" aria-label="${caption}" src="../media/${file}"></video>`
     : file
         .split(" ")
@@ -15,7 +16,7 @@ function media(asset) {
             `<img class="expandable" loading="lazy" alt="${caption}${file.includes(" ") ? " — step " + (i + 1) : ""}" src="../media/${src}">`,
         )
         .join("");
-  return `<figure class="sheet photo"><div class="screens">${content}</div><figcaption class="hand">${caption}</figcaption></figure>`;
+  return `<figure class="sheet photo${video ? "" : " pinned"}">${video ? "" : '<span class="pushpin" aria-hidden="true"></span>'}<div class="screens">${content}</div><figcaption class="hand">${caption}</figcaption></figure>`;
 }
 export function casePage(item, next) {
   const words = item.sections.reduce(

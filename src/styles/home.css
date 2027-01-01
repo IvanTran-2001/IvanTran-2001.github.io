@@ -109,6 +109,7 @@ main > section:not(.hero) {
 }
 /* The tab path meets the back panel's top border at 32.5px. */
 #more-projects {
+  --folder-motion: .58s cubic-bezier(.35,0,.15,1);
   --stock: color-mix(in srgb, var(--marker) 34%, var(--sheet));
   --edge: color-mix(in srgb, #ad762b 48%, var(--line));
   position: relative;
@@ -175,34 +176,64 @@ main > section:not(.hero) {
 }
 .folder-pocket img:nth-child(2) { rotate: 1deg; margin-top: 9px; }
 .folder-pocket img:nth-child(3) { rotate: 4deg; }
-.folder-pocket::after {
+/* Keep the front hinged to the lower edge throughout expansion. */
+#more-projects::after {
   content: "";
   position: absolute;
-  inset: 31px 0 0;
+  pointer-events: none;
+  inset: auto 0 0;
+  height: 41px;
+  box-sizing: border-box;
   border: 1px solid var(--edge);
   border-radius: 8px 8px 2px 2px;
   background: var(--grain), linear-gradient(175deg, var(--stock), color-mix(in srgb, var(--marker) 19%, var(--sheet)));
   transform-origin: bottom center;
+  transform: perspective(550px) rotateX(0deg);
   box-shadow: 0 -2px 3px #563a1412;
 }
-[data-motion="on"] :is(.folder-pocket img, .folder-pocket::after) {
-  transition: transform .32s cubic-bezier(.2,.75,.25,1), box-shadow .3s;
+[data-motion="on"] #more-projects::after,
+[data-motion="on"] .folder-pocket img {
+  transition: transform var(--folder-motion), box-shadow var(--folder-motion);
 }
 [data-motion="on"] .project-folder:is(:hover,:focus-visible,:active) img {
   transform: translateY(-6px);
 }
-[data-motion="on"] .project-folder:is(:hover,:focus-visible,:active) .folder-pocket::after {
+[data-motion="on"] #more-projects:not([open]):has(> .project-folder:is(:hover,:focus-visible,:active))::after {
   transform: perspective(550px) rotateX(-32deg);
   box-shadow: 0 -4px 8px #563a1426, 0 3px 4px #38200512;
 }
 .project-folder:is(:hover,:focus-visible) .folder-label { color: var(--blue); }
-[open] > .project-folder .folder-pocket { display: none; }
+#more-projects[open]::after {
+  transform: perspective(550px) rotateX(-53deg);
+  box-shadow: 0 -3px 5px #563a141a;
+}
+#more-projects[open] .folder-pocket { height: 0; opacity: 0; }
+#more-projects[open] .folder-prints { visibility: hidden; }
 #more-projects .project-list {
   margin-inline: 7px;
-  padding-inline: 12px;
+  padding: 0 12px 34px;
   border-radius: 6px;
 }
-#more-projects[open] { padding-bottom: 10px; }
+@supports selector(details::details-content) {
+  [data-motion="on"] #more-projects::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    overflow: clip;
+    height: auto;
+    transition: grid-template-rows var(--folder-motion), content-visibility .58s allow-discrete;
+  }
+  [data-motion="on"] #more-projects[open]::details-content {
+    grid-template-rows: 1fr;
+  }
+  .folder-insert {
+    min-height: 0;
+    overflow: clip;
+  }
+  [data-motion="on"] .folder-pocket {
+    transition: height var(--folder-motion), opacity .28s ease;
+  }
+  [data-motion="on"] .folder-prints { transition: visibility .28s; }
+}
 #more-work {
   padding-top: 12px;
   background: radial-gradient(ellipse min(280px, 52%) 8px at bottom, #40281024, transparent);

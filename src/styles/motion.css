@@ -289,29 +289,30 @@
 }
 .tilt-print:active { scale: .987; }
 
-/* Only the controls on the note invite interaction. */
+/* The pin lifts only while an action on the paper is targeted. */
 @media (hover: hover) {
-  [data-motion="on"] #experience .sheet:has(:is(a, summary, button):hover) {
+  [data-motion="on"] .pinned:has(:is(a, summary, button, .expandable):hover) {
     --pin-lift: 1;
   }
 }
-[data-motion="on"] #experience .sheet:has(:is(a, summary, button):is(:focus-visible, :active)) {
+[data-motion="on"] .pinned:has(:is(a, summary, button, .expandable):is(:focus-visible, :active)) {
   --pin-lift: 1;
 }
-[data-motion="on"] #experience .sheet {
+[data-motion="on"] .pinned {
   --lift: var(--pin-lift, 0);
-  transform-origin: calc(92% - 6.5px) 7px;
+  --pin-motion: .42s cubic-bezier(.22,1.18,.38,1);
+  transform-origin: calc(92% - 8px) 11px;
   transform: perspective(1600px) rotateX(calc(.95deg * var(--lift))) rotateZ(calc(.12deg * var(--lift)));
   translate: 0 calc(-2px * var(--lift));
   box-shadow: var(--paper-edge), 0 calc(5px + 9px * var(--lift)) calc(8px + 11px * var(--lift)) -5px #17203328;
-  transition: transform .32s ease, translate .32s ease, box-shadow .32s ease;
+  transition: transform .36s ease, translate .36s ease, box-shadow .36s ease;
 }
-[data-motion="on"] #experience .sheet::before {
-  transform: translate(calc(9px * var(--lift)), calc(-15px * var(--lift))) scale(calc(1 + .15 * var(--lift)));
-  box-shadow: 0 2px #8b3034, 2px calc(5px + 9px * var(--lift)) 5px #32141629;
-  transition: transform .3s cubic-bezier(.2,1.4,.4,1), box-shadow .3s ease;
+.pushpin, .pushpin::before, .pushpin::after {
+  transition: transform var(--pin-motion, 0s), filter var(--pin-motion, 0s);
 }
-[data-motion="on"] #experience .sheet::after {
-  transform: rotate(24deg) scaleY(var(--lift));
-  transition: transform .3s cubic-bezier(.2,1.4,.4,1);
+[data-motion="on"] .pushpin { transform: rotate(calc(9deg + 18deg * var(--lift))); }
+[data-motion="on"] .pushpin::before { transform: scaleY(calc(.12 + .88 * var(--lift))); }
+[data-motion="on"] .pushpin::after {
+  transform: translateY(calc(-17px * var(--lift))) scale(calc(1 + .08 * var(--lift)));
+  filter: drop-shadow(1px calc(2px + 5px * var(--lift)) calc(1px + 2px * var(--lift)) #32141638);
 }

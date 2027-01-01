@@ -198,7 +198,11 @@
   }
   document.querySelectorAll("details").forEach((el) =>
     el.addEventListener("toggle", () => {
-      if (el.open)
+      if (el.open && el.id === "more-projects") {
+        el.querySelectorAll(".entry").forEach((entry, i) =>
+          animate(entry, rise, 360, 80 + i * 75),
+        );
+      } else if (el.open)
         for (const child of el.children)
           if (!child.matches("summary")) animate(child, rise, 260);
     }),
