@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import {
   cpSync,
   mkdirSync,
@@ -53,8 +54,6 @@ cpSync("public", output, {
 });
 // Keep the PDF URL used in earlier applications working.
 cpSync("public/Ivan-Tran-Resume.pdf", output + "/Ivan Tran - Resume.pdf");
-for (const [path, html] of Object.entries(pages))
-  writeFileSync(output + "/" + path, html);
 writeFileSync(
   output + "/site.css",
   [
@@ -70,4 +69,16 @@ writeFileSync(
     .map((x) => readFileSync("src/styles/" + x + ".css", "utf8"))
     .join("\n"),
 );
+// Refresh cached styles and scripts only when their contents change.
+const versions = new Map();
+for (const [path, html] of Object.entries(pages)) {
+  const versioned = html.replace(/(?:href|src)="(?:\.\.\/)?([\w./-]+\.(?:css|js))"/g, (tag, file) => {
+    if (!versions.has(file)) {
+      const bytes = readFileSync(output + "/" + file);
+      versions.set(file, createHash("sha256").update(bytes).digest("hex").slice(0, 12));
+    }
+    return tag.slice(0, -1) + "?v=" + versions.get(file) + '"';
+  });
+  writeFileSync(output + "/" + path, versioned);
+}
 console.log("Built and checked " + ids.size + " pages.");
