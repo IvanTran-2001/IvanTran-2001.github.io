@@ -132,9 +132,7 @@ figcaption {
 .section-index a[aria-current] span:last-child {
   background: linear-gradient(175deg, transparent 54%, color-mix(in srgb, var(--marker) 42%, transparent) 55% 88%, transparent 90%);
 }
-@media (prefers-reduced-motion: no-preference) {
-  [data-motion="on"] .icon-loop { transition: stroke-dashoffset .32s ease; }
-}
+[data-motion="on"] .icon-loop { transition: stroke-dashoffset .32s ease; }
 @media (max-width: 760px) {
   .section-index {
     position: static;

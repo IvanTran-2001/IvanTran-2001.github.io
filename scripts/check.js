@@ -66,7 +66,7 @@ for (const page of [
     .filter((name) => name.endsWith(".html"))
     .map((name) => read("projects/" + name)),
 ]) {
-  for (const id of ["menu", "main-nav", "theme", "motion"]) {
+  for (const id of ["menu", "main-nav", "theme", "motion", "motion-options", "ivan-motion", "ivan-smooth-scroll"]) {
     assert(page.includes('id="' + id + '"'), "Missing control " + id);
   }
   for (const [, id] of page.matchAll(/aria-controls="([^"]+)"/g))

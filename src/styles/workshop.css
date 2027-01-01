@@ -179,20 +179,18 @@
   font-weight: 600;
   gap: 4px;
 }
-@media (prefers-reduced-motion: no-preference) {
-  [data-motion="on"] .board button svg {
-    transition: transform 0.23s cubic-bezier(0.25, 0.85, 0.38, 1.35);
-  }
-  [data-motion="on"] .challenge button:not([aria-disabled="true"]):hover {
-    translate: 0 -2px;
-  }
-  [data-motion="on"] .challenge button {
-    transition:
-      translate 0.15s,
-      box-shadow 0.15s,
-      color 0.2s,
-      background-color 0.2s;
-  }
+[data-motion="on"] .board button svg {
+  transition: transform 0.23s cubic-bezier(0.25, 0.85, 0.38, 1.35);
+}
+[data-motion="on"] .challenge button:not([aria-disabled="true"]):hover {
+  translate: 0 -2px;
+}
+[data-motion="on"] .challenge button {
+  transition:
+    translate 0.15s,
+    box-shadow 0.15s,
+    color 0.2s,
+    background-color 0.2s;
 }
 @media (max-width: 440px) {
   .puzzle-state {

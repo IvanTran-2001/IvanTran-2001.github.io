@@ -4,43 +4,36 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const system = document.querySelector(".system");
   const animations = new Set();
-  let paused = false;
-  let smoothWhenReduced = false;
-  try {
-    smoothWhenReduced = localStorage.getItem("ivan-smooth-scroll") === "on";
-    paused = localStorage.getItem("ivan-motion") === "off";
-  } catch {}
-  const allowed = () => !reduced.matches && !paused;
+  const options = document.getElementById("motion-options");
+  const motion = document.getElementById("ivan-motion");
+  const scroll = document.getElementById("ivan-smooth-scroll");
+  const enabled = (field) => field.value === "auto" ? !reduced.matches : field.value === "on";
+  const allowed = () => enabled(motion);
   function apply() {
     root.dataset.motion = allowed() ? "on" : "off";
-    // A visitor can opt into section scrolling without enabling decorative motion.
-    const smooth = reduced.matches ? smoothWhenReduced : allowed();
-    root.dataset.scroll = smooth ? "smooth" : "instant";
-    button.title = reduced.matches
-      ? (smooth ? "Disable smooth scrolling" : "Enable smooth scrolling")
-      : (paused ? "Enable animations" : "Pause animations");
-    button.setAttribute("aria-label", button.title);
+    root.dataset.scroll = enabled(scroll) ? "smooth" : "instant";
+    document.getElementById("motion-default").textContent =
+      "Device default is " + (reduced.matches ? "off" : "on") + ". Changes apply only to this site.";
     if (!allowed()) {
       for (const animation of animations) animation.cancel();
       if (system) system.querySelector(".circuit").style.transform = "";
     }
     document.dispatchEvent(new Event("motionchange"));
   }
-  button.onclick = () => {
-    if (reduced.matches) {
-      smoothWhenReduced = !smoothWhenReduced;
+  button.onclick = () => options.showModal();
+  for (const field of [motion, scroll]) {
+    try {
+      const saved = localStorage.getItem(field.id);
+      if (saved === "on" || saved === "off") field.value = saved;
+    } catch {}
+    field.onchange = () => {
       try {
-        localStorage.setItem("ivan-smooth-scroll", smoothWhenReduced ? "on" : "off");
+        if (field.value === "auto") localStorage.removeItem(field.id);
+        else localStorage.setItem(field.id, field.value);
       } catch {}
       apply();
-      return;
-    }
-    paused = !paused;
-    try {
-      localStorage.setItem("ivan-motion", paused ? "off" : "on");
-    } catch {}
-    apply();
-  };
+    };
+  }
   reduced.addEventListener("change", apply);
   apply();
 

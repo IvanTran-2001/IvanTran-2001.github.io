@@ -99,10 +99,8 @@ body {
   )::after {
   transform: scaleX(1);
 }
-@media (prefers-reduced-motion: no-preference) {
-  [data-motion="on"] :is(.button, .link, .puzzle-row button)::after {
-    transition: transform 0.23s ease-out;
-  }
+[data-motion="on"] :is(.button, .link, .puzzle-row button)::after {
+  transition: transform 0.23s ease-out;
 }
 @media (min-width: 950px) {
   .bench {
@@ -181,14 +179,12 @@ body {
 .circuit, .ink-rays { color: var(--blue); }
 .lift { transform-box: fill-box; transform-origin: center; }
 .ink-rays { stroke-dasharray: 20; stroke-dashoffset: 20; }
-.device:is(:hover,:focus-visible) .ink-rays { stroke-dashoffset: 0; }
-@media (prefers-reduced-motion: no-preference) {
-  [data-motion="on"] .ink-rays { transition: stroke-dashoffset .24s ease-out; }
-  [data-motion="on"] .system { transition: rotate .35s, box-shadow .35s; }
-  [data-motion="on"] .system:is(:hover,:focus-within) {
-    rotate: .2deg;
-    box-shadow: 3px 16px 27px -9px #16265338;
-  }
+.device:is(:hover,:focus-visible,:active) .ink-rays { stroke-dashoffset: 0; }
+[data-motion="on"] .ink-rays { transition: stroke-dashoffset .24s ease-out; }
+[data-motion="on"] .system { transition: rotate .35s, box-shadow .35s; }
+[data-motion="on"] .system:is(:hover,:focus-within) {
+  rotate: .2deg;
+  box-shadow: 3px 16px 27px -9px #16265338;
 }
 .highlights strong {
   width: fit-content;

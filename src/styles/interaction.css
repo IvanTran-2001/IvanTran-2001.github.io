@@ -81,7 +81,7 @@ header {
 .tools {
   gap: 14px;
 }
-.preferences button,
+.preferences > button,
 .gallery-controls button {
   width: 36px;
   height: 36px;
@@ -94,22 +94,19 @@ header {
   border-radius: 50%;
   padding: 0;
 }
-.preferences button:hover,
+.preferences > button:hover,
 .gallery-controls button:hover {
   background: var(--soft);
   border-color: var(--blue);
   color: var(--blue);
 }
 #theme .icon-sun,
-#motion .icon-play,
 .autoplay .icon-play,
 [data-theme="dark"] #theme .icon-moon,
-[data-scroll="instant"] #motion .icon-pause,
 .autoplay.paused .icon-pause {
   display: none;
 }
 [data-theme="dark"] #theme .icon-sun,
-[data-scroll="instant"] #motion .icon-play,
 .autoplay.paused .icon-play {
   display: block;
 }
@@ -343,7 +340,7 @@ header {
     width: 29px;
     height: 29px;
   }
-  .preferences button {
+  .preferences > button {
     width: 33px;
     height: 33px;
   }
@@ -416,7 +413,7 @@ header {
   }
 }
 @media (max-width: 340px) {
-  .preferences button {
+  .preferences > button {
     width: 29px;
     height: 29px;
   }
@@ -512,10 +509,8 @@ details[open] > .reveal-control {
 .case .project-links + :is(.reading, .stats) {
   margin-top: clamp(26px, 3vw, 40px);
 }
-@media (prefers-reduced-motion: no-preference) {
-  [data-motion="on"] :is(#extra-links, #walkthrough[open]) {
-    animation: appear 0.2s ease-out;
-  }
+[data-motion="on"] :is(#extra-links, #walkthrough[open]) {
+  animation: appear 0.2s ease-out;
 }
 .link:is(.button, .primary) .icon-right,
 .primary .icon-down {
@@ -540,7 +535,7 @@ details[open] > .reveal-control {
   background: var(--action);
   color: white;
 }
-.preferences button {
+.preferences > button {
   border-color: transparent;
 }
 .preferences {
@@ -679,3 +674,35 @@ html:has(#walkthrough[open]) { overflow: hidden; }
 #walkthrough button:is(:hover,:focus-visible) { background: var(--soft); }
 .demo-caption { flex-wrap: wrap; justify-content: space-between; gap: 6px; font-size: 14px; }
 .demo-caption .link { font-size: inherit; }
+#motion-options {
+  width: min(390px, 92vw);
+  padding: 24px;
+  margin: auto;
+  color: var(--ink);
+  background: var(--grain), var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+#motion-options::backdrop { background: #10162888; }
+#motion-options h2 { font-size: 26px; }
+#motion-options p { margin: 12px 0; color: var(--muted); font-size: 15px; }
+#motion-options label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-block: 10px;
+  border-top: 1px solid var(--line);
+}
+#motion-options select {
+  font: inherit;
+  font-size: 16px;
+  min-height: 44px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--sheet);
+  color: var(--ink);
+}
+#motion-options button { margin-top: 10px; width: 100%; }

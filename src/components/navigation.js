@@ -31,7 +31,16 @@ export function tracker() {
 
 export function preferences() {
   return `<div class="preferences" hidden>
- <button id="motion" aria-label="Pause animations">${icon("pause")}${icon("play")}</button>
+ <button id="motion" title="Motion settings" aria-label="Motion settings" aria-haspopup="dialog" aria-controls="motion-options">${icon("settings")}</button>
+ <dialog id="motion-options" aria-labelledby="motion-heading">
+ <form method="dialog">
+ <h2 id="motion-heading">Motion settings</h2>
+ <p id="motion-default"></p>
+ ${[["ivan-motion", "Animations"], ["ivan-smooth-scroll", "Smooth scrolling"]].map(([id, label]) =>
+   `<label>${label}<select id="${id}"><option value="auto">Device default</option><option value="on">On</option><option value="off">Off</option></select></label>`
+ ).join("")}
+ <button class="button primary">Done</button>
+ </form></dialog>
  <button id="theme" aria-label="Use dark mode">${icon("moon")}${icon("sun")}</button>
  </div>`;
 }

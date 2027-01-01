@@ -33,103 +33,103 @@
     transform: scaleX(1);
   }
 }
+[data-motion="on"] {
+  interpolate-size: allow-keywords;
+  & .circuit {
+    transform-origin: center;
+    transition: transform 0.35s ease-out;
+  }
+  & .float {
+    animation: float 5s ease-in-out var(--phase) infinite paused;
+  }
+  & .packet {
+    animation: transmit 2.7s linear var(--phase) infinite paused;
+  }
+  & .in-view :is(.float, .packet) {
+    animation-play-state: running;
+  }
+  & .lift {
+    transition:
+      transform 0.34s cubic-bezier(.2,1.65,.4,1),
+      filter 0.28s ease;
+  }
+  & .device:is(:hover, :focus-visible, :active) .lift {
+    transform: translateY(-8px) scale(1.065) rotate(2deg);
+  }
+  & .slide:not([hidden]) {
+    animation: appear 0.38s ease-out;
+  }
+  & .slide:not([hidden]) :is(.handset, .phone) {
+    animation: appear 0.42s 0.1s backwards;
+  }
+  & .handset:nth-child(3) {
+    animation-delay: 0.2s;
+  }
+  & .button,
+  & button,
+  & .entry img,
+  & .rail span,
+  & .rail a::after,
+  & .bar nav a::after,
+  & .highlights strong {
+    transition:
+      transform 0.23s ease,
+      background-color 0.23s,
+      color 0.23s,
+      opacity 0.23s;
+  }
+  & .button:hover,
+  & .button:focus-visible {
+    transform: translateY(-2px);
+  }
+  & .entry:hover img {
+    transform: scale(1.06);
+  }
+  & .button:active,
+  & button:active {
+    transform: scale(0.95);
+  }
+  & .order .result {
+    position: relative;
+  }
+  & .order .result:after {
+    position: absolute;
+    content: "";
+    inset: 0 0 auto;
+    height: 2px;
+    background: currentColor;
+    transform-origin: left;
+  }
+  & .preview:hover .order .result:after {
+    animation: scan 0.65s ease-out;
+  }
+  & body,
+  & header,
+  & footer {
+    transition:
+      background-color 0.25s,
+      color 0.25s;
+  }
+  & summary::after {
+    transition:
+      background-size 0.18s,
+      background-color 0.18s,
+      color 0.18s;
+  }
+}
+@supports (interpolate-size: allow-keywords) {
+  [data-motion="on"] details::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.25s,
+      content-visibility 0.25s allow-discrete;
+  }
+  [data-motion="on"] details[open]::details-content {
+    height: auto;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
-  [data-motion="on"] {
-    interpolate-size: allow-keywords;
-    & .circuit {
-      transform-origin: center;
-      transition: transform 0.35s ease-out;
-    }
-    & .float {
-      animation: float 5s ease-in-out var(--phase) infinite paused;
-    }
-    & .packet {
-      animation: transmit 2.7s linear var(--phase) infinite paused;
-    }
-    & .in-view :is(.float, .packet) {
-      animation-play-state: running;
-    }
-    & .lift {
-      transition:
-        transform 0.34s cubic-bezier(.2,1.65,.4,1),
-        filter 0.28s ease;
-    }
-    & .device:is(:hover, :focus-visible) .lift {
-      transform: translateY(-8px) scale(1.065) rotate(2deg);
-    }
-    & .slide:not([hidden]) {
-      animation: appear 0.38s ease-out;
-    }
-    & .slide:not([hidden]) :is(.handset, .phone) {
-      animation: appear 0.42s 0.1s backwards;
-    }
-    & .handset:nth-child(3) {
-      animation-delay: 0.2s;
-    }
-    & .button,
-    & button,
-    & .entry img,
-    & .rail span,
-    & .rail a::after,
-    & .bar nav a::after,
-    & .highlights strong {
-      transition:
-        transform 0.23s ease,
-        background-color 0.23s,
-        color 0.23s,
-        opacity 0.23s;
-    }
-    & .button:hover,
-    & .button:focus-visible {
-      transform: translateY(-2px);
-    }
-    & .entry:hover img {
-      transform: scale(1.06);
-    }
-    & .button:active,
-    & button:active {
-      transform: scale(0.95);
-    }
-    & .order .result {
-      position: relative;
-    }
-    & .order .result:after {
-      position: absolute;
-      content: "";
-      inset: 0 0 auto;
-      height: 2px;
-      background: currentColor;
-      transform-origin: left;
-    }
-    & .preview:hover .order .result:after {
-      animation: scan 0.65s ease-out;
-    }
-    & body,
-    & header,
-    & footer {
-      transition:
-        background-color 0.25s,
-        color 0.25s;
-    }
-    & summary::after {
-      transition:
-        background-size 0.18s,
-        background-color 0.18s,
-        color 0.18s;
-    }
-  }
-  @supports (interpolate-size: allow-keywords) {
-    [data-motion="on"] details::details-content {
-      height: 0;
-      overflow: clip;
-      transition:
-        height 0.25s,
-        content-visibility 0.25s allow-discrete;
-    }
-    [data-motion="on"] details[open]::details-content {
-      height: auto;
-    }
-  }
   @view-transition {
     navigation: auto;
   }
@@ -138,138 +138,145 @@
     animation-duration: 0.18s;
   }
 }
+[data-scroll="instant"] { scroll-behavior: auto; }
+[data-scroll="smooth"] { scroll-behavior: smooth; }
 [data-motion="off"] {
-  scroll-behavior: auto;
   view-transition-name: none;
 }
 [data-motion="off"] * {
   animation: none !important;
   transition: none !important;
 }
-@media (prefers-reduced-motion: no-preference) and (max-width: 760px) {
+@media (max-width: 760px) {
   [data-motion="on"] #main-nav:not([hidden]) {
     animation: appear 0.2s ease-out;
   }
 }
 
 /* Give each kind of control one clear response. Keyboard users keep the focus ring. */
-@media (prefers-reduced-motion: no-preference) {
-  [data-motion="on"] {
-    &
-      :is(
-        a:not(.device),
-        summary,
-        button,
-        input,
-        textarea,
-        img.expandable,
-        .lightbox-media,
-        video
-      ) {
-      transition:
-        color 0.18s,
-        background-color 0.18s,
-        border-color 0.18s,
-        box-shadow 0.2s,
-        translate 0.2s,
-        scale 0.23s,
-        transform 0.23s,
-        text-decoration-color 0.2s,
-        text-underline-offset 0.2s;
-    }
-    & :is(.brand img, .icon) {
-      transition:
-        transform 0.22s,
-        color 0.2s,
-        background-color 0.2s;
-    }
-    &
-      :is(.link:not(.button), .back, .courses a, .reading nav a, .entry):is(
-        :hover,
-        :focus-visible
-      ) {
-      translate: 3px 0;
-    }
-    &
-      :is(.preferences button, .gallery-controls button, #menu, .button):is(
-        :hover,
-        :focus-visible
-      ) {
-      box-shadow: 0 5px 14px #1637961c;
-    }
-    & .brand:is(:hover, :focus-visible) img {
-      transform: rotate(-6deg) scale(1.08);
-    }
-    & .brand:is(:hover, :focus-visible) {
-      translate: 0 -2px;
-    }
-    &
-      :is(.preferences button, .gallery-controls button, #menu):is(
-        :hover,
-        :focus-visible
-      ) {
-      translate: 0 -2px;
-      scale: 1.06;
-    }
-    & #theme:is(:hover, :focus-visible) svg {
-      transform: rotate(18deg);
-    }
-    & .lightbox-close:is(:hover, :focus-visible) {
-      scale: 1.08;
-    }
-    & p a:is(:hover, :focus-visible) {
-      text-underline-offset: 5px;
-      text-decoration-thickness: 2px;
-    }
-    & .highlights a:is(:hover, :focus-visible) strong {
-      transform: translateY(-3px);
-    }
-    & .rail a:is(:hover, :focus-visible)::after {
-      transform: scale(1.22);
-    }
-    & .rail a:is(:hover, :focus-visible) span {
-      color: var(--blue);
-      transform: translateX(-3px);
-    }
-    & .entry:focus-visible img {
-      transform: scale(1.06);
-    }
-    & .preview:is(:hover, :focus-visible) .example {
-      transform: translateY(-3px) scale(1.025);
-    }
-    & img.expandable:is(:hover, :focus-visible) {
-      scale: 1.025;
-      box-shadow: 0 10px 25px #19337030;
-    }
-    & .lightbox-media:hover {
-      scale: 0.987;
-    }
-    & :is(input, textarea, video):is(:hover, :focus-visible) {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 14%, transparent);
-    }
-    & .bar nav a:focus-visible::after {
-      transform: scaleX(1);
-    }
-
-    & .link:focus-visible .icon-right {
-      transform: translateX(3px);
-    }
-    &
-      .link:is(:hover, :focus-visible)
-      :is(
-        .icon-github,
-        .icon-linkedin,
-        .icon-mail,
-        .icon-file,
-        .icon-book,
-        .icon-globe,
-        .icon-play,
-        .icon-phone,
-        .icon-pull,
-        .icon-code
-      ) {
-      transform: scale(1.1);
-    }
+[data-motion="on"] {
+  &
+    :is(
+      a:not(.device),
+      summary,
+      button,
+      input,
+      textarea,
+      img.expandable,
+      .lightbox-media,
+      video
+    ) {
+    transition:
+      color 0.18s,
+      background-color 0.18s,
+      border-color 0.18s,
+      box-shadow 0.2s,
+      translate 0.2s,
+      scale 0.23s,
+      transform 0.23s,
+      text-decoration-color 0.2s,
+      text-underline-offset 0.2s;
   }
+  & :is(.brand img, .icon) {
+    transition:
+      transform 0.22s,
+      color 0.2s,
+      background-color 0.2s;
+  }
+  &
+    :is(.link:not(.button), .back, .courses a, .reading nav a, .entry):is(
+      :hover,
+      :focus-visible
+    ) {
+    translate: 3px 0;
+  }
+  &
+    :is(.preferences button, .gallery-controls button, #menu, .button):is(
+      :hover,
+      :focus-visible
+    ) {
+    box-shadow: 0 5px 14px #1637961c;
+  }
+  & .brand:is(:hover, :focus-visible) img {
+    transform: rotate(-6deg) scale(1.08);
+  }
+  & .brand:is(:hover, :focus-visible) {
+    translate: 0 -2px;
+  }
+  &
+    :is(.preferences button, .gallery-controls button, #menu):is(
+      :hover,
+      :focus-visible
+    ) {
+    translate: 0 -2px;
+    scale: 1.06;
+  }
+  & #theme:is(:hover, :focus-visible) svg {
+    transform: rotate(18deg);
+  }
+  & .lightbox-close:is(:hover, :focus-visible) {
+    scale: 1.08;
+  }
+  & p a:is(:hover, :focus-visible) {
+    text-underline-offset: 5px;
+    text-decoration-thickness: 2px;
+  }
+  & .highlights a:is(:hover, :focus-visible) strong {
+    transform: translateY(-3px);
+  }
+  & .rail a:is(:hover, :focus-visible)::after {
+    transform: scale(1.22);
+  }
+  & .rail a:is(:hover, :focus-visible) span {
+    color: var(--blue);
+    transform: translateX(-3px);
+  }
+  & .entry:focus-visible img {
+    transform: scale(1.06);
+  }
+  & .preview:is(:hover, :focus-visible) .example {
+    transform: translateY(-3px) scale(1.025);
+  }
+  & img.expandable:is(:hover, :focus-visible) {
+    scale: 1.025;
+    box-shadow: 0 10px 25px #19337030;
+  }
+  & .lightbox-media:hover {
+    scale: 0.987;
+  }
+  & :is(input, textarea, video):is(:hover, :focus-visible) {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 14%, transparent);
+  }
+  & .bar nav a:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  & .link:focus-visible .icon-right {
+    transform: translateX(3px);
+  }
+  &
+    .link:is(:hover, :focus-visible)
+    :is(
+      .icon-github,
+      .icon-linkedin,
+      .icon-mail,
+      .icon-file,
+      .icon-book,
+      .icon-globe,
+      .icon-play,
+      .icon-phone,
+      .icon-pull,
+      .icon-code
+    ) {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes availability-glow {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.22) drop-shadow(0 0 3px #18b57b45); }
+}
+[data-motion="on"] .place i {
+  animation: availability-glow 4.8s ease-in-out infinite;
 }

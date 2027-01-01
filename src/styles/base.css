@@ -381,7 +381,7 @@ textarea {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  * {
+  :root:not([data-motion="on"]) * {
     transition: none !important;
   }
 }
