@@ -349,3 +349,45 @@ main > section:not(.hero) {
   font-size: 15px;
   line-height: 1.5;
 }
+
+/* Frame the legacy ranking on the note. The lightbox uses the complete image. */
+.rank-print {
+  position: relative;
+  display: block;
+  margin-top: 16px;
+  aspect-ratio: 3 / 1;
+  overflow: hidden;
+  border: 4px solid #fffdf6;
+  box-shadow: 0 2px 5px #39270630;
+  rotate: 1.5deg;
+}
+.rank-print img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 435%;
+  max-width: none;
+  height: auto;
+  transform: translate(-70.8%, -61.4%);
+}
+.rank-print .icon {
+  position: absolute;
+  right: 3px;
+  top: 3px;
+  pointer-events: none;
+  background: #182443cc;
+  color: white;
+  padding: 3px;
+  border-radius: 4px;
+}
+.rank-print:focus-within {
+  outline: 3px solid #274da4;
+  outline-offset: 3px;
+}
+[data-motion="on"] .rank-print {
+  transition: translate .25s ease, rotate .25s ease;
+}
+.rank-print:is(:hover, :focus-within) {
+  translate: 0 -3px;
+  rotate: 0deg;
+}

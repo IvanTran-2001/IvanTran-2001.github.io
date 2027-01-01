@@ -61,6 +61,7 @@ export const intro = {
     title: "Clash of Clans",
     rank: "#128 worldwide",
     label: "Legacy all-time best",
+    image: "media/about/clash-rank.png",
     story:
       "I spent 18 months chasing #1 in Australia. I tried different attacks across several accounts, coached other players and made it to #2.",
   },

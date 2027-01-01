@@ -39,12 +39,18 @@ function selected([slug, item]) {
 <div class="tag">${meta(item.category)}</div><h3>${item.title}</h3><p>${item.summary}</p>
 ${link(["Read case study", "projects/" + slug + ".html"])}</article>`;
 }
-function stickyNote({ title, rank, label, story }) {
+function stickyNote({ title, rank, label, story, image }) {
   return `<aside class="sticky-note" aria-label="${title}">
     <h3 class="hand">${icon("trophy")}${title}</h3>
     <b>${rank}</b>
     <small>${label}</small>
     <p>${story}</p>
+    <span class="rank-print">
+      <img class="expandable" src="${image}" loading="lazy" decoding="async"
+        alt="${title} profile showing ${rank} as my legacy all-time best"
+        data-lightbox-caption="${title} · ${label} · ${rank}">
+      ${icon("expand")}
+    </span>
   </aside>`;
 }
 
