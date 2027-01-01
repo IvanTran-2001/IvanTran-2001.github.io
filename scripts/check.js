@@ -1,4 +1,6 @@
 import "./build.js";
+import { summarise } from "../src/components/activity.js";
+import activity from "../src/content/activity.json" with { type: "json" };
 import { meta } from "../src/components/layout.js";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
@@ -89,6 +91,23 @@ for (const [stats] of html.matchAll(/<dl class="stats".*?<\/dl>/gs)) {
   assert.equal(stats.match(/<dt data-counter/g)?.length, 3);
 }
 assert.equal(home.match(/data-count="contributors"/g)?.length, 2);
+assert.deepEqual(summarise([0, 0]), ["0", 0, "0 days"]);
+assert.deepEqual(summarise([1, 0, 2, 3, 0, 4]), ["10", 4, "2 days"]);
+assert.deepEqual(summarise([0, 1]), ["1", 1, "1 day"]);
+assert.equal(Object.keys(activity).length, 4);
+for (const [period, { start, counts, levels }] of Object.entries(activity)) {
+  assert.equal(levels.length, counts.length);
+  assert.match(levels, /^[0-4]+$/);
+  assert(counts.every((n) => Number.isSafeInteger(n) && n >= 0));
+  if (period === "recent") assert([365, 366].includes(counts.length));
+  else {
+    assert.equal(start, period + "-01-01");
+    assert.equal(
+      Date.parse(start) + counts.length * 86400000,
+      Date.UTC(Number(period) + 1, 0, 1),
+    );
+  }
+}
 assert(home.includes('id="github-activity"') && home.includes("Top 7%"));
 console.log("Checked navigation, highlights and gallery fallback.");
 

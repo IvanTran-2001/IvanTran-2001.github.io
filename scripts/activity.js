@@ -2,16 +2,18 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { github } from "../src/content/profile.js";
 
-try {
-  const html = process.argv[2]
-    ? readFileSync(process.argv[2], "utf8")
-    : await fetch(
-        `https://github.com/users/${new URL(github).pathname.slice(1)}/contributions`,
-        {
-          headers: { "Accept-Language": "en" },
-          signal: AbortSignal.timeout(15000),
-        },
-      ).then((response) => response.text());
+const endpoint = `https://github.com/users/${new URL(github).pathname.slice(1)}/contributions`;
+const file = "src/content/activity.json";
+const cache = JSON.parse(readFileSync(file, "utf8"));
+
+async function fetchPeriod(year) {
+  const query = year ? `?from=${year}-01-01&to=${year}-12-31` : "";
+  const response = await fetch(endpoint + query, {
+    headers: { "Accept-Language": "en" },
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!response.ok) throw Error(`GitHub returned ${response.status}`);
+  const html = await response.text();
   const totals = new Map(
     [
       ...html.matchAll(
@@ -30,7 +32,9 @@ try {
   if (
     days.length < 365 ||
     days.length > 371 ||
-    new Date(start).getUTCDay() !== 0 ||
+    (year &&
+      (days[0].date !== year + "-01-01" ||
+        days.at(-1).date !== year + "-12-31")) ||
     days.some(
       ({ date, count }, i) =>
         !Number.isSafeInteger(count) ||
@@ -38,16 +42,40 @@ try {
     )
   )
     throw Error("Incomplete contribution calendar");
-  const data = {
+  return {
     start: days[0].date,
     counts: days.map((d) => d.count),
     levels: days.map((d) => d.level).join(""),
   };
-  writeFileSync("src/content/activity.json", JSON.stringify(data) + "\n");
+}
+
+try {
+  const recent = await fetchPeriod();
+  const end = new Date(
+    Date.parse(recent.start) + (recent.counts.length - 1) * 86400000,
+  );
+  // GitHub pads the first week. Only count dates within the displayed 12 months.
+  const first = new Date(end);
+  first.setUTCFullYear(first.getUTCFullYear() - 1);
+  if (first.getUTCMonth() === end.getUTCMonth())
+    first.setUTCDate(first.getUTCDate() + 1);
+  const skip = (first - Date.parse(recent.start)) / 86400000;
+  if (skip < 0) throw Error("Incomplete rolling year");
+  const snapshot = {
+    recent: {
+      start: first.toISOString().slice(0, 10),
+      counts: recent.counts.slice(skip),
+      levels: recent.levels.slice(skip),
+    },
+  };
+  for (let offset = 1; offset <= 3; offset++) {
+    const year = end.getUTCFullYear() - offset;
+    snapshot[year] = cache[year] ?? (await fetchPeriod(year));
+  }
+  writeFileSync(file, JSON.stringify(snapshot) + "\n");
   console.log(
-    "GitHub activity through",
-    days.at(-1).date,
-    data.counts.reduce((a, b) => a + b, 0),
+    "Updated GitHub activity through",
+    end.toISOString().slice(0, 10),
   );
 } catch (error) {
   console.warn("Keeping dated GitHub activity snapshot:", error.message);

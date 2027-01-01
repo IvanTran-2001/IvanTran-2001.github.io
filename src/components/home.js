@@ -77,7 +77,8 @@ ${Object.entries(projects)
 <div id="more-work">${projectFolder(Object.entries(projects).filter(([, item]) => item.thumbnail))}</div></section>
 <section id="experience"><h2>Experience &amp; open source<span>.</span></h2>
 ${experience.map(experienceRow).join("")}
-${activity()}</section>
+</section>
+${activity()}
 ${workbench()}
 <section id="about" class="row"><h2>About me<span>.</span></h2><div>
 ${intro.about.map((text) => `<p>${text}</p>`).join("")}
