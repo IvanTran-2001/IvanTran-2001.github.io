@@ -10,7 +10,7 @@ export function workbench() {
  <div class="bench">
  <article id="${touchdesk.anchor}">
  <div class="tag">${meta("TouchDesk · macOS preview")}</div>
- <h3>Touch in the iOS Simulator</h3>
+ <h3>Multi-touch on my Mac</h3>
  <p>${workshop.touch}</p>
  ${visual(touchdesk.illustration)}
  ${links(workshop.links)}

@@ -7,7 +7,7 @@ function thumbnail([, item]) {
 
 function entry(project) {
   const [slug, item] = project;
-  return `<a class="entry" id="${item.anchor}" ${destination(`projects/${slug}.html`)}>
+  return `<a class="entry" id="${item.folderAnchor || item.anchor}" ${destination(`projects/${slug}.html`)}>
     ${thumbnail(project)}
     <b>${item.title}</b>
     <span>${item.preview || item.summary}</span>

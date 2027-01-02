@@ -1,16 +1,12 @@
 const repo = "https://github.com/IvanTran-2001/TouchDesk";
-const version = "0.34";
+const version = "0.36";
 const packageUrl = `${repo}/releases/download/v${version}/TouchDesk-${version}-macOS-universal`;
-const source = [
-  "0.36 source",
-  repo + "/tree/d5112fbc5e9dfea2fc670d9891aa1649dc27d24b",
-  "github",
-];
+const source = ["GitHub", repo, "github"];
 const release = `${repo}/releases/tag/v${version}`;
 
 export const workshop = {
   touch:
-    "I use TouchDesk to tap and drag in the iPhone Simulator on a portable touchscreen while my mouse stays on my MacBook.",
+    "My Mac treated my touchscreen like a single pointer. With TouchDesk, I can use multi-finger gestures on the desktop and swipe through an app in iOS Simulator like I would on my phone.",
   links: [
     ["Project notes", "projects/touchdesk.html", "book"],
     source,
@@ -23,6 +19,9 @@ export const touchdesk = {
   category: "macOS · Swift · IOKit",
   illustration: "simulator",
   anchor: "project-touchdesk",
+  thumbnail: "projects/touchdesk.png",
+  folderAnchor: "folder-touchdesk",
+  preview: "Multi-touch on macOS and direct taps and swipes in iOS Simulator.",
   summary: workshop.touch,
   links: [
     source,
@@ -34,12 +33,12 @@ export const touchdesk = {
     [
       "overview",
       "Testing with real touch",
-      "I wanted to see how scrolling a list or holding down a button felt under my finger. With the Simulator on my second screen, I can try a gesture and go straight back to editing code on my laptop.\nThe 0.36 development build also lets me tap the Device Hub toolbar. A little finger movement still counts as a tap.",
+      "I wanted to see how scrolling a list or holding down a button felt under my finger. With the Simulator on my second screen, I can try a gesture and go straight back to editing code on my laptop.\nTouchDesk 0.36 also lets me tap the Device Hub toolbar. A little finger movement still counts as a tap.",
     ],
     [
       "install",
       "Before you install",
-      "The Simulator controls are in the 0.36 source build. The 0.34 downloads are for general touchscreen use.\nMy setup uses a 15.6-inch MagicRaven. The monitor needs a USB data connection for touch as well as a video signal. Other USB touchscreens may work if they report finger contact and position.\nThe app targets macOS 14 or later on Apple silicon and Intel. Both downloads contain the same app. This preview hasn’t been notarised by Apple, so macOS may block it. You can also build it from the source on GitHub.\nTouchDesk uses Input Monitoring to read touch events and Accessibility to send clicks and gestures. Select your external display in the app before enabling touch control.",
+      "My setup uses a 15.6-inch MagicRaven. The monitor needs a USB data connection for touch as well as a video signal. Other USB touchscreens may work if they report finger contact and position.\nThe app targets macOS 14 or later on Apple silicon and Intel. Both downloads contain the same app. This preview hasn’t been notarised by Apple, so macOS may block it. You can also build it from the source on GitHub.\nTouchDesk uses Input Monitoring to read touch events and Accessibility to send clicks and gestures. Select your external display in the app before enabling touch control.",
     ],
     [
       "coordinates",
@@ -49,7 +48,7 @@ export const touchdesk = {
     [
       "gestures",
       "Gestures to try",
-      "In the 0.36 build, drag a list with one finger, double-tap or press and hold. Adding a second finger switches back to desktop gestures.",
+      "On the Mac desktop, I can pinch to zoom and swipe with multiple fingers. In Simulator, one finger presses as soon as it touches the screen. I can drag, double-tap or hold, then lift to release. A second finger switches back to desktop gestures, so native iPhone multi-touch needs separate testing.",
     ],
     [
       "cursor",

@@ -221,6 +221,10 @@ console.log(
   "Verified GitHub fallback, contributor totals including bots and anonymous authors and caching.",
 );
 
+assert(
+  home.includes('id="folder-touchdesk"') &&
+    home.includes('id="project-touchdesk"'),
+);
 const desk = read("projects/touchdesk.html");
 const releaseBase = "https://github.com/IvanTran-2001/TouchDesk/releases/";
 const version = home.match(/TouchDesk\/releases\/tag\/v([\d.]+)"/)?.[1];
