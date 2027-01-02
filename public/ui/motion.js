@@ -253,7 +253,7 @@
           ".row",
           ".reading section",
           ".photo",
-          ".bench",
+          ".desk-paper",
           ".challenge",
           ".next",
           ".foot",

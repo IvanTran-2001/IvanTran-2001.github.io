@@ -103,32 +103,6 @@ body {
 [data-motion="on"] :is(.button, .link, .puzzle-row button)::after {
   transition: transform 0.23s ease-out;
 }
-@media (min-width: 950px) {
-  .bench {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  @supports (grid-template-rows: subgrid) {
-    .bench {
-      row-gap: 0;
-    }
-    .bench article {
-      display: grid;
-      grid-row: span 5;
-      grid-template-rows: subgrid;
-    }
-    .bench p {
-      margin-bottom: 26px;
-    }
-    .desk-paper {
-      margin: 0;
-    }
-    .bench article > .link {
-      align-self: center;
-      margin-top: 12px;
-    }
-  }
-}
-
 /* Paper stock, shared by diagrams, notes and prints. */
 :root {
   --sheet: #fff;

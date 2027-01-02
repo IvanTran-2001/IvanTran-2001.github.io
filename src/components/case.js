@@ -47,7 +47,7 @@ ${sectionIndex(item.sections)}
             .map((p) => `<p>${p}</p>`)
             .join(
               "",
-            )}${media(asset)}${id === "overview" && item.visual ? visual(item.visual) : ""}</section>`,
+            )}${media(asset)}${id === "overview" && (item.illustration || item.visual) ? visual(item.illustration || item.visual) : ""}</section>`,
       )
       .join("")}</div>
 </div>

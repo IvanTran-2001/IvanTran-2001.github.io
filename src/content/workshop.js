@@ -1,35 +1,45 @@
 const repo = "https://github.com/IvanTran-2001/TouchDesk";
 const version = "0.34";
 const packageUrl = `${repo}/releases/download/v${version}/TouchDesk-${version}-macOS-universal`;
-const source = ["GitHub", repo, "github"];
+const source = [
+  "0.36 source",
+  repo + "/tree/d5112fbc5e9dfea2fc670d9891aa1649dc27d24b",
+  "github",
+];
 const release = `${repo}/releases/tag/v${version}`;
 
 export const workshop = {
   touch:
-    "I wanted to scroll on a portable touchscreen without losing my place on my MacBook. I built TouchDesk to turn USB touch data into taps, drags and swipes on the right screen.",
+    "I built TouchDesk so I could test my iOS app with my fingers while keeping my mouse on my MacBook. In the 0.36 development build, I can tap, drag and hold directly in the iPhone Simulator on an external touchscreen.",
   links: [
     ["Project notes", "projects/touchdesk.html", "book"],
     source,
-    ["Downloads", release, "download"],
+    [`Downloads ${version}`, release, "download"],
   ],
 };
 
 export const touchdesk = {
   title: "TouchDesk",
-  category: `macOS 14+ · Preview ${version} · Swift and IOKit`,
+  category: "macOS · Swift · IOKit",
+  illustration: "simulator",
   anchor: "project-touchdesk",
   summary: workshop.touch,
   links: [
-    ["Download for Mac (ZIP)", packageUrl + ".zip", "download"],
     source,
-    ["Mac installer (PKG)", packageUrl + ".pkg", "download"],
+    [`Mac download ${version} (ZIP)`, packageUrl + ".zip", "download"],
+    [`Mac installer ${version} (PKG)`, packageUrl + ".pkg", "download"],
     ["Release notes and checksums", release],
   ],
   sections: [
     [
       "overview",
+      "Testing with real touch",
+      "When I drag a list in the Simulator, I want it to follow my finger from the moment I touch the glass. TouchDesk sends a press on contact, moves it with my finger and releases it when I lift. The Simulator handles long presses and double taps.\nThe Device Hub toolbar needed a different rule. My finger can drift a little even when I mean to tap. I let it move up to 12 points before the tap is cancelled, then activate the button on release.",
+    ],
+    [
+      "install",
       "Before you install",
-      "I built TouchDesk around a 15.6-inch MagicRaven. The monitor needs a USB data connection for touch as well as a video signal. Other USB touchscreens may work if they report finger contact and position.\nThe app targets macOS 14 or later on Apple silicon and Intel. I built it on macOS 27.4. Both downloads contain the same app. This preview hasn’t been notarised by Apple, so macOS may block it. You can also build it from the source on GitHub.\nTouchDesk uses Input Monitoring to read touch events and Accessibility to send clicks and gestures. Select your external display in the app before enabling touch control.",
+      "The Simulator controls are in the 0.36 source build. The 0.34 downloads are for general touchscreen use.\nI built TouchDesk around a 15.6-inch MagicRaven. The monitor needs a USB data connection for touch as well as a video signal. Other USB touchscreens may work if they report finger contact and position.\nThe app targets macOS 14 or later on Apple silicon and Intel. I built it on macOS 27.4. Both downloads contain the same app. This preview hasn’t been notarised by Apple, so macOS may block it. You can also build it from the source on GitHub.\nTouchDesk uses Input Monitoring to read touch events and Accessibility to send clicks and gestures. Select your external display in the app before enabling touch control.",
     ],
     [
       "coordinates",

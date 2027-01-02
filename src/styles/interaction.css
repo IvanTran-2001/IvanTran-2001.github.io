@@ -518,7 +518,7 @@ details[open] > .reveal-control {
   width: 23px;
   height: 23px;
 }
-:is(.pair, .bench) .link .icon-right,
+.pair .link .icon-right,
 .entry .icon-right,
 .next .icon-right {
   width: 26px;
@@ -528,7 +528,7 @@ details[open] > .reveal-control {
   background: color-mix(in srgb, var(--blue) 10%, transparent);
   color: var(--blue);
 }
-:is(.pair .link, .bench .link, .entry, .next .link):is(:hover, :focus-visible)
+:is(.pair .link, .entry, .next .link):is(:hover, :focus-visible)
   .icon-right {
   background: var(--action);
   color: white;
