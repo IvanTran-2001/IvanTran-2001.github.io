@@ -26,7 +26,7 @@ export function summarise(counts) {
   ];
 }
 
-function period(key) {
+export function period(key) {
   const { start, counts, levels } = snapshot[key];
   const first = Date.parse(start);
   const last = first + (counts.length - 1) * 86400000;

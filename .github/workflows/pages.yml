@@ -5,7 +5,7 @@ on:
     branches:
       - main
   schedule:
-    - cron: "17 14 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -33,14 +33,25 @@ jobs:
       - run: node scripts/activity.js
       - run: npm test
 
+      - name: Compare rolling calendar with published data
+        if: github.event_name == 'schedule'
+        id: calendar
+        run: |
+          if curl -fsSL --max-time 15 "https://ivantran-2001.github.io/activity.json?run=$GITHUB_RUN_ID" | cmp -s - dist/activity.json; then
+            echo "unchanged=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Setup Pages
+        if: steps.calendar.outputs.unchanged != 'true'
         uses: actions/configure-pages@v5
 
       - name: Upload artifact
+        if: steps.calendar.outputs.unchanged != 'true'
         uses: actions/upload-pages-artifact@v4
         with:
           path: dist
 
       - name: Deploy to GitHub Pages
         id: deployment
+        if: steps.calendar.outputs.unchanged != 'true'
         uses: actions/deploy-pages@v4

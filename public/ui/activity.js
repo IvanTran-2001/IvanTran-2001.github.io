@@ -156,6 +156,41 @@
   buttons.forEach((button) => (button.onclick = () => draw(button)));
   buttons[0].parentElement.hidden = chart.hidden = key.hidden = false;
   draw(buttons[0]);
+
+  // Refresh cached pages without interrupting a selected year or keyboard navigation.
+  const recent = buttons[0];
+  const interval = 15 * 60 * 1000;
+  let nextCheck = 0;
+  async function refresh() {
+    if (document.hidden || Date.now() < nextCheck) return;
+    nextCheck = Date.now() + interval;
+    try {
+      const response = await fetch("activity.json", { cache: "no-cache" });
+      if (!response.ok) return;
+      const data = await response.json();
+      const previous = JSON.parse(recent.dataset.period);
+      if (
+        data.start < previous.start ||
+        !Array.isArray(data.counts) ||
+        ![365, 366].includes(data.counts.length) ||
+        data.levels?.length !== data.counts.length ||
+        data.values?.length !== totals.length
+      )
+        return;
+      const updated = JSON.stringify(data);
+      if (updated === recent.dataset.period) return;
+      const selected = recent.getAttribute("aria-pressed") === "true";
+      if (selected && (scroller.contains(document.activeElement) || !tip.hidden))
+        return;
+      recent.dataset.period = updated;
+      if (selected) draw(recent);
+    } catch {
+      // Keep the calendar embedded in the page when offline.
+    }
+  }
+  refresh();
+  document.addEventListener("visibilitychange", refresh);
+  setInterval(refresh, interval);
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(
       ([entry]) => {

@@ -94,6 +94,10 @@ assert.equal(home.match(/data-count="contributors"/g)?.length, 2);
 assert.deepEqual(summarise([0, 0]), ["0", 0, "0 days"]);
 assert.deepEqual(summarise([1, 0, 2, 3, 0, 4]), ["10", 4, "2 days"]);
 assert.deepEqual(summarise([0, 1]), ["1", 1, "1 day"]);
+const livePeriod = JSON.parse(readFileSync("dist/activity.json", "utf8"));
+assert.deepEqual(livePeriod.counts, activity.recent.counts);
+assert.deepEqual(livePeriod.values, summarise(activity.recent.counts));
+assert(home.includes(JSON.stringify(livePeriod)));
 assert(activity.recent && activity["2026"]);
 assert(!home.match(/"label":"202[45]"/));
 

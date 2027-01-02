@@ -8,6 +8,7 @@ import {
   readdirSync,
 } from "node:fs";
 import { resolve } from "node:path";
+import { period } from "../src/components/activity.js";
 import { home } from "../src/components/home.js";
 import { casePage } from "../src/components/case.js";
 import { projects } from "../src/content/projects.js";
@@ -68,6 +69,7 @@ for (const [path, html] of Object.entries(pages)) {
 const output = resolve("dist");
 rmSync(output, { force: true, recursive: true });
 mkdirSync(output);
+writeFileSync(output + "/activity.json", JSON.stringify(period("recent")));
 cpSync("public", output, {
   recursive: true,
   filter: (path) => !path.endsWith(".DS_Store"),

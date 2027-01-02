@@ -77,5 +77,6 @@ try {
     end.toISOString().slice(0, 10),
   );
 } catch (error) {
+  if (process.env.GITHUB_EVENT_NAME === "schedule") throw error;
   console.warn("Keeping dated GitHub activity snapshot:", error.message);
 }
