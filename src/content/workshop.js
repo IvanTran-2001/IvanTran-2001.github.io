@@ -33,12 +33,12 @@ export const touchdesk = {
     [
       "overview",
       "Why I made it",
-      "It took four quick taps to double-tap a button. On my MacBook, my portable touchscreen acted like a single mouse pointer. In iOS Simulator, even a single tap took two taps. To drag a list, I had to hold my finger still for at least a second before moving it.\nI could have paid for a third-party driver. I wanted to choose my own gestures and tune how they felt, so I made TouchDesk.",
+      "When I test an app, I want to get lost in using it for a few minutes. Instead, every time I tapped a button and nothing happened, I wondered whether my app had missed the tap or the screen had.\nOn my setup, a single tap in iOS Simulator took two taps on the touchscreen. A double-tap took four in quick succession. To scroll a list, I had to hold my finger still for at least a second before dragging.\nMy Mac treated the screen like a single pointer. I could have paid for a third-party driver. I wanted to choose my own gestures and tune how they felt, so I made TouchDesk.",
     ],
     [
       "gestures",
       "One screen, two ways to use it",
-      "<span id='cursor'></span>Now I tap once to select a button and twice to double-tap. When I scroll a list, it follows my finger straight away. My mouse stays over my code on the MacBook.\nAdding another finger switches to Mac gestures. I can swipe between desktops, pinch with five fingers to open Mission Control and adjust how far a page glides after a swipe. <span id='test'></span>I’d still use a real iPhone to test multi-touch inside an app.",
+      "<span id='cursor'></span>With TouchDesk, a tap takes one touch, a double-tap takes two and a list follows my finger straight away. Now I can tell whether scrolling feels smooth without having to think about how to start the gesture.\nAdding another finger switches to Mac gestures. I can swipe between desktops, pinch with five fingers to open Mission Control and adjust how far a page glides after a swipe. <span id='test'></span>I’d still use a real iPhone to test multi-touch inside an app.",
     ],
     [
       "install",
