@@ -102,7 +102,8 @@ main > section:not(.hero) {
 .pair p {
   margin: 15px 0 18px;
 }
-.pair article > .link {
+.pair article > .link,
+.bench article > .link {
   margin-top: auto;
   color: var(--blue);
 }

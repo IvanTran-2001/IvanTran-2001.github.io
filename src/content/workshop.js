@@ -10,7 +10,7 @@ const release = `${repo}/releases/tag/v${version}`;
 
 export const workshop = {
   touch:
-    "I built TouchDesk so I could test my iOS app with my fingers while keeping my mouse on my MacBook. In the 0.36 development build, I can tap, drag and hold directly in the iPhone Simulator on an external touchscreen.",
+    "I use TouchDesk to tap and drag in the iPhone Simulator on a portable touchscreen while my mouse stays on my MacBook.",
   links: [
     ["Project notes", "projects/touchdesk.html", "book"],
     source,
@@ -34,32 +34,32 @@ export const touchdesk = {
     [
       "overview",
       "Testing with real touch",
-      "When I drag a list in the Simulator, I want it to follow my finger from the moment I touch the glass. TouchDesk sends a press on contact, moves it with my finger and releases it when I lift. The Simulator handles long presses and double taps.\nThe Device Hub toolbar needed a different rule. My finger can drift a little even when I mean to tap. I let it move up to 12 points before the tap is cancelled, then activate the button on release.",
+      "I wanted to see how scrolling a list or holding down a button felt under my finger. With the Simulator on my second screen, I can try a gesture and go straight back to editing code on my laptop.\nThe 0.36 development build also lets me tap the Device Hub toolbar. A little finger movement still counts as a tap.",
     ],
     [
       "install",
       "Before you install",
-      "The Simulator controls are in the 0.36 source build. The 0.34 downloads are for general touchscreen use.\nI built TouchDesk around a 15.6-inch MagicRaven. The monitor needs a USB data connection for touch as well as a video signal. Other USB touchscreens may work if they report finger contact and position.\nThe app targets macOS 14 or later on Apple silicon and Intel. I built it on macOS 27.4. Both downloads contain the same app. This preview hasn’t been notarised by Apple, so macOS may block it. You can also build it from the source on GitHub.\nTouchDesk uses Input Monitoring to read touch events and Accessibility to send clicks and gestures. Select your external display in the app before enabling touch control.",
+      "The Simulator controls are in the 0.36 source build. The 0.34 downloads are for general touchscreen use.\nMy setup uses a 15.6-inch MagicRaven. The monitor needs a USB data connection for touch as well as a video signal. Other USB touchscreens may work if they report finger contact and position.\nThe app targets macOS 14 or later on Apple silicon and Intel. Both downloads contain the same app. This preview hasn’t been notarised by Apple, so macOS may block it. You can also build it from the source on GitHub.\nTouchDesk uses Input Monitoring to read touch events and Accessibility to send clicks and gestures. Select your external display in the app before enabling touch control.",
     ],
     [
       "coordinates",
-      "Which screen did I touch?",
-      "A touchscreen reports a position on its own panel. My Mac needs a position on the whole desktop. I apply calibration, rotate the point and add the screen’s offset. A monitor to the left of my laptop can have negative desktop coordinates.",
+      "Setting up the second screen",
+      "I use a 15.6-inch monitor next to my MacBook. The display arrangement in macOS matters because a touch needs to land on the right screen, even when the monitor is rotated.",
     ],
     [
       "gestures",
-      "When a swipe loses a finger",
-      "If I track the average position of four fingers, lifting one can make the group appear to jump. I now match each finger to its starting position by ID. That lets the app recognise the swipe even if one finger lifts early.",
+      "Gestures to try",
+      "In the 0.36 build, drag a list with one finger, double-tap or press and hold. Adding a second finger switches back to desktop gestures.",
     ],
     [
       "cursor",
-      "What if I move the mouse halfway through?",
-      "Saving the cursor position before a tap and restoring it afterwards sounds easy. If I move the mouse while my other hand is on the touchscreen, restoring the old position would undo that movement. That’s the case I keep coming back to when testing on my desk.",
+      "Keeping my place",
+      "The tricky case is moving the mouse during a tap. I want the pointer to follow my mouse instead of jumping back to where it was before I touched the screen.",
     ],
     [
       "test",
-      "Testing without a second screen",
-      "The controller can split one touch across two USB reports when more than five fingers are down. I wrote a test that feeds the decoder both reports and checks that it waits for the second one. Other tests cover rotated screens, swipe direction, flick timing and invalid settings. They run against the same Swift code the app uses.",
+      "What the tests cover",
+      "The project includes automated checks for rotated displays, swipe direction and flick timing. How natural a drag feels is something I judge on the touchscreen itself.",
     ],
   ],
 };

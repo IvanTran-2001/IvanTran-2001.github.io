@@ -1,6 +1,6 @@
 import { icon } from "./icons.js";
 import { destination } from "./destination.js";
-import { touchFeature, workbench } from "./workshop.js";
+import { workbench } from "./workshop.js";
 import { gallery } from "./gallery.js";
 import { highlights } from "./navigation.js";
 import { projectFolder } from "./folder.js";
@@ -93,7 +93,6 @@ ${highlights()}
 ${currentNote(intro.currentProject)}
 <section id="work"><h2>Selected work<span>.</span></h2>
 ${feature()}
-${touchFeature()}
 <div class="pair">
 ${Object.entries(projects)
   .filter(([, item]) => item.visual)
