@@ -6,7 +6,7 @@ const release = `${repo}/releases/tag/v${version}`;
 
 export const workshop = {
   touch:
-    "My Mac treated my touchscreen like a single pointer. With TouchDesk, I can use multi-finger gestures on the desktop and swipe through an app in iOS Simulator like I would on my phone.",
+    "I keep my code on my MacBook and iOS Simulator on a touchscreen beside it. I made TouchDesk so I could scroll through my app with a finger and switch Mac desktops with a multi-finger swipe.",
   links: [
     ["Project notes", "projects/touchdesk.html", "book"],
     source,
@@ -32,33 +32,18 @@ export const touchdesk = {
   sections: [
     [
       "overview",
-      "Testing with real touch",
-      "I wanted to see how scrolling a list or holding down a button felt under my finger. With the Simulator on my second screen, I can try a gesture and go straight back to editing code on my laptop.\nTouchDesk 0.36 also lets me tap the Device Hub toolbar. A little finger movement still counts as a tap.",
-    ],
-    [
-      "install",
-      "Before you install",
-      "My setup uses a 15.6-inch MagicRaven. The monitor needs a USB data connection for touch as well as a video signal. Other USB touchscreens may work if they report finger contact and position.\nThe app targets macOS 14 or later on Apple silicon and Intel. Both downloads contain the same app. This preview hasn’t been notarised by Apple, so macOS may block it. You can also build it from the source on GitHub.\nTouchDesk uses Input Monitoring to read touch events and Accessibility to send clicks and gestures. Select your external display in the app before enabling touch control.",
-    ],
-    [
-      "coordinates",
-      "Setting up the second screen",
-      "I use a 15.6-inch monitor next to my MacBook. The display arrangement in macOS matters because a touch needs to land on the right screen, even when the monitor is rotated.",
+      "Why I made it",
+      "My Mac treated my portable touchscreen like a single mouse pointer. I could tap a button, but scrolling a list in Simulator took extra movements. On my iPhone, I’d just touch the list and drag.\nI could have paid for a third-party driver. I wanted to choose my own gestures and tune how they felt, so I made TouchDesk.",
     ],
     [
       "gestures",
-      "Gestures to try",
-      "On the Mac desktop, I can pinch to zoom and swipe with multiple fingers. In Simulator, one finger presses as soon as it touches the screen. I can drag, double-tap or hold, then lift to release. A second finger switches back to desktop gestures, so native iPhone multi-touch needs separate testing.",
+      "One screen, two ways to use it",
+      "<span id='cursor'></span>In Simulator, the list follows my finger as soon as I start dragging. I can also double-tap or press and hold while my mouse stays over my code.\nAdding another finger switches to Mac gestures. I can swipe between desktops, pinch with five fingers to open Mission Control and adjust how far a page glides after a swipe. <span id='test'></span>I’d still use a real iPhone to test multi-touch inside an app.",
     ],
     [
-      "cursor",
-      "Keeping my place",
-      "The tricky case is moving the mouse during a tap. I want the pointer to follow my mouse instead of jumping back to where it was before I touched the screen.",
-    ],
-    [
-      "test",
-      "What the tests cover",
-      "The project includes automated checks for rotated displays, swipe direction and flick timing. How natural a drag feels is something I judge on the touchscreen itself.",
+      "install",
+      "My setup",
+      "<span id='coordinates'></span>I use a 15.6-inch MagicRaven with a USB connection for touch. The macOS 14+ preview hasn’t been notarised by Apple. The GitHub README covers compatibility, permissions and setup.",
     ],
   ],
 };
