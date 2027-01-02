@@ -33,12 +33,12 @@ export const touchdesk = {
     [
       "overview",
       "Why I made it",
-      "My Mac treated my portable touchscreen like a single mouse pointer. I could tap a button, but scrolling a list in Simulator took extra movements. On my iPhone, I’d just touch the list and drag.\nI could have paid for a third-party driver. I wanted to choose my own gestures and tune how they felt, so I made TouchDesk.",
+      "It took four quick taps to double-tap a button. On my MacBook, my portable touchscreen acted like a single mouse pointer. In iOS Simulator, even a single tap took two taps. To drag a list, I had to hold my finger still for at least a second before moving it.\nI could have paid for a third-party driver. I wanted to choose my own gestures and tune how they felt, so I made TouchDesk.",
     ],
     [
       "gestures",
       "One screen, two ways to use it",
-      "<span id='cursor'></span>In Simulator, the list follows my finger as soon as I start dragging. I can also double-tap or press and hold while my mouse stays over my code.\nAdding another finger switches to Mac gestures. I can swipe between desktops, pinch with five fingers to open Mission Control and adjust how far a page glides after a swipe. <span id='test'></span>I’d still use a real iPhone to test multi-touch inside an app.",
+      "<span id='cursor'></span>Now I tap once to select a button and twice to double-tap. When I scroll a list, it follows my finger straight away. My mouse stays over my code on the MacBook.\nAdding another finger switches to Mac gestures. I can swipe between desktops, pinch with five fingers to open Mission Control and adjust how far a page glides after a swipe. <span id='test'></span>I’d still use a real iPhone to test multi-touch inside an app.",
     ],
     [
       "install",
